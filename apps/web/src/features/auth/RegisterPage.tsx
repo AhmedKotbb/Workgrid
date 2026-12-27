@@ -1,15 +1,19 @@
 import { FormEvent, useState } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { Link, useNavigate, useSearchParams } from 'react-router';
 import { trpc } from '../../lib/trpc';
+import { getSafeNextPath, withNextPath } from '../../lib/next-path';
 import { getErrorMessage } from './api-error';
 import { useAuth } from './AuthProvider';
 
 export function RegisterPage() {
   const navigate = useNavigate();
+  const [params] = useSearchParams();
+  const next = getSafeNextPath(params.get('next'));
+  const invitedEmail = params.get('email')?.trim().toLowerCase() ?? '';
   const { refetch } = useAuth();
   const register = trpc.auth.register.useMutation();
   const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
+  const [email, setEmail] = useState(invitedEmail);
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
 
@@ -20,7 +24,7 @@ export function RegisterPage() {
     try {
       await register.mutateAsync({ name, email, password });
       await refetch();
-      navigate('/orgs');
+      navigate(next ?? '/orgs');
     } catch (err) {
       setError(getErrorMessage(err));
     }
@@ -42,10 +46,11 @@ export function RegisterPage() {
         <label className="block text-sm font-medium">
           Email
           <input
-            className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2"
+            className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 read-only:bg-slate-100"
             type="email"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
+            readOnly={Boolean(invitedEmail)}
             required
           />
         </label>
@@ -70,7 +75,7 @@ export function RegisterPage() {
         </button>
       </form>
       <p className="mt-4 text-sm text-slate-600">
-        Already have an account? <Link to="/login">Log in</Link>
+        Already have an account? <Link to={withNextPath('/login', next)}>Log in</Link>
       </p>
     </section>
   );

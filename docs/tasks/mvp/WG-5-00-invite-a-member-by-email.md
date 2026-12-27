@@ -4,7 +4,7 @@
 - **Priority:** MUST HAVE
 - **Shared done definition:** [task index](../README.md)
 
-- **Status:** todo
+- **Status:** done
 - **Goal:** Owner and Admin can invite a person as Admin or Member.
 - **PRD:** [Invitations](../../prds/03-organization-invitations.md)
 - **TRD:** [Invitations TRD](../../trds/03-organization-invitations.md)

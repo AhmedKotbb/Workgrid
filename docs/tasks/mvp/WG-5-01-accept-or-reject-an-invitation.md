@@ -4,7 +4,7 @@
 - **Priority:** MUST HAVE
 - **Shared done definition:** [task index](../README.md)
 
-- **Status:** todo
+- **Status:** done
 - **Goal:** The invited user can accept or reject after email verification.
 - **PRD:** [Invitations](../../prds/03-organization-invitations.md)
 - **TRD:** [Invitations TRD](../../trds/03-organization-invitations.md)

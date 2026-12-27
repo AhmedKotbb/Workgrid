@@ -36,6 +36,20 @@ model User {
   passwordResetTokens PasswordResetToken[]
   ownedOrganizations Organization[] @relation("OrganizationOwner")
   memberships     OrganizationMember[]
+  sentInvitations OrganizationInvitation[] @relation("InvitationInviter")
+}
+
+enum InvitationRole {
+  admin
+  member
+}
+
+enum InvitationStatus {
+  pending
+  accepted
+  rejected
+  expired
+  revoked
 }
 
 enum OrganizationStatus {
@@ -64,6 +78,7 @@ model Organization {
   owner       User                @relation("OrganizationOwner", fields: [ownerUserId], references: [id])
   plan        Plan                @relation(fields: [planId], references: [id])
   members     OrganizationMember[]
+  invitations OrganizationInvitation[]
 
   @@index([ownerUserId])
   @@index([planId])
@@ -80,6 +95,27 @@ model OrganizationMember {
 
   @@unique([organizationId, userId])
   @@index([userId])
+}
+
+model OrganizationInvitation {
+  id              String           @id @default(uuid()) @db.Uuid
+  organizationId  String           @db.Uuid
+  email           String
+  role            InvitationRole
+  status          InvitationStatus @default(pending)
+  tokenHash       String           @unique
+  invitedByUserId String           @db.Uuid
+  expiresAt       DateTime
+  respondedAt     DateTime?
+  lastSentAt      DateTime
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  organization    Organization     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  invitedBy       User             @relation("InvitationInviter", fields: [invitedByUserId], references: [id])
+
+  @@index([organizationId, email, status])
+  @@index([email])
+  @@index([invitedByUserId])
 }
 
 model Session {

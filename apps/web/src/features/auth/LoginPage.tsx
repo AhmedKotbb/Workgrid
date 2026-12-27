@@ -1,11 +1,14 @@
 import { FormEvent, useState } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { Link, useNavigate, useSearchParams } from 'react-router';
 import { trpc } from '../../lib/trpc';
+import { getSafeNextPath, withNextPath } from '../../lib/next-path';
 import { getErrorMessage } from './api-error';
 import { useAuth } from './AuthProvider';
 
 export function LoginPage() {
   const navigate = useNavigate();
+  const [params] = useSearchParams();
+  const next = getSafeNextPath(params.get('next'));
   const { refetch } = useAuth();
   const login = trpc.auth.login.useMutation();
   const [email, setEmail] = useState('');
@@ -19,7 +22,7 @@ export function LoginPage() {
     try {
       await login.mutateAsync({ email, password });
       await refetch();
-      navigate('/orgs');
+      navigate(next ?? '/orgs');
     } catch (err) {
       setError(getErrorMessage(err));
     }
@@ -59,7 +62,7 @@ export function LoginPage() {
         </button>
       </form>
       <p className="mt-4 text-sm text-slate-600">
-        Need an account? <Link to="/register">Register</Link>
+        Need an account? <Link to={withNextPath('/register', next)}>Register</Link>
       </p>
       <p className="mt-2 text-sm text-slate-600">
         <Link to="/forgot-password">Forgot password?</Link>

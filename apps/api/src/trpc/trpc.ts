@@ -1,5 +1,5 @@
 import { initTRPC, TRPCError } from '@trpc/server';
-import { toTrpcError } from '../lib/errors';
+import { AppError, toTrpcError } from '../lib/errors';
 import { authorizationService, tenantService } from '../modules/organizations/organization.container';
 import { organizationSlugSchema } from '../modules/organizations/organization.schemas';
 import type { Context } from './context';
@@ -9,7 +9,10 @@ const t = initTRPC.context<Context>().create();
 const errorMapper = t.middleware(async ({ next }) => {
   const result = await next();
   if (!result.ok) {
-    throw toTrpcError(result.error.cause ?? result.error);
+    if (result.error.cause instanceof AppError) {
+      throw toTrpcError(result.error.cause);
+    }
+    throw result.error;
   }
   return result;
 });

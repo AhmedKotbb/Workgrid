@@ -30,4 +30,20 @@ export class MailService {
       text: `Reset your password by opening this link: ${resetUrl}`,
     });
   }
+
+  async sendInvitationEmail(
+    email: string,
+    token: string,
+    organizationName: string,
+    role: 'admin' | 'member',
+  ) {
+    const inviteUrl = `${this.env.APP_URL}/invitations/${token}`;
+
+    await this.transporter.sendMail({
+      from: this.env.SMTP_FROM,
+      to: email,
+      subject: `You're invited to join ${organizationName} on Workgrid`,
+      text: `You have been invited to join ${organizationName} as ${role}. Open this link to view the invitation: ${inviteUrl}`,
+    });
+  }
 }

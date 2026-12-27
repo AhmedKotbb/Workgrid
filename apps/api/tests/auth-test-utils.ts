@@ -1,6 +1,7 @@
 import { prisma } from '../src/lib/prisma';
 
 export async function resetAuthData() {
+  await prisma.organizationInvitation.deleteMany();
   await prisma.organizationMember.deleteMany();
   await prisma.organization.deleteMany();
   await prisma.emailVerificationToken.deleteMany();
@@ -25,5 +26,10 @@ export async function getLatestMailpitMessage() {
 
 export function extractToken(text: string) {
   const match = text.match(/token=([a-f0-9]+)/);
+  return match?.[1] ?? null;
+}
+
+export function extractInvitationToken(text: string) {
+  const match = text.match(/\/invitations\/([a-f0-9]+)/);
   return match?.[1] ?? null;
 }

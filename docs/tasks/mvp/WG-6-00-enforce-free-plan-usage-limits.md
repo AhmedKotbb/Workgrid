@@ -4,7 +4,7 @@
 - **Priority:** MUST HAVE
 - **Shared done definition:** [task index](../README.md)
 
-- **Status:** todo
+- **Status:** done
 - **Goal:** Enforce Free limits for members, with the limit service ready for projects and tasks.
 - **PRD:** [Subscriptions & Billing](../../prds/13-subscriptions-and-billing.md)
 - **TRD:** [Billing TRD](../../trds/13-subscriptions-and-billing.md)

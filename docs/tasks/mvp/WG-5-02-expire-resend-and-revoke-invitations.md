@@ -4,7 +4,7 @@
 - **Priority:** MUST HAVE
 - **Shared done definition:** [task index](../README.md)
 
-- **Status:** todo
+- **Status:** done
 - **Goal:** Invitations expire after 7 days and can be resent or revoked.
 - **PRD:** [Invitations](../../prds/03-organization-invitations.md)
 - **TRD:** [Invitations TRD](../../trds/03-organization-invitations.md)

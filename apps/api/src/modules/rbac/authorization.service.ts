@@ -30,6 +30,10 @@ export class AuthorizationService {
     this.assertOwnerOrAdmin(role);
   }
 
+  assertCanInvite(role: OrganizationRole) {
+    this.assertOwnerOrAdmin(role);
+  }
+
   assertCanRemoveMember(actorRole: OrganizationRole, targetRole: OrganizationRole) {
     this.assertOwnerOrAdmin(actorRole);
 

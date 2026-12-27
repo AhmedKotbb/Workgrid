@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { trpc } from '../../lib/trpc';
+import { getSafeNextPath } from '../../lib/next-path';
 import { getErrorMessage } from './api-error';
 import { useAuth } from './AuthProvider';
 
 export function VerifyEmailPage() {
   const [params] = useSearchParams();
   const token = params.get('token') ?? '';
+  const next = getSafeNextPath(params.get('next'));
   const { user, refetch } = useAuth();
   const verify = trpc.auth.verifyEmail.useMutation();
   const resend = trpc.auth.requestEmailVerification.useMutation();
@@ -47,7 +49,7 @@ export function VerifyEmailPage() {
         </button>
       ) : null}
       <p className="mt-4 text-sm">
-        <Link to="/orgs">Continue</Link>
+        <Link to={next ?? '/orgs'}>Continue</Link>
       </p>
     </section>
   );

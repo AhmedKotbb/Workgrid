@@ -8,7 +8,10 @@ export function OrgsPage() {
   const { user } = useAuth();
   const navigate = useNavigate();
   const orgsQuery = trpc.organization.listMine.useQuery();
+  const invitationsQuery = trpc.invitation.listMine.useQuery();
   const createOrg = trpc.organization.create.useMutation();
+  const acceptInvitation = trpc.invitation.accept.useMutation();
+  const rejectInvitation = trpc.invitation.reject.useMutation();
   const [name, setName] = useState('');
   const [error, setError] = useState<string | null>(null);
 
@@ -45,6 +48,64 @@ export function OrgsPage() {
             <p className="text-slate-600">You do not belong to an organization yet.</p>
           )}
         </div>
+      </section>
+
+      <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+        <h2 className="text-xl font-semibold">Pending invitations</h2>
+        <div className="mt-4 space-y-3">
+          {invitationsQuery.data?.length ? (
+            invitationsQuery.data.map((invitation) => (
+              <div
+                key={invitation.id}
+                className="flex items-center justify-between rounded-md border border-slate-200 px-4 py-3"
+              >
+                <div>
+                  <p className="font-medium">{invitation.organizationName}</p>
+                  <p className="text-sm text-slate-500">Invited as {invitation.role}</p>
+                </div>
+                {user?.emailVerifiedAt ? (
+                  <div className="flex gap-2">
+                    <button
+                      type="button"
+                      className="text-sm underline"
+                      onClick={async () => {
+                        setError(null);
+                        try {
+                          const result = await acceptInvitation.mutateAsync({ invitationId: invitation.id });
+                          navigate(`/orgs/${result.organizationSlug}`);
+                        } catch (err) {
+                          setError(getErrorMessage(err));
+                        }
+                      }}
+                    >
+                      Accept
+                    </button>
+                    <button
+                      type="button"
+                      className="text-sm text-red-600 underline"
+                      onClick={async () => {
+                        setError(null);
+                        try {
+                          await rejectInvitation.mutateAsync({ invitationId: invitation.id });
+                          await invitationsQuery.refetch();
+                        } catch (err) {
+                          setError(getErrorMessage(err));
+                        }
+                      }}
+                    >
+                      Reject
+                    </button>
+                  </div>
+                ) : (
+                  <p className="text-sm text-amber-800">Verify your email to respond.</p>
+                )}
+              </div>
+            ))
+          ) : (
+            <p className="text-slate-600">You have no pending invitations.</p>
+          )}
+        </div>
+        {error ? <p className="mt-3 text-sm text-red-600">{error}</p> : null}
       </section>
 
       <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">

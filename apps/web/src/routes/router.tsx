@@ -8,7 +8,9 @@ import { ForgotPasswordPage } from '../features/auth/ForgotPasswordPage';
 import { ResetPasswordPage } from '../features/auth/ResetPasswordPage';
 import { VerifyEmailPage } from '../features/auth/VerifyEmailPage';
 import { RequireAuth } from '../features/auth/RequireAuth';
+import { BillingPage } from '../features/billing/BillingPage';
 import { HomePage } from '../features/home/HomePage';
+import { InvitationPage } from '../features/invitations/InvitationPage';
 import { OrgHomePage } from '../features/orgs/OrgHomePage';
 import { OrgSettingsPage } from '../features/orgs/OrgSettingsPage';
 import { OrgsPage } from '../features/orgs/OrgsPage';
@@ -26,6 +28,7 @@ export const router = createBrowserRouter([
       { path: 'verify-email', element: <VerifyEmailPage /> },
       { path: 'forgot-password', element: <ForgotPasswordPage /> },
       { path: 'reset-password', element: <ResetPasswordPage /> },
+      { path: 'invitations/:token', element: <InvitationPage /> },
       {
         element: <RequireAuth />,
         children: [
@@ -37,6 +40,7 @@ export const router = createBrowserRouter([
             children: [
               { index: true, element: <OrgHomePage /> },
               { path: 'settings', element: <OrgSettingsPage /> },
+              { path: 'billing', element: <BillingPage /> },
             ],
           },
           {
