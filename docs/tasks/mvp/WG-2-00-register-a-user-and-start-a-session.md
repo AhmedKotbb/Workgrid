@@ -4,7 +4,7 @@
 - **Priority:** MUST HAVE
 - **Shared done definition:** [task index](../README.md)
 
-- **Status:** todo
+- **Status:** done
 - **Goal:** A guest can create an account and become logged in.
 - **PRD:** [Authentication](../../prds/01-authentication.md)
 - **TRD:** [Authentication TRD](../../trds/01-authentication.md)

@@ -1,15 +1,32 @@
 import { createBrowserRouter } from 'react-router';
-import { HomePage } from '../features/home/HomePage';
 import { AppShell } from '../components/AppShell';
+import { LoginPage } from '../features/auth/LoginPage';
+import { RegisterPage } from '../features/auth/RegisterPage';
+import { ForgotPasswordPage } from '../features/auth/ForgotPasswordPage';
+import { ResetPasswordPage } from '../features/auth/ResetPasswordPage';
+import { VerifyEmailPage } from '../features/auth/VerifyEmailPage';
+import { RequireAuth } from '../features/auth/RequireAuth';
+import { HomePage } from '../features/home/HomePage';
+import { OrgsPlaceholderPage } from '../features/orgs/OrgsPlaceholderPage';
+import { ProfilePage } from '../features/profile/ProfilePage';
 
 export const router = createBrowserRouter([
   {
     path: '/',
     element: <AppShell />,
     children: [
+      { index: true, element: <HomePage /> },
+      { path: 'register', element: <RegisterPage /> },
+      { path: 'login', element: <LoginPage /> },
+      { path: 'verify-email', element: <VerifyEmailPage /> },
+      { path: 'forgot-password', element: <ForgotPasswordPage /> },
+      { path: 'reset-password', element: <ResetPasswordPage /> },
       {
-        index: true,
-        element: <HomePage />,
+        element: <RequireAuth />,
+        children: [
+          { path: 'orgs', element: <OrgsPlaceholderPage /> },
+          { path: 'profile', element: <ProfilePage /> },
+        ],
       },
     ],
   },

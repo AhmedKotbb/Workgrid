@@ -4,7 +4,7 @@
 - **Priority:** MUST HAVE
 - **Shared done definition:** [task index](../README.md)
 
-- **Status:** todo
+- **Status:** done
 - **Goal:** A user can log in, stay logged in, and log out of the current session.
 - **PRD:** [Authentication](../../prds/01-authentication.md)
 - **TRD:** [Authentication TRD](../../trds/01-authentication.md)

@@ -12,6 +12,9 @@ const envSchema = z.object({
   APP_URL: z.string().url().default('http://localhost:5173'),
   DATABASE_URL: z.string().min(1),
   SESSION_COOKIE_NAME: z.string().min(1).default('workgrid_session'),
+  SMTP_HOST: z.string().min(1).default('localhost'),
+  SMTP_PORT: z.coerce.number().default(1025),
+  SMTP_FROM: z.string().min(1).default('Workgrid <noreply@workgrid.local>'),
 });
 
 export type Env = z.infer<typeof envSchema>;

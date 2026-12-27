@@ -4,7 +4,7 @@
 - **Priority:** MUST HAVE
 - **Shared done definition:** [task index](../README.md)
 
-- **Status:** todo
+- **Status:** done
 - **Goal:** A user can verify email and resend the verification message.
 - **PRD:** [Authentication](../../prds/01-authentication.md)
 - **TRD:** [Authentication TRD](../../trds/01-authentication.md)
