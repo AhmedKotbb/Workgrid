@@ -4,7 +4,7 @@
 - **Priority:** MUST HAVE
 - **Shared done definition:** [task index](../README.md)
 
-- **Status:** todo
+- **Status:** done
 - **Goal:** Admin and Member can leave; Owner cannot leave.
 - **PRD:** [Organizations](../../prds/02-organizations.md)
 - **TRD:** [Organizations TRD](../../trds/02-organizations.md)

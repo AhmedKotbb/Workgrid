@@ -1,5 +1,7 @@
 import { initTRPC, TRPCError } from '@trpc/server';
 import { toTrpcError } from '../lib/errors';
+import { authorizationService, tenantService } from '../modules/organizations/organization.container';
+import { organizationSlugSchema } from '../modules/organizations/organization.schemas';
 import type { Context } from './context';
 
 const t = initTRPC.context<Context>().create();
@@ -39,5 +41,23 @@ export const verifiedProcedure = authenticatedProcedure.use(({ ctx, next }) => {
     });
   }
 
+  return next({ ctx });
+});
+
+export const organizationProcedure = verifiedProcedure
+  .input(organizationSlugSchema)
+  .use(async ({ ctx, input, next }) => {
+    const tenant = await tenantService.resolve(input.organizationSlug, ctx.user.id);
+    return next({
+      ctx: {
+        ...ctx,
+        organization: tenant.organization,
+        membership: tenant.membership,
+      },
+    });
+  });
+
+export const superAdminProcedure = authenticatedProcedure.use(({ ctx, next }) => {
+  authorizationService.assertSuperAdmin(ctx.user);
   return next({ ctx });
 });

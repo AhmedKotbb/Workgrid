@@ -4,7 +4,7 @@
 - **Priority:** MUST HAVE
 - **Shared done definition:** [task index](../README.md)
 
-- **Status:** todo
+- **Status:** done
 - **Goal:** Centralize permission checks for Owner, Admin, Member, and Super Admin.
 - **PRD:** [RBAC](../../prds/04-role-based-access-control.md)
 - **TRD:** [RBAC TRD](../../trds/04-role-based-access-control.md)

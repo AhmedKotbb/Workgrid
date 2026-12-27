@@ -1,5 +1,7 @@
 import { createBrowserRouter } from 'react-router';
 import { AppShell } from '../components/AppShell';
+import { AdminHomePage } from '../features/admin/AdminHomePage';
+import { RequireSuperAdmin } from '../features/admin/RequireSuperAdmin';
 import { LoginPage } from '../features/auth/LoginPage';
 import { RegisterPage } from '../features/auth/RegisterPage';
 import { ForgotPasswordPage } from '../features/auth/ForgotPasswordPage';
@@ -7,7 +9,10 @@ import { ResetPasswordPage } from '../features/auth/ResetPasswordPage';
 import { VerifyEmailPage } from '../features/auth/VerifyEmailPage';
 import { RequireAuth } from '../features/auth/RequireAuth';
 import { HomePage } from '../features/home/HomePage';
-import { OrgsPlaceholderPage } from '../features/orgs/OrgsPlaceholderPage';
+import { OrgHomePage } from '../features/orgs/OrgHomePage';
+import { OrgSettingsPage } from '../features/orgs/OrgSettingsPage';
+import { OrgsPage } from '../features/orgs/OrgsPage';
+import { RequireOrg } from '../features/orgs/RequireOrg';
 import { ProfilePage } from '../features/profile/ProfilePage';
 
 export const router = createBrowserRouter([
@@ -24,8 +29,20 @@ export const router = createBrowserRouter([
       {
         element: <RequireAuth />,
         children: [
-          { path: 'orgs', element: <OrgsPlaceholderPage /> },
+          { path: 'orgs', element: <OrgsPage /> },
           { path: 'profile', element: <ProfilePage /> },
+          {
+            path: 'orgs/:orgSlug',
+            element: <RequireOrg />,
+            children: [
+              { index: true, element: <OrgHomePage /> },
+              { path: 'settings', element: <OrgSettingsPage /> },
+            ],
+          },
+          {
+            element: <RequireSuperAdmin />,
+            children: [{ path: 'admin', element: <AdminHomePage /> }],
+          },
         ],
       },
     ],

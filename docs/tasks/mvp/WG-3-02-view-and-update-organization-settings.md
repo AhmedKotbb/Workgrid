@@ -4,7 +4,7 @@
 - **Priority:** MUST HAVE
 - **Shared done definition:** [task index](../README.md)
 
-- **Status:** todo
+- **Status:** done
 - **Goal:** Members can view settings; Owner and Admin can update name and slug.
 - **PRD:** [Organizations](../../prds/02-organizations.md)
 - **TRD:** [Organizations TRD](../../trds/02-organizations.md)

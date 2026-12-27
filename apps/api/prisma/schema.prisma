@@ -18,6 +18,7 @@ model Plan {
   isActive             Boolean  @default(true)
   createdAt            DateTime @default(now())
   updatedAt            DateTime @updatedAt
+  organizations        Organization[]
 }
 
 model User {
@@ -33,6 +34,52 @@ model User {
   sessions         Session[]
   verificationTokens EmailVerificationToken[]
   passwordResetTokens PasswordResetToken[]
+  ownedOrganizations Organization[] @relation("OrganizationOwner")
+  memberships     OrganizationMember[]
+}
+
+enum OrganizationStatus {
+  active
+  suspended
+  deleted
+}
+
+enum OrganizationRole {
+  owner
+  admin
+  member
+}
+
+model Organization {
+  id          String              @id @default(uuid()) @db.Uuid
+  name        String
+  slug        String              @unique
+  description String?
+  status      OrganizationStatus  @default(active)
+  ownerUserId String              @db.Uuid
+  planId      String              @db.Uuid
+  deletedAt   DateTime?
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+  owner       User                @relation("OrganizationOwner", fields: [ownerUserId], references: [id])
+  plan        Plan                @relation(fields: [planId], references: [id])
+  members     OrganizationMember[]
+
+  @@index([ownerUserId])
+  @@index([planId])
+}
+
+model OrganizationMember {
+  id             String           @id @default(uuid()) @db.Uuid
+  organizationId String           @db.Uuid
+  userId         String           @db.Uuid
+  role           OrganizationRole
+  createdAt      DateTime         @default(now())
+  organization   Organization     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user           User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, userId])
+  @@index([userId])
 }
 
 model Session {

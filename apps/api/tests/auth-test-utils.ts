@@ -1,6 +1,8 @@
 import { prisma } from '../src/lib/prisma';
 
 export async function resetAuthData() {
+  await prisma.organizationMember.deleteMany();
+  await prisma.organization.deleteMany();
   await prisma.emailVerificationToken.deleteMany();
   await prisma.passwordResetToken.deleteMany();
   await prisma.session.deleteMany();
