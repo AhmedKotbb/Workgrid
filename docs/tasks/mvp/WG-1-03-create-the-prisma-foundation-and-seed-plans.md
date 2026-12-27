@@ -4,7 +4,7 @@
 - **Priority:** MUST HAVE
 - **Shared done definition:** [task index](../README.md)
 
-- **Status:** todo
+- **Status:** done
 - **Goal:** Connect Prisma to PostgreSQL and seed Free and Pro plans.
 - **PRD:** [Subscriptions & Billing](../../prds/13-subscriptions-and-billing.md)
 - **TRD:** [Data Model](../../trds/data-model.md)

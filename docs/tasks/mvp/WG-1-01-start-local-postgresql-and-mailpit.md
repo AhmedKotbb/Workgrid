@@ -4,7 +4,7 @@
 - **Priority:** MUST HAVE
 - **Shared done definition:** [task index](../README.md)
 
-- **Status:** todo
+- **Status:** done
 - **Goal:** Run local infrastructure with Docker Compose.
 - **PRD:** [Authentication](../../prds/01-authentication.md)
 - **TRD:** [Architecture Overview](../../trds/architecture-overview.md)

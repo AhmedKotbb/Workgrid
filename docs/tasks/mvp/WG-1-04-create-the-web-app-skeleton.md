@@ -4,7 +4,7 @@
 - **Priority:** MUST HAVE
 - **Shared done definition:** [task index](../README.md)
 
-- **Status:** todo
+- **Status:** done
 - **Goal:** Boot the React app with routing, Tailwind, and the tRPC client.
 - **PRD:** [Product Overview](../../prds/product-overview.md)
 - **TRD:** [Architecture Overview](../../trds/architecture-overview.md)

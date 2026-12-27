@@ -1,0 +1,29 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: workgrid-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: workgrid
+      POSTGRES_PASSWORD: workgrid
+      POSTGRES_DB: workgrid
+    ports:
+      - '5433:5432'
+    volumes:
+      - workgrid_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U workgrid -d workgrid']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: workgrid-mailpit
+    restart: unless-stopped
+    ports:
+      - '1025:1025'
+      - '8025:8025'
+
+volumes:
+  workgrid_pgdata:

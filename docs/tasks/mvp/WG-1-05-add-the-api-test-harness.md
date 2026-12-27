@@ -4,7 +4,7 @@
 - **Priority:** MUST HAVE
 - **Shared done definition:** [task index](../README.md)
 
-- **Status:** todo
+- **Status:** done
 - **Goal:** Make service unit tests and API integration tests runnable.
 - **PRD:** [Product Overview](../../prds/product-overview.md)
 - **TRD:** [Coding Standards](../../trds/coding-standards.md)

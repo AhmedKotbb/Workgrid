@@ -4,7 +4,7 @@
 - **Priority:** MUST HAVE
 - **Shared done definition:** [task index](../README.md)
 
-- **Status:** todo
+- **Status:** done
 - **Goal:** Boot Express with a tRPC endpoint and health check.
 - **PRD:** [Product Overview](../../prds/product-overview.md)
 - **TRD:** [Architecture Overview](../../trds/architecture-overview.md), [Coding Standards](../../trds/coding-standards.md)

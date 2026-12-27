@@ -4,7 +4,7 @@
 - **Priority:** MUST HAVE
 - **Shared done definition:** [task index](../README.md)
 
-- **Status:** todo
+- **Status:** done
 - **Goal:** Create the npm workspaces monorepo with `apps/api` and `apps/web`.
 - **PRD:** [Product Overview](../../prds/product-overview.md)
 - **TRD:** [Architecture Overview](../../trds/architecture-overview.md)
