@@ -1,4 +1,8 @@
 import { Link, useParams } from 'react-router';
+import { Card } from '../../components/Card';
+import { ErrorState } from '../../components/ErrorState';
+import { LoadingState } from '../../components/LoadingState';
+import { PageHeader } from '../../components/PageHeader';
 import { trpc } from '../../lib/trpc';
 import { OrganizationDashboard } from '../dashboard/OrganizationDashboard';
 import { PersonalDashboard } from '../dashboard/PersonalDashboard';
@@ -8,38 +12,53 @@ export function OrgHomePage() {
   const orgQuery = trpc.organization.get.useQuery({ organizationSlug: orgSlug });
 
   if (orgQuery.isLoading) {
-    return <p>Loading organization...</p>;
+    return <LoadingState label="Loading organization..." />;
   }
 
   if (orgQuery.error || !orgQuery.data) {
-    return <p className="text-red-600">Organization not found.</p>;
+    return <ErrorState message="Organization not found." />;
   }
 
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-      <h1 className="text-2xl font-semibold">{orgQuery.data.name}</h1>
-      <p className="mt-2 text-slate-600">Role: {orgQuery.data.role}</p>
-      <div className="mt-4 flex gap-4 text-sm">
-        <Link className="underline" to={`/orgs/${orgSlug}/settings`}>
-          Organization settings
-        </Link>
-        <Link className="underline" to={`/orgs/${orgSlug}/billing`}>
-          Plan and usage
-        </Link>
-        <Link className="underline" to={`/orgs/${orgSlug}/projects`}>
-          Projects
-        </Link>
-        <Link className="underline" to={`/orgs/${orgSlug}/teams`}>
-          Teams
-        </Link>
-        <Link className="underline" to={`/orgs/${orgSlug}/notifications`}>
-          Notifications
-        </Link>
-      </div>
-      <PersonalDashboard orgSlug={orgSlug} />
+    <div className="space-y-6">
+      <PageHeader
+        title="Home"
+        description={`${orgQuery.data.name} · Role: ${orgQuery.data.role}`}
+        actions={
+          <Link
+            to={`/orgs/${orgSlug}/projects`}
+            className="inline-flex min-h-[var(--touch-min)] items-center justify-center rounded-[var(--radius-control)] bg-accent px-4 font-semibold text-accent-foreground"
+          >
+            New task
+          </Link>
+        }
+      />
+      <Card>
+        <div className="flex flex-wrap gap-4 text-[length:var(--text-body)]">
+          <Link className="font-semibold text-link" to={`/orgs/${orgSlug}/settings`}>
+            Organization settings
+          </Link>
+          <Link className="font-semibold text-link" to={`/orgs/${orgSlug}/billing`}>
+            Plan and usage
+          </Link>
+          <Link className="font-semibold text-link" to={`/orgs/${orgSlug}/projects`}>
+            Projects
+          </Link>
+          <Link className="font-semibold text-link" to={`/orgs/${orgSlug}/teams`}>
+            Teams
+          </Link>
+          <Link className="font-semibold text-link" to={`/orgs/${orgSlug}/notifications`}>
+            Notifications
+          </Link>
+        </div>
+      </Card>
       {orgQuery.data.role === 'owner' || orgQuery.data.role === 'admin' ? (
         <OrganizationDashboard orgSlug={orgSlug} />
       ) : null}
-    </section>
+      <PersonalDashboard
+        orgSlug={orgSlug}
+        showStats={orgQuery.data.role !== 'owner' && orgQuery.data.role !== 'admin'}
+      />
+    </div>
   );
 }

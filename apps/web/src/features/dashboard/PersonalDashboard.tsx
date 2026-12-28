@@ -1,59 +1,102 @@
 import { Link } from 'react-router';
+import { Card } from '../../components/Card';
+import { EmptyState } from '../../components/EmptyState';
+import { ErrorState } from '../../components/ErrorState';
+import { LoadingState } from '../../components/LoadingState';
+import { TaskRow } from '../../components/TaskRow';
+import type { StatusChipValue } from '../../components/StatusChip';
 import { trpc } from '../../lib/trpc';
+import { useAuth } from '../auth/AuthProvider';
 import { getErrorMessage } from '../auth/api-error';
 
-export function PersonalDashboard({ orgSlug }: { orgSlug: string }) {
+function formatDueDate(value: Date | string | null) {
+  return value ? new Date(value).toISOString().slice(0, 10) : null;
+}
+
+export function PersonalDashboard({
+  orgSlug,
+  showStats = true,
+}: {
+  orgSlug: string;
+  showStats?: boolean;
+}) {
+  const { user } = useAuth();
   const dashboardQuery = trpc.dashboard.personal.useQuery({ organizationSlug: orgSlug });
 
   if (dashboardQuery.isLoading) {
-    return <p>Loading dashboard...</p>;
+    return <LoadingState label="Loading dashboard..." />;
   }
 
   if (dashboardQuery.error || !dashboardQuery.data) {
-    return <p className="text-sm text-red-600">{getErrorMessage(dashboardQuery.error)}</p>;
+    return <ErrorState message={getErrorMessage(dashboardQuery.error)} />;
   }
 
   const dashboard = dashboardQuery.data;
+  const assigned = dashboard.assignedOpenTasks;
+  const inProgress = assigned.filter((task) => task.status === 'in_progress').length;
+  const inReview = assigned.filter((task) => task.status === 'in_review').length;
 
   return (
-    <div className="mt-6 grid gap-4 md:grid-cols-2">
+    <div className="space-y-6">
+      {showStats ? (
+        <div className="grid gap-4 min-[700px]:grid-cols-2 min-[1100px]:grid-cols-4">
+          <StatCard label="Open tasks" value={assigned.length} />
+          <StatCard label="In progress" value={inProgress} />
+          <StatCard label="In review" value={inReview} />
+          <StatCard label="Overdue" value={dashboard.overdueTasks.length} />
+        </div>
+      ) : null}
+
       <DashboardTaskCard
         title="Assigned open tasks"
         orgSlug={orgSlug}
-        tasks={dashboard.assignedOpenTasks}
+        tasks={assigned}
         empty="You have no assigned open tasks."
+        assigneeName={user?.name}
       />
       <DashboardTaskCard
         title="Overdue tasks"
         orgSlug={orgSlug}
         tasks={dashboard.overdueTasks}
         empty="You have no overdue tasks."
+        assigneeName={user?.name}
       />
       <DashboardTaskCard
-        title="Due in the next 7 days"
+        title="Due soon"
         orgSlug={orgSlug}
         tasks={dashboard.upcomingTasks}
         empty="You have no tasks due in the next 7 days."
+        assigneeName={user?.name}
       />
-      <section className="rounded-lg border border-slate-200 p-4">
-        <h2 className="text-lg font-semibold">Projects</h2>
+
+      <Card>
+        <h2 className="text-[length:var(--text-section)] font-semibold">Projects</h2>
         <div className="mt-3 space-y-2">
           {dashboard.projects.length ? (
             dashboard.projects.map((project) => (
               <Link
                 key={project.id}
                 to={`/orgs/${orgSlug}/projects/${project.id}`}
-                className="block rounded-md border border-slate-200 px-3 py-2 hover:bg-slate-50"
+                className="flex min-h-[var(--touch-min)] items-center rounded-[var(--radius-control)] border border-border px-3 hover:bg-accent-soft"
               >
                 {project.name}
               </Link>
             ))
           ) : (
-            <p className="text-sm text-slate-600">You have no accessible projects.</p>
+            <EmptyState title="You have no accessible projects." />
           )}
         </div>
-      </section>
+      </Card>
     </div>
+  );
+}
+
+function StatCard({ label, value }: { label: string; value: number }) {
+  return (
+    <Card>
+      <p className="whitespace-nowrap text-muted">{label}</p>
+      <p className="mt-2 text-[length:var(--text-page)] font-extrabold">{value}</p>
+    </Card>
   );
 }
 
@@ -62,34 +105,43 @@ function DashboardTaskCard({
   orgSlug,
   tasks,
   empty,
+  assigneeName,
 }: {
   title: string;
   orgSlug: string;
-  tasks: Array<{ id: string; title: string; projectId: string; projectName: string; dueDate: Date | string | null }>;
+  tasks: Array<{
+    id: string;
+    title: string;
+    projectId: string;
+    projectName: string;
+    dueDate: Date | string | null;
+    status: StatusChipValue;
+    priority: string;
+  }>;
   empty: string;
+  assigneeName?: string;
 }) {
   return (
-    <section className="rounded-lg border border-slate-200 p-4">
-      <h2 className="text-lg font-semibold">{title}</h2>
-      <div className="mt-3 space-y-2">
+    <Card>
+      <h2 className="text-[length:var(--text-section)] font-semibold">{title}</h2>
+      <div className="mt-3">
         {tasks.length ? (
           tasks.map((task) => (
-            <Link
+            <TaskRow
               key={task.id}
               to={`/orgs/${orgSlug}/projects/${task.projectId}/tasks/${task.id}`}
-              className="block rounded-md border border-slate-200 px-3 py-2 hover:bg-slate-50"
-            >
-              <p className="font-medium">{task.title}</p>
-              <p className="text-sm text-slate-500">
-                {task.projectName}
-                {task.dueDate ? ` · ${new Date(task.dueDate).toISOString().slice(0, 10)}` : ''}
-              </p>
-            </Link>
+              title={task.title}
+              status={task.status}
+              priority={task.priority}
+              assigneeName={assigneeName}
+              dueLabel={formatDueDate(task.dueDate)}
+              meta={task.projectName}
+            />
           ))
         ) : (
-          <p className="text-sm text-slate-600">{empty}</p>
+          <EmptyState title={empty} />
         )}
       </div>
-    </section>
+    </Card>
   );
 }

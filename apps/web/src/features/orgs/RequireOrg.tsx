@@ -1,4 +1,5 @@
 import { Navigate, Outlet, useParams } from 'react-router';
+import { LoadingState } from '../../components/LoadingState';
 import { trpc } from '../../lib/trpc';
 
 export function RequireOrg() {
@@ -9,7 +10,7 @@ export function RequireOrg() {
   );
 
   if (orgQuery.isLoading) {
-    return <p>Loading organization...</p>;
+    return <LoadingState label="Loading organization..." />;
   }
 
   if (orgQuery.error || !orgQuery.data) {

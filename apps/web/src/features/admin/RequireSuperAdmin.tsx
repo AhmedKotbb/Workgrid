@@ -1,11 +1,14 @@
 import { Navigate, Outlet } from 'react-router';
+import { Card } from '../../components/Card';
+import { LoadingState } from '../../components/LoadingState';
+import { PageHeader } from '../../components/PageHeader';
 import { useAuth } from '../auth/AuthProvider';
 
 export function RequireSuperAdmin() {
   const { user, isLoading } = useAuth();
 
   if (isLoading) {
-    return <p>Loading session...</p>;
+    return <LoadingState label="Loading session..." />;
   }
 
   if (!user) {
@@ -14,10 +17,9 @@ export function RequireSuperAdmin() {
 
   if (!user.isSuperAdmin) {
     return (
-      <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h1 className="text-2xl font-semibold">Forbidden</h1>
-        <p className="mt-2 text-slate-600">You do not have permission to open the Super Admin area.</p>
-      </section>
+      <Card>
+        <PageHeader title="Forbidden" description="You do not have permission to open the Super Admin area." />
+      </Card>
     );
   }
 

@@ -1,11 +1,12 @@
 import { Navigate, Outlet } from 'react-router';
+import { LoadingState } from '../../components/LoadingState';
 import { useAuth } from './AuthProvider';
 
 export function RequireAuth() {
   const { user, isLoading } = useAuth();
 
   if (isLoading) {
-    return <p className="text-slate-600">Loading session...</p>;
+    return <LoadingState label="Loading session..." />;
   }
 
   if (!user) {
