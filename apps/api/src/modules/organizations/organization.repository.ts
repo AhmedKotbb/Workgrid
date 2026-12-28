@@ -36,6 +36,32 @@ export class OrganizationRepository {
     });
   }
 
+  listForAdmin() {
+    return this.prisma.organization.findMany({
+      include: {
+        plan: true,
+        _count: { select: { members: true } },
+      },
+      orderBy: { createdAt: 'desc' },
+    });
+  }
+
+  findForAdmin(id: string) {
+    return this.prisma.organization.findUnique({
+      where: { id },
+      include: {
+        plan: true,
+        members: {
+          include: {
+            user: { select: { id: true, name: true, email: true } },
+          },
+          orderBy: { createdAt: 'asc' },
+        },
+        _count: { select: { members: true } },
+      },
+    });
+  }
+
   setStatus(id: string, status: OrganizationStatus, deletedAt: Date | null) {
     return this.prisma.organization.update({
       where: { id },

@@ -29,6 +29,28 @@ export class UserRepository {
     });
   }
 
+  listForAdmin() {
+    return this.prisma.user.findMany({
+      include: { _count: { select: { memberships: true } } },
+      orderBy: { createdAt: 'desc' },
+    });
+  }
+
+  findForAdmin(id: string) {
+    return this.prisma.user.findUnique({
+      where: { id },
+      include: {
+        memberships: {
+          include: {
+            organization: { select: { id: true, name: true, slug: true, status: true } },
+          },
+          orderBy: { createdAt: 'asc' },
+        },
+        _count: { select: { memberships: true } },
+      },
+    });
+  }
+
   markEmailVerified(id: string) {
     return this.prisma.user.update({
       where: { id },

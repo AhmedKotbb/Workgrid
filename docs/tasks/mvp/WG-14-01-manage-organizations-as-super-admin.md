@@ -4,7 +4,7 @@
 - **Priority:** MUST HAVE
 - **Shared done definition:** [task index](../README.md)
 
-- **Status:** todo
+- **Status:** done
 - **Goal:** Super Admin can list, inspect, suspend, and restore organizations.
 - **PRD:** [Super Admin](../../prds/14-super-admin.md)
 - **TRD:** [Super Admin TRD](../../trds/14-super-admin.md)

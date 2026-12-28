@@ -1,6 +1,9 @@
 import { createBrowserRouter } from 'react-router';
 import { AppShell } from '../components/AppShell';
 import { AdminHomePage } from '../features/admin/AdminHomePage';
+import { AdminOrganizationPage } from '../features/admin/AdminOrganizationPage';
+import { AdminUserPage } from '../features/admin/AdminUserPage';
+import { AdminUsersPage } from '../features/admin/AdminUsersPage';
 import { RequireSuperAdmin } from '../features/admin/RequireSuperAdmin';
 import { LoginPage } from '../features/auth/LoginPage';
 import { RegisterPage } from '../features/auth/RegisterPage';
@@ -57,7 +60,12 @@ export const router = createBrowserRouter([
           },
           {
             element: <RequireSuperAdmin />,
-            children: [{ path: 'admin', element: <AdminHomePage /> }],
+            children: [
+              { path: 'admin', element: <AdminHomePage /> },
+              { path: 'admin/organizations/:organizationId', element: <AdminOrganizationPage /> },
+              { path: 'admin/users', element: <AdminUsersPage /> },
+              { path: 'admin/users/:userId', element: <AdminUserPage /> },
+            ],
           },
         ],
       },

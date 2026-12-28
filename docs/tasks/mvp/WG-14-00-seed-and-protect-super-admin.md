@@ -4,7 +4,7 @@
 - **Priority:** MUST HAVE
 - **Shared done definition:** [task index](../README.md)
 
-- **Status:** todo
+- **Status:** done
 - **Goal:** A seeded Super Admin can access the platform area.
 - **PRD:** [Super Admin](../../prds/14-super-admin.md)
 - **TRD:** [Super Admin TRD](../../trds/14-super-admin.md)

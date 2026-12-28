@@ -35,6 +35,7 @@ export function AppShell() {
                     {unreadQuery.data?.count ? ` (${unreadQuery.data.count})` : ''}
                   </Link>
                 ) : null}
+                {user.isSuperAdmin ? <Link to="/admin">Admin</Link> : null}
                 <Link to="/profile">Profile</Link>
                 <button type="button" onClick={onLogout} className="text-slate-700">
                   Log out
