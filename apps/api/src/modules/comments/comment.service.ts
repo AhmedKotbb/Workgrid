@@ -1,5 +1,6 @@
 import type { OrganizationRole } from '../../generated/prisma/client';
 import { AppError } from '../../lib/errors';
+import { NotificationService } from '../notifications/notification.service';
 import { ProjectAccessService } from '../projects/project-access.service';
 import { AuthorizationService } from '../rbac/authorization.service';
 import { TaskRepository } from '../tasks/task.repository';
@@ -11,6 +12,7 @@ export class CommentService {
     private readonly tasks: TaskRepository,
     private readonly access: ProjectAccessService,
     private readonly authorization: AuthorizationService,
+    private readonly notifications: NotificationService,
   ) {}
 
   async listByTask(
@@ -40,15 +42,28 @@ export class CommentService {
     );
     this.access.assertProjectWritable(project);
 
-    return toCommentDto(
-      await this.comments.create({
+    const comment = await this.comments.create({
+      organizationId,
+      projectId: project.id,
+      taskId: task.id,
+      authorUserId: userId,
+      body,
+    });
+
+    if (task.assigneeUserId) {
+      await this.notifications.notify({
+        recipientUserId: task.assigneeUserId,
+        actorUserId: userId,
         organizationId,
+        type: 'comment_on_assigned_task',
+        title: 'New comment',
+        body: `A comment was added to ${task.title}.`,
         projectId: project.id,
         taskId: task.id,
-        authorUserId: userId,
-        body,
-      }),
-    );
+      });
+    }
+
+    return toCommentDto(comment);
   }
 
   async update(

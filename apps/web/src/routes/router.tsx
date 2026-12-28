@@ -11,6 +11,7 @@ import { RequireAuth } from '../features/auth/RequireAuth';
 import { BillingPage } from '../features/billing/BillingPage';
 import { HomePage } from '../features/home/HomePage';
 import { InvitationPage } from '../features/invitations/InvitationPage';
+import { NotificationsPage } from '../features/notifications/NotificationsPage';
 import { OrgHomePage } from '../features/orgs/OrgHomePage';
 import { OrgSettingsPage } from '../features/orgs/OrgSettingsPage';
 import { OrgsPage } from '../features/orgs/OrgsPage';
@@ -51,6 +52,7 @@ export const router = createBrowserRouter([
               { path: 'projects/:projectId/tasks/:taskId', element: <TaskDetailPage /> },
               { path: 'teams', element: <TeamsPage /> },
               { path: 'teams/:teamId', element: <TeamDetailPage /> },
+              { path: 'notifications', element: <NotificationsPage /> },
             ],
           },
           {

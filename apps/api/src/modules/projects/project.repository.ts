@@ -20,6 +20,14 @@ export class ProjectRepository {
     });
   }
 
+  countByStatus(organizationId: string) {
+    return this.prisma.project.groupBy({
+      by: ['status'],
+      where: { organizationId, isArchived: false },
+      _count: { _all: true },
+    });
+  }
+
   setArchived(id: string, isArchived: boolean, archivedAt: Date | null) {
     return this.prisma.project.update({
       where: { id },

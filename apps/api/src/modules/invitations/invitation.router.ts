@@ -37,7 +37,12 @@ export const invitationRouter = router({
     return invitationService.list(ctx.organization.id, ctx.membership.role);
   }),
   resend: organizationProcedure.input(invitationIdSchema).mutation(({ input, ctx }) => {
-    return invitationService.resend(ctx.organization, ctx.membership.role, input.invitationId);
+    return invitationService.resend(
+      ctx.organization,
+      ctx.membership.role,
+      input.invitationId,
+      ctx.user.id,
+    );
   }),
   revoke: organizationProcedure.input(invitationIdSchema).mutation(({ input, ctx }) => {
     return invitationService.revoke(ctx.organization.id, ctx.membership.role, input.invitationId);

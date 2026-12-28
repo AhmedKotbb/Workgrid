@@ -1,5 +1,6 @@
 import { prisma } from '../../lib/prisma';
 import { authorizationService } from '../organizations/organization.container';
+import { notificationService } from '../notifications/notification.container';
 import { projectAccessService } from '../projects/project.container';
 import { taskRepository } from '../tasks/task.container';
 import { CommentRepository } from './comment.repository';
@@ -12,4 +13,5 @@ export const commentService = new CommentService(
   taskRepository,
   projectAccessService,
   authorizationService,
+  notificationService,
 );

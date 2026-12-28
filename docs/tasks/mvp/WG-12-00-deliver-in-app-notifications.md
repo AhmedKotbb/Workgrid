@@ -4,7 +4,7 @@
 - **Priority:** MUST HAVE
 - **Shared done definition:** [task index](../README.md)
 
-- **Status:** todo
+- **Status:** done
 - **Goal:** Users receive in-app notifications for core MVP events.
 - **PRD:** [Notifications](../../prds/10-notifications.md)
 - **TRD:** [Notifications TRD](../../trds/10-notifications.md)

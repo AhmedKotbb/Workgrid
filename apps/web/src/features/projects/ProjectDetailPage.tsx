@@ -3,6 +3,8 @@ import { Link, useNavigate, useParams } from 'react-router';
 import { trpc } from '../../lib/trpc';
 import { getErrorMessage } from '../auth/api-error';
 import { useAuth } from '../auth/AuthProvider';
+import { KanbanBoard } from './components/KanbanBoard';
+import { TaskListView } from './components/TaskListView';
 
 const statuses = ['planning', 'active', 'on_hold', 'completed'] as const;
 const priorities = ['low', 'medium', 'high', 'urgent'] as const;
@@ -43,6 +45,8 @@ export function ProjectDetailPage() {
   const [deadline, setDeadline] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
+  const [view, setView] = useState<'board' | 'list'>('board');
+  const utils = trpc.useUtils();
 
   useEffect(() => {
     if (projectQuery.data) {
@@ -165,23 +169,30 @@ export function ProjectDetailPage() {
         </>
       )}
       <div className="mt-8">
-        <h2 className="text-xl font-semibold">Tasks</h2>
-        <div className="mt-3 space-y-2">
-          {tasksQuery.data?.length ? (
-            tasksQuery.data.map((task) => (
-              <Link
-                key={task.id}
-                to={`/orgs/${orgSlug}/projects/${projectId}/tasks/${task.id}`}
-                className="block rounded-md border border-slate-200 px-4 py-3 hover:bg-slate-50"
-              >
-                <p className="font-medium">{task.title}</p>
-                <p className="text-sm text-slate-500">
-                  {task.status} · {task.priority}
-                </p>
-              </Link>
-            ))
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="text-xl font-semibold">{view === 'board' ? 'Board' : 'List'}</h2>
+          <div className="flex gap-2 text-sm">
+            <button
+              type="button"
+              className={view === 'board' ? 'font-semibold underline' : 'underline'}
+              onClick={() => setView('board')}
+            >
+              Board
+            </button>
+            <button
+              type="button"
+              className={view === 'list' ? 'font-semibold underline' : 'underline'}
+              onClick={() => setView('list')}
+            >
+              List
+            </button>
+          </div>
+        </div>
+        <div className="mt-3">
+          {view === 'board' ? (
+            <KanbanBoard orgSlug={orgSlug} projectId={projectId} readOnly={project.isArchived} />
           ) : (
-            <p className="text-slate-600">No tasks yet.</p>
+            <TaskListView orgSlug={orgSlug} projectId={projectId} readOnly={project.isArchived} />
           )}
         </div>
         {!project.isArchived ? (
@@ -198,6 +209,7 @@ export function ProjectDetailPage() {
                 });
                 setTaskTitle('');
                 await tasksQuery.refetch();
+                await utils.task.listByProject.invalidate();
               } catch (err) {
                 setError(getErrorMessage(err));
               }

@@ -4,7 +4,7 @@
 - **Priority:** MUST HAVE
 - **Shared done definition:** [task index](../README.md)
 
-- **Status:** todo
+- **Status:** done
 - **Goal:** Project tasks can be listed, filtered, and sorted.
 - **PRD:** [Project Views](../../prds/09-project-views.md)
 - **TRD:** [Project Views TRD](../../trds/09-project-views.md)

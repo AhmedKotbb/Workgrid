@@ -3,6 +3,7 @@ import { TokenService } from '../../lib/token.service';
 import { MailService } from '../mail/mail.service';
 import { usageLimitService } from '../billing/billing.container';
 import { authorizationService } from '../organizations/organization.container';
+import { notificationService } from '../notifications/notification.container';
 import { MembershipRepository } from '../organizations/membership.repository';
 import { UserRepository } from '../users/user.repository';
 import { InvitationRepository } from './invitation.repository';
@@ -22,4 +23,5 @@ export const invitationService = new InvitationService(
   mail,
   authorizationService,
   usageLimitService,
+  notificationService,
 );

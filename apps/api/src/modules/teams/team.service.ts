@@ -4,6 +4,7 @@ import { AppError } from '../../lib/errors';
 import { MembershipRepository } from '../organizations/membership.repository';
 import { ProjectAccessService } from '../projects/project-access.service';
 import { ProjectMemberRepository } from '../projects/project-member.repository';
+import { NotificationService } from '../notifications/notification.service';
 import { AuthorizationService } from '../rbac/authorization.service';
 import { ProjectTeamRepository } from './project-team.repository';
 import { TeamRepository, toTeamDto } from './team.repository';
@@ -16,6 +17,7 @@ export class TeamService {
     private readonly organizationMembers: MembershipRepository,
     private readonly access: ProjectAccessService,
     private readonly authorization: AuthorizationService,
+    private readonly notifications: NotificationService,
   ) {}
 
   async create(
@@ -144,6 +146,8 @@ export class TeamService {
     const team = await this.requireTeam(organizationId, teamId);
     const members = await this.teams.listMembers(team.id);
 
+    const addedUserIds: string[] = [];
+
     await prisma.$transaction(async (tx) => {
       const existing = await tx.projectTeam.findUnique({
         where: { projectId_teamId: { projectId: project.id, teamId: team.id } },
@@ -172,9 +176,22 @@ export class TeamService {
             },
             tx,
           );
+          addedUserIds.push(member.userId);
         }
       }
     });
+
+    for (const addedUserId of addedUserIds) {
+      await this.notifications.notify({
+        recipientUserId: addedUserId,
+        actorUserId: userId,
+        organizationId,
+        type: 'added_to_project',
+        title: 'Added to project',
+        body: `You were added to ${project.name}.`,
+        projectId: project.id,
+      });
+    }
 
     return { success: true as const };
   }

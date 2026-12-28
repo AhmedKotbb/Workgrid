@@ -36,6 +36,10 @@ export class MembershipRepository {
     });
   }
 
+  countByOrganization(organizationId: string) {
+    return this.prisma.organizationMember.count({ where: { organizationId } });
+  }
+
   create(data: { organizationId: string; userId: string; role: OrganizationRole }) {
     return this.prisma.organizationMember.create({ data });
   }

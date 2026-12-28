@@ -1,5 +1,6 @@
 import { prisma } from '../../lib/prisma';
 import { MembershipRepository } from '../organizations/membership.repository';
+import { notificationService } from '../notifications/notification.container';
 import { authorizationService } from '../organizations/organization.container';
 import {
   projectAccessService,
@@ -21,4 +22,5 @@ export const teamService = new TeamService(
   organizationMembers,
   projectAccessService,
   authorizationService,
+  notificationService,
 );

@@ -1,5 +1,7 @@
 import { Link, useParams } from 'react-router';
 import { trpc } from '../../lib/trpc';
+import { OrganizationDashboard } from '../dashboard/OrganizationDashboard';
+import { PersonalDashboard } from '../dashboard/PersonalDashboard';
 
 export function OrgHomePage() {
   const { orgSlug = '' } = useParams();
@@ -30,7 +32,14 @@ export function OrgHomePage() {
         <Link className="underline" to={`/orgs/${orgSlug}/teams`}>
           Teams
         </Link>
+        <Link className="underline" to={`/orgs/${orgSlug}/notifications`}>
+          Notifications
+        </Link>
       </div>
+      <PersonalDashboard orgSlug={orgSlug} />
+      {orgQuery.data.role === 'owner' || orgQuery.data.role === 'admin' ? (
+        <OrganizationDashboard orgSlug={orgSlug} />
+      ) : null}
     </section>
   );
 }

@@ -3,6 +3,7 @@ import { prisma } from '../../lib/prisma';
 import { AppError } from '../../lib/errors';
 import { UsageLimitService } from '../billing/usage-limit.service';
 import { MembershipRepository } from '../organizations/membership.repository';
+import { NotificationService } from '../notifications/notification.service';
 import { AuthorizationService } from '../rbac/authorization.service';
 import { ProjectAccessService } from './project-access.service';
 import { ProjectMemberRepository } from './project-member.repository';
@@ -16,6 +17,7 @@ export class ProjectService {
     private readonly usageLimits: UsageLimitService,
     private readonly organizationMembers: MembershipRepository,
     private readonly authorization: AuthorizationService,
+    private readonly notifications: NotificationService,
   ) {}
 
   async create(
@@ -193,11 +195,23 @@ export class ProjectService {
       throw new AppError('That person is already a project member', 'CONFLICT');
     }
 
-    return this.members.create({
+    const membership = await this.members.create({
       organizationId,
       projectId,
       userId: targetUserId,
     });
+
+    await this.notifications.notify({
+      recipientUserId: targetUserId,
+      actorUserId,
+      organizationId,
+      type: 'added_to_project',
+      title: 'Added to project',
+      body: `You were added to ${project.name}.`,
+      projectId: project.id,
+    });
+
+    return membership;
   }
 
   async removeMember(

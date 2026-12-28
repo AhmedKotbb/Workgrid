@@ -4,7 +4,7 @@
 - **Priority:** MUST HAVE
 - **Shared done definition:** [task index](../README.md)
 
-- **Status:** todo
+- **Status:** done
 - **Goal:** A member can see their work in the current organization.
 - **PRD:** [Dashboard](../../prds/12-dashboard-and-analytics.md)
 - **TRD:** [Dashboard TRD](../../trds/12-dashboard-and-analytics.md)

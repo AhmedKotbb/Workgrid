@@ -1,4 +1,23 @@
-import type { PrismaClient, Task } from '../../generated/prisma/client';
+import type { Prisma, PrismaClient, Task } from '../../generated/prisma/client';
+
+const taskListInclude = {
+  assignee: { select: { id: true, name: true, email: true } },
+  labels: { include: { label: true } },
+} satisfies Prisma.TaskInclude;
+
+export type TaskListRecord = Prisma.TaskGetPayload<{ include: typeof taskListInclude }>;
+
+export type TaskListFilters = {
+  status?: Task['status'];
+  priority?: Task['priority'];
+  assigneeUserId?: string;
+  unassigned?: boolean;
+  labelId?: string;
+  dueDateFrom?: Date;
+  dueDateTo?: Date;
+  sortBy?: 'dueDate' | 'priority' | 'createdAt' | 'title';
+  sortDir?: 'asc' | 'desc';
+};
 
 export class TaskRepository {
   constructor(private readonly prisma: PrismaClient) {}
@@ -9,10 +28,58 @@ export class TaskRepository {
     });
   }
 
-  listByProject(organizationId: string, projectId: string) {
+  listByProject(organizationId: string, projectId: string, filters: TaskListFilters = {}) {
+    const sortBy = filters.sortBy ?? 'createdAt';
+    const sortDir = filters.sortDir ?? (sortBy === 'createdAt' ? 'desc' : 'asc');
+
     return this.prisma.task.findMany({
-      where: { organizationId, projectId, parentTaskId: null },
-      orderBy: { createdAt: 'desc' },
+      where: {
+        organizationId,
+        projectId,
+        parentTaskId: null,
+        ...(filters.status ? { status: filters.status } : {}),
+        ...(filters.priority ? { priority: filters.priority } : {}),
+        ...(filters.unassigned ? { assigneeUserId: null } : {}),
+        ...(filters.assigneeUserId ? { assigneeUserId: filters.assigneeUserId } : {}),
+        ...(filters.labelId ? { labels: { some: { labelId: filters.labelId } } } : {}),
+        ...(filters.dueDateFrom || filters.dueDateTo
+          ? {
+              dueDate: {
+                ...(filters.dueDateFrom ? { gte: filters.dueDateFrom } : {}),
+                ...(filters.dueDateTo ? { lte: filters.dueDateTo } : {}),
+              },
+            }
+          : {}),
+      },
+      include: taskListInclude,
+      orderBy:
+        sortBy === 'dueDate'
+          ? [{ dueDate: { sort: sortDir, nulls: 'last' } }, { createdAt: 'desc' }]
+          : [{ [sortBy]: sortDir }],
+    });
+  }
+
+  listAssignedOpen(organizationId: string, userId: string) {
+    return this.prisma.task.findMany({
+      where: {
+        organizationId,
+        assigneeUserId: userId,
+        status: { not: 'done' },
+        project: { isArchived: false },
+      },
+      include: { project: { select: { id: true, name: true } } },
+      orderBy: [{ dueDate: { sort: 'asc', nulls: 'last' } }, { createdAt: 'desc' }],
+    });
+  }
+
+  countByStatus(organizationId: string) {
+    return this.prisma.task.groupBy({
+      by: ['status'],
+      where: {
+        organizationId,
+        project: { isArchived: false },
+      },
+      _count: { _all: true },
     });
   }
 
@@ -87,5 +154,21 @@ export function toTaskDto(task: Task) {
     completedAt: task.completedAt,
     createdAt: task.createdAt,
     updatedAt: task.updatedAt,
+  };
+}
+
+export function toTaskListDto(task: TaskListRecord) {
+  return {
+    ...toTaskDto(task),
+    assignee: task.assignee,
+    labels: task.labels.map((item) => ({
+      id: item.label.id,
+      organizationId: item.label.organizationId,
+      projectId: item.label.projectId,
+      name: item.label.name,
+      color: item.label.color,
+      createdAt: item.label.createdAt,
+      updatedAt: item.label.updatedAt,
+    })),
   };
 }

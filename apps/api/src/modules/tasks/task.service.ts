@@ -3,8 +3,10 @@ import { AppError } from '../../lib/errors';
 import { UsageLimitService } from '../billing/usage-limit.service';
 import { ProjectAccessService } from '../projects/project-access.service';
 import { ProjectMemberRepository } from '../projects/project-member.repository';
+import { LabelRepository } from '../labels/label.repository';
+import { NotificationService } from '../notifications/notification.service';
 import { AuthorizationService } from '../rbac/authorization.service';
-import { TaskRepository, toTaskDto } from './task.repository';
+import { TaskRepository, toTaskDto, toTaskListDto, type TaskListFilters } from './task.repository';
 
 export class TaskService {
   constructor(
@@ -13,6 +15,8 @@ export class TaskService {
     private readonly usageLimits: UsageLimitService,
     private readonly projectMembers: ProjectMemberRepository,
     private readonly authorization: AuthorizationService,
+    private readonly labels: LabelRepository,
+    private readonly notifications: NotificationService,
   ) {}
 
   async create(
@@ -57,10 +61,30 @@ export class TaskService {
     projectId: string,
     userId: string,
     role: OrganizationRole,
+    filters: TaskListFilters = {},
   ) {
     await this.access.requireVisibleProject(organizationId, projectId, userId, role);
-    const tasks = await this.tasks.listByProject(organizationId, projectId);
-    return tasks.map(toTaskDto);
+
+    if (filters.unassigned && filters.assigneeUserId) {
+      throw new AppError('Choose either an assignee or unassigned tasks', 'BAD_REQUEST');
+    }
+
+    if (filters.dueDateFrom && filters.dueDateTo && filters.dueDateFrom > filters.dueDateTo) {
+      throw new AppError('dueDateFrom must be on or before dueDateTo', 'BAD_REQUEST');
+    }
+
+    if (filters.labelId) {
+      const label = await this.labels.findByIdForOrganization(filters.labelId, organizationId);
+      if (!label || label.projectId !== projectId) {
+        throw new AppError('Invalid filter', 'BAD_REQUEST');
+      }
+    }
+
+    const tasks = await this.tasks.listByProject(organizationId, projectId, {
+      ...filters,
+      dueDateTo: filters.dueDateTo ? endOfUtcDay(filters.dueDateTo) : undefined,
+    });
+    return tasks.map(toTaskListDto);
   }
 
   async get(organizationId: string, taskId: string, userId: string, role: OrganizationRole) {
@@ -109,6 +133,16 @@ export class TaskService {
     );
   }
 
+  async updateStatus(
+    organizationId: string,
+    taskId: string,
+    userId: string,
+    role: OrganizationRole,
+    status: 'todo' | 'in_progress' | 'in_review' | 'done',
+  ) {
+    return this.update(organizationId, taskId, userId, role, { status });
+  }
+
   async assign(
     organizationId: string,
     taskId: string,
@@ -132,7 +166,22 @@ export class TaskService {
       }
     }
 
-    return toTaskDto(await this.tasks.update(task.id, { assigneeUserId }));
+    const updated = await this.tasks.update(task.id, { assigneeUserId });
+
+    if (assigneeUserId && assigneeUserId !== task.assigneeUserId) {
+      await this.notifications.notify({
+        recipientUserId: assigneeUserId,
+        actorUserId: userId,
+        organizationId,
+        type: 'task_assigned',
+        title: 'Task assigned',
+        body: `You were assigned to ${updated.title}.`,
+        projectId: project.id,
+        taskId: updated.id,
+      });
+    }
+
+    return toTaskDto(updated);
   }
 
   async delete(organizationId: string, taskId: string, userId: string, role: OrganizationRole) {
@@ -163,4 +212,8 @@ export class TaskService {
     await this.access.requireVisibleProject(organizationId, task.projectId, userId, role);
     return task;
   }
+}
+
+function endOfUtcDay(value: Date) {
+  return new Date(Date.UTC(value.getUTCFullYear(), value.getUTCMonth(), value.getUTCDate(), 23, 59, 59, 999));
 }

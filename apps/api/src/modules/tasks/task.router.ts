@@ -8,6 +8,7 @@ import {
   listTasksSchema,
   taskIdSchema,
   updateTaskSchema,
+  updateTaskStatusSchema,
 } from './task.schemas';
 
 export const taskRouter = router({
@@ -25,6 +26,17 @@ export const taskRouter = router({
       input.projectId,
       ctx.user.id,
       ctx.membership.role,
+      {
+        status: input.status,
+        priority: input.priority,
+        assigneeUserId: input.assigneeUserId,
+        unassigned: input.unassigned,
+        labelId: input.labelId,
+        dueDateFrom: input.dueDateFrom,
+        dueDateTo: input.dueDateTo,
+        sortBy: input.sortBy,
+        sortDir: input.sortDir,
+      },
     );
   }),
   get: organizationProcedure.input(taskIdSchema).query(({ input, ctx }) => {
@@ -38,6 +50,15 @@ export const taskRouter = router({
       priority: input.priority,
       dueDate: input.dueDate,
     });
+  }),
+  updateStatus: organizationProcedure.input(updateTaskStatusSchema).mutation(({ input, ctx }) => {
+    return taskService.updateStatus(
+      ctx.organization.id,
+      input.taskId,
+      ctx.user.id,
+      ctx.membership.role,
+      input.status,
+    );
   }),
   assign: organizationProcedure.input(assignTaskSchema).mutation(({ input, ctx }) => {
     return taskService.assign(

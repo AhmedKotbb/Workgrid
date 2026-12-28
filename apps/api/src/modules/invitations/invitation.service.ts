@@ -12,6 +12,7 @@ import { MembershipRepository } from '../organizations/membership.repository';
 import { AuthorizationService } from '../rbac/authorization.service';
 import { UserRepository } from '../users/user.repository';
 import { UsageLimitService } from '../billing/usage-limit.service';
+import { NotificationService } from '../notifications/notification.service';
 import { InvitationRepository, toInvitationDto } from './invitation.repository';
 
 const INVITATION_DURATION_MS = 7 * 24 * 60 * 60 * 1000;
@@ -27,6 +28,7 @@ export class InvitationService {
     private readonly mail: MailService,
     private readonly authorization: AuthorizationService,
     private readonly usageLimits: UsageLimitService,
+    private readonly notifications: NotificationService,
   ) {}
 
   async create(
@@ -64,6 +66,13 @@ export class InvitationService {
     });
 
     await this.mail.sendInvitationEmail(email, token, organization.name, input.role);
+    await this.notifications.notifyInvitation({
+      email,
+      actorUserId,
+      organizationId: organization.id,
+      invitationId: invitation.id,
+      organizationName: organization.name,
+    });
 
     return toInvitationDto(invitation);
   }
@@ -123,6 +132,7 @@ export class InvitationService {
     organization: Organization,
     actorRole: OrganizationRole,
     invitationId: string,
+    actorUserId: string,
   ) {
     this.authorization.assertCanInvite(actorRole);
     const invitation = await this.invitations.findByIdForOrganization(invitationId, organization.id);
@@ -144,6 +154,13 @@ export class InvitationService {
     });
 
     await this.mail.sendInvitationEmail(invitation.email, token, organization.name, invitation.role);
+    await this.notifications.notifyInvitation({
+      email: invitation.email,
+      actorUserId,
+      organizationId: organization.id,
+      invitationId: invitation.id,
+      organizationName: organization.name,
+    });
     return toInvitationDto(updated);
   }
 
