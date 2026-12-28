@@ -1,4 +1,5 @@
 import { prisma } from '../../lib/prisma';
+import { ProjectMemberRepository } from '../projects/project-member.repository';
 import { AuthorizationService } from '../rbac/authorization.service';
 import { MembershipRepository } from './membership.repository';
 import { MembershipService } from './membership.service';
@@ -9,6 +10,7 @@ import { TenantService } from './tenant.service';
 
 const organizations = new OrganizationRepository(prisma);
 const memberships = new MembershipRepository(prisma);
+const projectMembers = new ProjectMemberRepository(prisma);
 
 export const authorizationService = new AuthorizationService();
 export const slugService = new SlugService(organizations);
@@ -19,4 +21,8 @@ export const organizationService = new OrganizationService(
   slugService,
   authorizationService,
 );
-export const membershipService = new MembershipService(memberships, authorizationService);
+export const membershipService = new MembershipService(
+  memberships,
+  authorizationService,
+  projectMembers,
+);

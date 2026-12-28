@@ -4,7 +4,7 @@
 - **Priority:** MUST HAVE
 - **Shared done definition:** [task index](../README.md)
 
-- **Status:** todo
+- **Status:** done
 - **Goal:** Tasks can be assigned to project members and tracked by status, priority, and due date.
 - **PRD:** [Tasks](../../prds/07-tasks.md)
 - **TRD:** [Tasks TRD](../../trds/07-tasks.md)

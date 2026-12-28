@@ -4,7 +4,7 @@
 - **Priority:** MUST HAVE
 - **Shared done definition:** [task index](../README.md)
 
-- **Status:** todo
+- **Status:** done
 - **Goal:** Task creator, Owner, or Admin can delete a task.
 - **PRD:** [Tasks](../../prds/07-tasks.md)
 - **TRD:** [Tasks TRD](../../trds/07-tasks.md)

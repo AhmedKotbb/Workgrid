@@ -4,7 +4,7 @@
 - **Priority:** MUST HAVE
 - **Shared done definition:** [task index](../README.md)
 
-- **Status:** todo
+- **Status:** done
 - **Goal:** Authorized users can update project name, description, status, priority, and deadline.
 - **PRD:** [Projects](../../prds/06-projects.md)
 - **TRD:** [Projects TRD](../../trds/06-projects.md)

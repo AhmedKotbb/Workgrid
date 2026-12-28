@@ -16,6 +16,9 @@ import { OrgSettingsPage } from '../features/orgs/OrgSettingsPage';
 import { OrgsPage } from '../features/orgs/OrgsPage';
 import { RequireOrg } from '../features/orgs/RequireOrg';
 import { ProfilePage } from '../features/profile/ProfilePage';
+import { ProjectDetailPage } from '../features/projects/ProjectDetailPage';
+import { ProjectsPage } from '../features/projects/ProjectsPage';
+import { TaskDetailPage } from '../features/tasks/TaskDetailPage';
 
 export const router = createBrowserRouter([
   {
@@ -41,6 +44,9 @@ export const router = createBrowserRouter([
               { index: true, element: <OrgHomePage /> },
               { path: 'settings', element: <OrgSettingsPage /> },
               { path: 'billing', element: <BillingPage /> },
+              { path: 'projects', element: <ProjectsPage /> },
+              { path: 'projects/:projectId', element: <ProjectDetailPage /> },
+              { path: 'projects/:projectId/tasks/:taskId', element: <TaskDetailPage /> },
             ],
           },
           {

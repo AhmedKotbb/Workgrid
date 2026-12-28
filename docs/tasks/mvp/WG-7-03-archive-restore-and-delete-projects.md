@@ -4,7 +4,7 @@
 - **Priority:** MUST HAVE
 - **Shared done definition:** [task index](../README.md)
 
-- **Status:** todo
+- **Status:** done
 - **Goal:** Projects can be archived, restored, and permanently deleted after archive.
 - **PRD:** [Projects](../../prds/06-projects.md)
 - **TRD:** [Projects TRD](../../trds/06-projects.md)

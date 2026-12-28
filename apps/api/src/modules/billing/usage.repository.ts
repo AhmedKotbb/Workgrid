@@ -9,14 +9,16 @@ export class UsageRepository {
     });
   }
 
-  countProjects(_organizationId: string) {
-    // Project tables are added in WG-7. Until then usage is zero.
-    return Promise.resolve(0);
+  countProjects(organizationId: string) {
+    return this.prisma.project.count({
+      where: { organizationId },
+    });
   }
 
-  countTasksForProject(_organizationId: string, _projectId: string) {
-    // Task tables are added in WG-8. Until then usage is zero.
-    return Promise.resolve(0);
+  countTasksForProject(organizationId: string, projectId: string) {
+    return this.prisma.task.count({
+      where: { organizationId, projectId },
+    });
   }
 
   findOrganizationPlan(organizationId: string) {

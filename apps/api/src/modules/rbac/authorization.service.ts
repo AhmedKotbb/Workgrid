@@ -1,4 +1,4 @@
-import type { OrganizationRole, User } from '../../generated/prisma/client';
+import type { OrganizationRole, Project, ProjectMember, User } from '../../generated/prisma/client';
 import { AppError } from '../../lib/errors';
 
 export class AuthorizationService {
@@ -58,5 +58,52 @@ export class AuthorizationService {
 
   assertCanDeleteOrganization(role: OrganizationRole) {
     this.assertOwner(role);
+  }
+
+  assertCanAccessProject(
+    role: OrganizationRole,
+    projectMembership: ProjectMember | null,
+  ) {
+    if (role === 'owner' || role === 'admin') {
+      return;
+    }
+
+    if (!projectMembership) {
+      throw new AppError('Project not found', 'NOT_FOUND');
+    }
+  }
+
+  assertCanDeleteTask(
+    role: OrganizationRole,
+    task: { createdByUserId: string },
+    actorUserId: string,
+    projectMembership: ProjectMember | null,
+  ) {
+    if (role === 'owner' || role === 'admin') {
+      return;
+    }
+
+    if (task.createdByUserId === actorUserId && projectMembership) {
+      return;
+    }
+
+    throw new AppError('You do not have permission to do that', 'FORBIDDEN');
+  }
+
+  assertCanManageProject(
+    role: OrganizationRole,
+    project: Pick<Project, 'createdByUserId'>,
+    actorUserId: string,
+    projectMembership: ProjectMember | null,
+  ) {
+    if (role === 'owner' || role === 'admin') {
+      return;
+    }
+
+    if (project.createdByUserId === actorUserId && projectMembership) {
+      return;
+    }
+
+    throw new AppError('You do not have permission to do that', 'FORBIDDEN');
   }
 }

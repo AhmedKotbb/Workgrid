@@ -4,7 +4,7 @@
 - **Priority:** MUST HAVE
 - **Shared done definition:** [task index](../README.md)
 
-- **Status:** todo
+- **Status:** done
 - **Goal:** Organization members can create projects and see only the projects they are allowed to see.
 - **PRD:** [Projects](../../prds/06-projects.md)
 - **TRD:** [Projects TRD](../../trds/06-projects.md)

@@ -1,12 +1,15 @@
 import type { OrganizationRole } from '../../generated/prisma/client';
 import { AppError } from '../../lib/errors';
 import { AuthorizationService } from '../rbac/authorization.service';
+import { prisma } from '../../lib/prisma';
+import { ProjectMemberRepository } from '../projects/project-member.repository';
 import { MembershipRepository } from './membership.repository';
 
 export class MembershipService {
   constructor(
     private readonly memberships: MembershipRepository,
     private readonly authorization: AuthorizationService,
+    private readonly projectMembers: ProjectMemberRepository,
   ) {}
 
   listMembers(organizationId: string) {
@@ -60,8 +63,11 @@ export class MembershipService {
     return { success: true as const };
   }
 
-  async cleanupMemberAccess(_organizationId: string, _userId: string) {
-    // Team memberships, project memberships, and task assignments are removed here
-    // once those tables exist.
+  async cleanupMemberAccess(organizationId: string, userId: string) {
+    await this.projectMembers.deleteByOrganizationUser(organizationId, userId);
+    await prisma.task.updateMany({
+      where: { organizationId, assigneeUserId: userId },
+      data: { assigneeUserId: null },
+    });
   }
 }
