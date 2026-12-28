@@ -4,7 +4,7 @@
 - **Priority:** MUST HAVE
 - **Shared done definition:** [task index](../README.md)
 
-- **Status:** todo
+- **Status:** done
 - **Goal:** Owner and Admin can assign a team to a project and grant project access to current team members.
 - **PRD:** [Teams](../../prds/05-teams.md)
 - **TRD:** [Teams TRD](../../trds/05-teams.md)

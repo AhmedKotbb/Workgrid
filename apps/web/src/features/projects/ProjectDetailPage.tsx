@@ -30,7 +30,12 @@ export function ProjectDetailPage() {
   const archiveProject = trpc.project.archive.useMutation();
   const restoreProject = trpc.project.restore.useMutation();
   const deleteProject = trpc.project.delete.useMutation();
+  const teamsQuery = trpc.team.list.useQuery({ organizationSlug: orgSlug });
+  const projectTeamsQuery = trpc.team.listForProject.useQuery({ organizationSlug: orgSlug, projectId });
+  const assignTeam = trpc.team.assignToProject.useMutation();
+  const unassignTeam = trpc.team.unassignFromProject.useMutation();
   const [memberUserId, setMemberUserId] = useState('');
+  const [teamId, setTeamId] = useState('');
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
   const [status, setStatus] = useState<(typeof statuses)[number]>('planning');
@@ -63,6 +68,7 @@ export function ProjectDetailPage() {
   const role = orgQuery.data?.role;
   const canManage =
     role === 'owner' || role === 'admin' || project.createdByUserId === user?.id;
+  const canManageTeams = role === 'owner' || role === 'admin';
 
   async function onSave(event: FormEvent) {
     event.preventDefault();
@@ -386,6 +392,86 @@ export function ProjectDetailPage() {
           </form>
         ) : null}
         {error && !canManage ? <p className="mt-3 text-sm text-red-600">{error}</p> : null}
+      </div>
+      <div className="mt-8">
+        <h2 className="text-xl font-semibold">Assigned teams</h2>
+        <div className="mt-3 space-y-2">
+          {projectTeamsQuery.data?.length ? (
+            projectTeamsQuery.data.map((team) => (
+              <div
+                key={team.id}
+                className="flex items-center justify-between rounded-md border border-slate-200 px-4 py-3"
+              >
+                <Link className="font-medium underline" to={`/orgs/${orgSlug}/teams/${team.id}`}>
+                  {team.name}
+                </Link>
+                {canManageTeams && !project.isArchived ? (
+                  <button
+                    type="button"
+                    className="text-sm text-red-600 underline"
+                    onClick={async () => {
+                      setError(null);
+                      try {
+                        await unassignTeam.mutateAsync({
+                          organizationSlug: orgSlug,
+                          projectId,
+                          teamId: team.id,
+                        });
+                        await projectTeamsQuery.refetch();
+                      } catch (err) {
+                        setError(getErrorMessage(err));
+                      }
+                    }}
+                  >
+                    Unassign
+                  </button>
+                ) : null}
+              </div>
+            ))
+          ) : (
+            <p className="text-slate-600">No teams assigned.</p>
+          )}
+        </div>
+        {canManageTeams && !project.isArchived ? (
+          <form
+            className="mt-4 flex gap-2"
+            onSubmit={async (event) => {
+              event.preventDefault();
+              setError(null);
+              try {
+                await assignTeam.mutateAsync({
+                  organizationSlug: orgSlug,
+                  projectId,
+                  teamId,
+                });
+                setTeamId('');
+                await projectTeamsQuery.refetch();
+                await membersQuery.refetch();
+              } catch (err) {
+                setError(getErrorMessage(err));
+              }
+            }}
+          >
+            <select
+              className="flex-1 rounded-md border border-slate-300 px-3 py-2"
+              value={teamId}
+              onChange={(event) => setTeamId(event.target.value)}
+              required
+            >
+              <option value="">Assign a team</option>
+              {teamsQuery.data
+                ?.filter((team) => !projectTeamsQuery.data?.some((assigned) => assigned.id === team.id))
+                .map((team) => (
+                  <option key={team.id} value={team.id}>
+                    {team.name}
+                  </option>
+                ))}
+            </select>
+            <button className="rounded-md bg-slate-900 px-4 py-2 text-white" type="submit">
+              Assign
+            </button>
+          </form>
+        ) : null}
       </div>
       <div className="mt-6 flex gap-4 text-sm">
         {canManage && !project.isArchived ? (

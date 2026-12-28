@@ -2,11 +2,22 @@ import { FormEvent, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { trpc } from '../../lib/trpc';
 import { getErrorMessage } from '../auth/api-error';
+import { useAuth } from '../auth/AuthProvider';
 
 export function TaskDetailPage() {
   const { orgSlug = '', projectId = '', taskId = '' } = useParams();
   const navigate = useNavigate();
+  const { user } = useAuth();
+  const orgQuery = trpc.organization.get.useQuery({ organizationSlug: orgSlug });
+  const projectQuery = trpc.project.get.useQuery({ organizationSlug: orgSlug, projectId });
   const taskQuery = trpc.task.get.useQuery({ organizationSlug: orgSlug, taskId });
+  const commentsQuery = trpc.comment.listByTask.useQuery({ organizationSlug: orgSlug, taskId });
+  const createComment = trpc.comment.create.useMutation();
+  const updateComment = trpc.comment.update.useMutation();
+  const deleteComment = trpc.comment.delete.useMutation();
+  const [commentBody, setCommentBody] = useState('');
+  const [editingCommentId, setEditingCommentId] = useState<string | null>(null);
+  const [editingBody, setEditingBody] = useState('');
   const updateTask = trpc.task.update.useMutation();
   const assignTask = trpc.task.assign.useMutation();
   const membersQuery = trpc.project.listMembers.useQuery({ organizationSlug: orgSlug, projectId });
@@ -38,13 +49,17 @@ export function TaskDetailPage() {
     }
   }, [taskQuery.data]);
 
-  if (taskQuery.isLoading) {
+  if (taskQuery.isLoading || projectQuery.isLoading || orgQuery.isLoading) {
     return <p>Loading task...</p>;
   }
 
   if (taskQuery.error || !taskQuery.data) {
     return <p className="text-red-600">Task not found.</p>;
   }
+
+  const isArchived = Boolean(projectQuery.data?.isArchived);
+  const role = orgQuery.data?.role;
+  const canDeleteAnyComment = role === 'owner' || role === 'admin';
 
   async function onSave(event: FormEvent) {
     event.preventDefault();
@@ -262,22 +277,151 @@ export function TaskDetailPage() {
           </button>
         </form>
       </div>
-      <button
-        type="button"
-        className="mt-6 text-sm text-red-600 underline"
-        onClick={async () => {
-          if (!window.confirm('Delete this task?')) return;
-          setError(null);
-          try {
-            await deleteTask.mutateAsync({ organizationSlug: orgSlug, taskId });
-            navigate(`/orgs/${orgSlug}/projects/${projectId}`);
-          } catch (err) {
-            setError(getErrorMessage(err));
-          }
-        }}
-      >
-        Delete task
-      </button>
+      <div className="mt-8">
+        <h2 className="text-xl font-semibold">Comments</h2>
+        <div className="mt-3 space-y-3">
+          {commentsQuery.data?.length ? (
+            commentsQuery.data.map((comment) => (
+              <div key={comment.id} className="rounded-md border border-slate-200 px-4 py-3">
+                <p className="text-sm text-slate-500">
+                  {comment.author.name} · {new Date(comment.createdAt).toLocaleString()}
+                  {comment.isEdited ? ' · edited' : ''}
+                </p>
+                {editingCommentId === comment.id ? (
+                  <form
+                    className="mt-2 space-y-2"
+                    onSubmit={async (event) => {
+                      event.preventDefault();
+                      setError(null);
+                      try {
+                        await updateComment.mutateAsync({
+                          organizationSlug: orgSlug,
+                          commentId: comment.id,
+                          body: editingBody,
+                        });
+                        setEditingCommentId(null);
+                        await commentsQuery.refetch();
+                      } catch (err) {
+                        setError(getErrorMessage(err));
+                      }
+                    }}
+                  >
+                    <textarea
+                      className="w-full rounded-md border border-slate-300 px-3 py-2"
+                      value={editingBody}
+                      onChange={(event) => setEditingBody(event.target.value)}
+                      required
+                    />
+                    <div className="flex gap-3 text-sm">
+                      <button className="underline" type="submit">
+                        Save
+                      </button>
+                      <button
+                        className="underline"
+                        type="button"
+                        onClick={() => setEditingCommentId(null)}
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  </form>
+                ) : (
+                  <p className="mt-2 whitespace-pre-wrap">{comment.body}</p>
+                )}
+                {!isArchived ? (
+                  <div className="mt-2 flex gap-3 text-sm">
+                    {comment.authorUserId === user?.id ? (
+                      <button
+                        type="button"
+                        className="underline"
+                        onClick={() => {
+                          setEditingCommentId(comment.id);
+                          setEditingBody(comment.body);
+                        }}
+                      >
+                        Edit
+                      </button>
+                    ) : null}
+                    {comment.authorUserId === user?.id || canDeleteAnyComment ? (
+                      <button
+                        type="button"
+                        className="text-red-600 underline"
+                        onClick={async () => {
+                          setError(null);
+                          try {
+                            await deleteComment.mutateAsync({
+                              organizationSlug: orgSlug,
+                              commentId: comment.id,
+                            });
+                            await commentsQuery.refetch();
+                          } catch (err) {
+                            setError(getErrorMessage(err));
+                          }
+                        }}
+                      >
+                        Delete
+                      </button>
+                    ) : null}
+                  </div>
+                ) : null}
+              </div>
+            ))
+          ) : (
+            <p className="text-slate-600">No comments yet.</p>
+          )}
+        </div>
+        {!isArchived ? (
+          <form
+            className="mt-4 space-y-2"
+            onSubmit={async (event) => {
+              event.preventDefault();
+              setError(null);
+              try {
+                await createComment.mutateAsync({
+                  organizationSlug: orgSlug,
+                  taskId,
+                  body: commentBody,
+                });
+                setCommentBody('');
+                await commentsQuery.refetch();
+              } catch (err) {
+                setError(getErrorMessage(err));
+              }
+            }}
+          >
+            <textarea
+              className="w-full rounded-md border border-slate-300 px-3 py-2"
+              value={commentBody}
+              onChange={(event) => setCommentBody(event.target.value)}
+              placeholder="Write a comment"
+              required
+            />
+            <button className="rounded-md bg-slate-900 px-4 py-2 text-white" type="submit">
+              Add comment
+            </button>
+          </form>
+        ) : (
+          <p className="mt-3 text-sm text-amber-800">Comments are read-only while this project is archived.</p>
+        )}
+      </div>
+      {!isArchived ? (
+        <button
+          type="button"
+          className="mt-6 text-sm text-red-600 underline"
+          onClick={async () => {
+            if (!window.confirm('Delete this task?')) return;
+            setError(null);
+            try {
+              await deleteTask.mutateAsync({ organizationSlug: orgSlug, taskId });
+              navigate(`/orgs/${orgSlug}/projects/${projectId}`);
+            } catch (err) {
+              setError(getErrorMessage(err));
+            }
+          }}
+        >
+          Delete task
+        </button>
+      ) : null}
       <Link
         className="mt-6 inline-block text-sm underline"
         to={`/orgs/${orgSlug}/projects/${projectId}`}

@@ -4,7 +4,7 @@
 - **Priority:** MUST HAVE
 - **Shared done definition:** [task index](../README.md)
 
-- **Status:** todo
+- **Status:** done
 - **Goal:** Owner and Admin can create teams and manage team members.
 - **PRD:** [Teams](../../prds/05-teams.md)
 - **TRD:** [Teams TRD](../../trds/05-teams.md)

@@ -27,6 +27,9 @@ export function OrgHomePage() {
         <Link className="underline" to={`/orgs/${orgSlug}/projects`}>
           Projects
         </Link>
+        <Link className="underline" to={`/orgs/${orgSlug}/teams`}>
+          Teams
+        </Link>
       </div>
     </section>
   );

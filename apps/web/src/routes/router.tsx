@@ -19,6 +19,8 @@ import { ProfilePage } from '../features/profile/ProfilePage';
 import { ProjectDetailPage } from '../features/projects/ProjectDetailPage';
 import { ProjectsPage } from '../features/projects/ProjectsPage';
 import { TaskDetailPage } from '../features/tasks/TaskDetailPage';
+import { TeamDetailPage } from '../features/teams/TeamDetailPage';
+import { TeamsPage } from '../features/teams/TeamsPage';
 
 export const router = createBrowserRouter([
   {
@@ -47,6 +49,8 @@ export const router = createBrowserRouter([
               { path: 'projects', element: <ProjectsPage /> },
               { path: 'projects/:projectId', element: <ProjectDetailPage /> },
               { path: 'projects/:projectId/tasks/:taskId', element: <TaskDetailPage /> },
+              { path: 'teams', element: <TeamsPage /> },
+              { path: 'teams/:teamId', element: <TeamDetailPage /> },
             ],
           },
           {

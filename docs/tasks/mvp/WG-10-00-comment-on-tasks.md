@@ -4,7 +4,7 @@
 - **Priority:** MUST HAVE
 - **Shared done definition:** [task index](../README.md)
 
-- **Status:** todo
+- **Status:** done
 - **Goal:** Users with project access can discuss a task with comments.
 - **PRD:** [Comments](../../prds/08-comments-and-collaboration.md)
 - **TRD:** [Comments TRD](../../trds/08-comments-and-collaboration.md)

@@ -41,6 +41,8 @@ model User {
   projectMemberships ProjectMember[]
   createdTasks Task[] @relation("TaskCreator")
   assignedTasks Task[] @relation("TaskAssignee")
+  teamMemberships TeamMember[]
+  comments Comment[]
 }
 
 enum TaskStatus {
@@ -116,6 +118,10 @@ model Organization {
   tasks       Task[]
   labels      Label[]
   taskLabels  TaskLabel[]
+  teams       Team[]
+  teamMembers TeamMember[]
+  projectTeams ProjectTeam[]
+  comments    Comment[]
 
   @@index([ownerUserId])
   @@index([planId])
@@ -152,6 +158,8 @@ model Project {
   members         ProjectMember[]
   tasks           Task[]
   labels          Label[]
+  teams           ProjectTeam[]
+  comments        Comment[]
 
   @@index([organizationId])
   @@index([createdByUserId])
@@ -194,6 +202,7 @@ model Task {
   createdBy       User         @relation("TaskCreator", fields: [createdByUserId], references: [id])
   assignee        User?        @relation("TaskAssignee", fields: [assigneeUserId], references: [id])
   labels          TaskLabel[]
+  comments        Comment[]
 
   @@index([projectId])
   @@index([organizationId])
@@ -230,6 +239,75 @@ model TaskLabel {
   @@unique([taskId, labelId])
   @@index([organizationId])
   @@index([labelId])
+}
+
+model Team {
+  id             String       @id @default(uuid()) @db.Uuid
+  organizationId String       @db.Uuid
+  name           String
+  description    String?
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  members        TeamMember[]
+  projects       ProjectTeam[]
+
+  @@unique([organizationId, name])
+  @@index([organizationId])
+}
+
+model TeamMember {
+  id             String       @id @default(uuid()) @db.Uuid
+  organizationId String       @db.Uuid
+  teamId         String       @db.Uuid
+  userId         String       @db.Uuid
+  createdAt      DateTime     @default(now())
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  team           Team         @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([teamId, userId])
+  @@index([organizationId])
+  @@index([userId])
+}
+
+model ProjectTeam {
+  id             String       @id @default(uuid()) @db.Uuid
+  organizationId String       @db.Uuid
+  projectId      String       @db.Uuid
+  teamId         String       @db.Uuid
+  createdAt      DateTime     @default(now())
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  project        Project      @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  team           Team         @relation(fields: [teamId], references: [id], onDelete: Cascade)
+
+  @@unique([projectId, teamId])
+  @@index([organizationId])
+  @@index([teamId])
+}
+
+model Comment {
+  id              String       @id @default(uuid()) @db.Uuid
+  organizationId  String       @db.Uuid
+  projectId       String       @db.Uuid
+  taskId          String       @db.Uuid
+  parentCommentId String?      @db.Uuid
+  authorUserId    String       @db.Uuid
+  body            String
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+  organization    Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  project         Project      @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  task            Task         @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  parent          Comment?     @relation("CommentReplies", fields: [parentCommentId], references: [id], onDelete: Cascade)
+  replies         Comment[]    @relation("CommentReplies")
+  author          User         @relation(fields: [authorUserId], references: [id])
+
+  @@index([taskId])
+  @@index([organizationId])
+  @@index([projectId])
+  @@index([authorUserId])
+  @@index([parentCommentId])
 }
 
 model OrganizationInvitation {

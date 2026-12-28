@@ -3,6 +3,7 @@ import { AppError } from '../../lib/errors';
 import { AuthorizationService } from '../rbac/authorization.service';
 import { prisma } from '../../lib/prisma';
 import { ProjectMemberRepository } from '../projects/project-member.repository';
+import { TeamRepository } from '../teams/team.repository';
 import { MembershipRepository } from './membership.repository';
 
 export class MembershipService {
@@ -10,6 +11,7 @@ export class MembershipService {
     private readonly memberships: MembershipRepository,
     private readonly authorization: AuthorizationService,
     private readonly projectMembers: ProjectMemberRepository,
+    private readonly teams: TeamRepository,
   ) {}
 
   listMembers(organizationId: string) {
@@ -65,6 +67,7 @@ export class MembershipService {
 
   async cleanupMemberAccess(organizationId: string, userId: string) {
     await this.projectMembers.deleteByOrganizationUser(organizationId, userId);
+    await this.teams.deleteMembersByOrganizationUser(organizationId, userId);
     await prisma.task.updateMany({
       where: { organizationId, assigneeUserId: userId },
       data: { assigneeUserId: null },
