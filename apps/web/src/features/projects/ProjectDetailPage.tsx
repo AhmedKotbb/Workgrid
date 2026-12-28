@@ -1,5 +1,13 @@
 import { FormEvent, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
+import { Button } from '../../components/Button';
+import { Card } from '../../components/Card';
+import { EmptyState } from '../../components/EmptyState';
+import { ErrorState } from '../../components/ErrorState';
+import { Input, Textarea } from '../../components/Input';
+import { LoadingState } from '../../components/LoadingState';
+import { PageHeader } from '../../components/PageHeader';
+import { Select } from '../../components/Select';
 import { trpc } from '../../lib/trpc';
 import { getErrorMessage } from '../auth/api-error';
 import { useAuth } from '../auth/AuthProvider';
@@ -61,11 +69,11 @@ export function ProjectDetailPage() {
   }, [projectQuery.data]);
 
   if (projectQuery.isLoading || orgQuery.isLoading) {
-    return <p>Loading project...</p>;
+    return <LoadingState label="Loading project..." />;
   }
 
   if (projectQuery.error || !projectQuery.data) {
-    return <p className="text-red-600">Project not found.</p>;
+    return <ErrorState message="Project not found." />;
   }
 
   const project = projectQuery.data;
@@ -96,31 +104,27 @@ export function ProjectDetailPage() {
   }
 
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-      <h1 className="text-2xl font-semibold">{project.name}</h1>
-      {canManage && !project.isArchived ? (
-        <form className="mt-4 space-y-4" onSubmit={onSave}>
-          <label className="block text-sm font-medium">
-            Name
-            <input
-              className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2"
+    <div className="space-y-6">
+      <PageHeader title={project.name} />
+      <Card>
+        {canManage && !project.isArchived ? (
+          <form className="space-y-4" onSubmit={onSave}>
+            <Input
+              id="project-detail-name"
+              label="Name"
               value={name}
               onChange={(event) => setName(event.target.value)}
               required
             />
-          </label>
-          <label className="block text-sm font-medium">
-            Description
-            <textarea
-              className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2"
+            <Textarea
+              id="project-detail-description"
+              label="Description"
               value={description}
               onChange={(event) => setDescription(event.target.value)}
             />
-          </label>
-          <label className="block text-sm font-medium">
-            Status
-            <select
-              className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2"
+            <Select
+              id="project-detail-status"
+              label="Status"
               value={status}
               onChange={(event) => setStatus(event.target.value as (typeof statuses)[number])}
             >
@@ -129,12 +133,10 @@ export function ProjectDetailPage() {
                   {value}
                 </option>
               ))}
-            </select>
-          </label>
-          <label className="block text-sm font-medium">
-            Priority
-            <select
-              className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2"
+            </Select>
+            <Select
+              id="project-detail-priority"
+              label="Priority"
               value={priority}
               onChange={(event) => setPriority(event.target.value as (typeof priorities)[number])}
             >
@@ -143,49 +145,40 @@ export function ProjectDetailPage() {
                   {value}
                 </option>
               ))}
-            </select>
-          </label>
-          <label className="block text-sm font-medium">
-            Deadline
-            <input
-              className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2"
+            </Select>
+            <Input
+              id="project-detail-deadline"
+              label="Deadline"
               type="date"
               value={deadline}
               onChange={(event) => setDeadline(event.target.value)}
             />
-          </label>
-          {message ? <p className="text-sm text-slate-600">{message}</p> : null}
-          {error ? <p className="text-sm text-red-600">{error}</p> : null}
-          <button className="rounded-md bg-slate-900 px-4 py-2 text-white" type="submit">
-            Save project
-          </button>
-        </form>
-      ) : (
-        <>
-          <p className="mt-2 text-slate-600">{project.description || 'No description yet.'}</p>
-          <p className="mt-3 text-sm text-slate-500">
-            {project.status} · {project.priority}
-          </p>
-        </>
-      )}
-      <div className="mt-8">
-        <div className="flex items-center justify-between gap-3">
-          <h2 className="text-xl font-semibold">{view === 'board' ? 'Board' : 'List'}</h2>
-          <div className="flex gap-2 text-sm">
-            <button
-              type="button"
-              className={view === 'board' ? 'font-semibold underline' : 'underline'}
-              onClick={() => setView('board')}
-            >
+            {message ? <p className="text-muted">{message}</p> : null}
+            {error ? <ErrorState message={error} /> : null}
+            <Button type="submit">Save project</Button>
+          </form>
+        ) : (
+          <>
+            <p className="text-muted">{project.description || 'No description yet.'}</p>
+            <p className="mt-3 text-muted">
+              {project.status} · {project.priority}
+            </p>
+          </>
+        )}
+      </Card>
+
+      <Card>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-[length:var(--text-section)] font-semibold">
+            {view === 'board' ? 'Board' : 'List'}
+          </h2>
+          <div className="flex gap-2">
+            <Button variant={view === 'board' ? 'primary' : 'secondary'} type="button" onClick={() => setView('board')}>
               Board
-            </button>
-            <button
-              type="button"
-              className={view === 'list' ? 'font-semibold underline' : 'underline'}
-              onClick={() => setView('list')}
-            >
+            </Button>
+            <Button variant={view === 'list' ? 'primary' : 'secondary'} type="button" onClick={() => setView('list')}>
               List
-            </button>
+            </Button>
           </div>
         </div>
         <div className="mt-3">
@@ -197,7 +190,7 @@ export function ProjectDetailPage() {
         </div>
         {!project.isArchived ? (
           <form
-            className="mt-4 flex gap-2"
+            className="mt-4 flex flex-wrap gap-2"
             onSubmit={async (event) => {
               event.preventDefault();
               setError(null);
@@ -215,45 +208,44 @@ export function ProjectDetailPage() {
               }
             }}
           >
-            <input
-              className="flex-1 rounded-md border border-slate-300 px-3 py-2"
-              value={taskTitle}
-              onChange={(event) => setTaskTitle(event.target.value)}
-              placeholder="Task title"
-              required
-            />
-            <button className="rounded-md bg-slate-900 px-4 py-2 text-white" type="submit">
-              Add task
-            </button>
+            <div className="min-w-56 flex-1">
+              <Input
+                value={taskTitle}
+                onChange={(event) => setTaskTitle(event.target.value)}
+                placeholder="Task title"
+                required
+              />
+            </div>
+            <Button type="submit">Add task</Button>
           </form>
         ) : null}
-      </div>
+      </Card>
 
-      <div className="mt-8">
-        <h2 className="text-xl font-semibold">Labels</h2>
+      <Card>
+        <h2 className="text-[length:var(--text-section)] font-semibold">Labels</h2>
         <div className="mt-3 space-y-2">
           {labelsQuery.data?.map((label) => (
             <div
               key={label.id}
-              className="flex items-center justify-between rounded-md border border-slate-200 px-4 py-3"
+              className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-control)] border border-border px-4 py-3"
             >
-              <p className="font-medium" style={{ color: label.color }}>
+              <p className="font-semibold" style={{ color: label.color }}>
                 {label.name}
               </p>
               {!project.isArchived ? (
                 <div className="flex gap-2">
-                  <button
+                  <Button
+                    variant="secondary"
                     type="button"
-                    className="text-sm underline"
                     onClick={async () => {
-                      const name = window.prompt('Label name', label.name);
-                      if (!name) return;
+                      const nextName = window.prompt('Label name', label.name);
+                      if (!nextName) return;
                       setError(null);
                       try {
                         await updateLabel.mutateAsync({
                           organizationSlug: orgSlug,
                           labelId: label.id,
-                          name,
+                          name: nextName,
                         });
                         await labelsQuery.refetch();
                       } catch (err) {
@@ -262,10 +254,10 @@ export function ProjectDetailPage() {
                     }}
                   >
                     Rename
-                  </button>
-                  <button
+                  </Button>
+                  <Button
+                    variant="danger"
                     type="button"
-                    className="text-sm text-red-600 underline"
                     onClick={async () => {
                       setError(null);
                       try {
@@ -280,7 +272,7 @@ export function ProjectDetailPage() {
                     }}
                   >
                     Delete
-                  </button>
+                  </Button>
                 </div>
               ) : null}
             </div>
@@ -288,7 +280,7 @@ export function ProjectDetailPage() {
         </div>
         {!project.isArchived ? (
           <form
-            className="mt-4 flex gap-2"
+            className="mt-4 flex flex-wrap gap-2"
             onSubmit={async (event) => {
               event.preventDefault();
               setError(null);
@@ -306,42 +298,42 @@ export function ProjectDetailPage() {
               }
             }}
           >
+            <div className="min-w-56 flex-1">
+              <Input
+                value={labelName}
+                onChange={(event) => setLabelName(event.target.value)}
+                placeholder="Label name"
+                required
+              />
+            </div>
             <input
-              className="flex-1 rounded-md border border-slate-300 px-3 py-2"
-              value={labelName}
-              onChange={(event) => setLabelName(event.target.value)}
-              placeholder="Label name"
-              required
-            />
-            <input
-              className="h-10 w-14 rounded-md border border-slate-300"
+              className="h-[var(--touch-min)] w-14 rounded-[var(--radius-control)] border border-border bg-surface"
               type="color"
               value={labelColor}
               onChange={(event) => setLabelColor(event.target.value)}
+              aria-label="Label color"
             />
-            <button className="rounded-md bg-slate-900 px-4 py-2 text-white" type="submit">
-              Add label
-            </button>
+            <Button type="submit">Add label</Button>
           </form>
         ) : null}
-      </div>
+      </Card>
 
-      <div className="mt-8">
-        <h2 className="text-xl font-semibold">Project members</h2>
+      <Card>
+        <h2 className="text-[length:var(--text-section)] font-semibold">Project members</h2>
         <div className="mt-3 space-y-2">
           {membersQuery.data?.map((member) => (
             <div
               key={member.id}
-              className="flex items-center justify-between rounded-md border border-slate-200 px-4 py-3"
+              className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-control)] border border-border px-4 py-3"
             >
               <div>
-                <p className="font-medium">{member.user.name}</p>
-                <p className="text-sm text-slate-500">{member.user.email}</p>
+                <p className="font-semibold">{member.user.name}</p>
+                <p className="text-[length:var(--text-chip)] text-muted">{member.user.email}</p>
               </div>
               {canManage && !project.isArchived ? (
-                <button
+                <Button
+                  variant="danger"
                   type="button"
-                  className="text-sm text-red-600 underline"
                   onClick={async () => {
                     setError(null);
                     try {
@@ -357,14 +349,14 @@ export function ProjectDetailPage() {
                   }}
                 >
                   Remove
-                </button>
+                </Button>
               ) : null}
             </div>
           ))}
         </div>
         {canManage && !project.isArchived ? (
           <form
-            className="mt-4 flex gap-2"
+            className="mt-4 flex flex-wrap gap-2"
             onSubmit={async (event) => {
               event.preventDefault();
               setError(null);
@@ -381,46 +373,50 @@ export function ProjectDetailPage() {
               }
             }}
           >
-            <select
-              className="flex-1 rounded-md border border-slate-300 px-3 py-2"
-              value={memberUserId}
-              onChange={(event) => setMemberUserId(event.target.value)}
-              required
-            >
-              <option value="">Add organization member</option>
-              {orgMembersQuery.data
-                ?.filter(
-                  (member) => !membersQuery.data?.some((projectMember) => projectMember.userId === member.userId),
-                )
-                .map((member) => (
-                  <option key={member.userId} value={member.userId}>
-                    {member.user.name}
-                  </option>
-                ))}
-            </select>
-            <button className="rounded-md bg-slate-900 px-4 py-2 text-white" type="submit">
-              Add
-            </button>
+            <div className="min-w-56 flex-1">
+              <Select
+                value={memberUserId}
+                onChange={(event) => setMemberUserId(event.target.value)}
+                required
+              >
+                <option value="">Add organization member</option>
+                {orgMembersQuery.data
+                  ?.filter(
+                    (member) => !membersQuery.data?.some((projectMember) => projectMember.userId === member.userId),
+                  )
+                  .map((member) => (
+                    <option key={member.userId} value={member.userId}>
+                      {member.user.name}
+                    </option>
+                  ))}
+              </Select>
+            </div>
+            <Button type="submit">Add</Button>
           </form>
         ) : null}
-        {error && !canManage ? <p className="mt-3 text-sm text-red-600">{error}</p> : null}
-      </div>
-      <div className="mt-8">
-        <h2 className="text-xl font-semibold">Assigned teams</h2>
+        {error && !canManage ? (
+          <div className="mt-3">
+            <ErrorState message={error} />
+          </div>
+        ) : null}
+      </Card>
+
+      <Card>
+        <h2 className="text-[length:var(--text-section)] font-semibold">Assigned teams</h2>
         <div className="mt-3 space-y-2">
           {projectTeamsQuery.data?.length ? (
             projectTeamsQuery.data.map((team) => (
               <div
                 key={team.id}
-                className="flex items-center justify-between rounded-md border border-slate-200 px-4 py-3"
+                className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-control)] border border-border px-4 py-3"
               >
-                <Link className="font-medium underline" to={`/orgs/${orgSlug}/teams/${team.id}`}>
+                <Link className="font-semibold text-link" to={`/orgs/${orgSlug}/teams/${team.id}`}>
                   {team.name}
                 </Link>
                 {canManageTeams && !project.isArchived ? (
-                  <button
+                  <Button
+                    variant="danger"
                     type="button"
-                    className="text-sm text-red-600 underline"
                     onClick={async () => {
                       setError(null);
                       try {
@@ -436,17 +432,17 @@ export function ProjectDetailPage() {
                     }}
                   >
                     Unassign
-                  </button>
+                  </Button>
                 ) : null}
               </div>
             ))
           ) : (
-            <p className="text-slate-600">No teams assigned.</p>
+            <EmptyState title="No teams assigned." />
           )}
         </div>
         {canManageTeams && !project.isArchived ? (
           <form
-            className="mt-4 flex gap-2"
+            className="mt-4 flex flex-wrap gap-2"
             onSubmit={async (event) => {
               event.preventDefault();
               setError(null);
@@ -464,32 +460,28 @@ export function ProjectDetailPage() {
               }
             }}
           >
-            <select
-              className="flex-1 rounded-md border border-slate-300 px-3 py-2"
-              value={teamId}
-              onChange={(event) => setTeamId(event.target.value)}
-              required
-            >
-              <option value="">Assign a team</option>
-              {teamsQuery.data
-                ?.filter((team) => !projectTeamsQuery.data?.some((assigned) => assigned.id === team.id))
-                .map((team) => (
-                  <option key={team.id} value={team.id}>
-                    {team.name}
-                  </option>
-                ))}
-            </select>
-            <button className="rounded-md bg-slate-900 px-4 py-2 text-white" type="submit">
-              Assign
-            </button>
+            <div className="min-w-56 flex-1">
+              <Select value={teamId} onChange={(event) => setTeamId(event.target.value)} required>
+                <option value="">Assign a team</option>
+                {teamsQuery.data
+                  ?.filter((team) => !projectTeamsQuery.data?.some((assigned) => assigned.id === team.id))
+                  .map((team) => (
+                    <option key={team.id} value={team.id}>
+                      {team.name}
+                    </option>
+                  ))}
+              </Select>
+            </div>
+            <Button type="submit">Assign</Button>
           </form>
         ) : null}
-      </div>
-      <div className="mt-6 flex gap-4 text-sm">
+      </Card>
+
+      <div className="flex flex-wrap gap-3">
         {canManage && !project.isArchived ? (
-          <button
+          <Button
+            variant="secondary"
             type="button"
-            className="underline"
             onClick={async () => {
               setError(null);
               try {
@@ -501,12 +493,12 @@ export function ProjectDetailPage() {
             }}
           >
             Archive project
-          </button>
+          </Button>
         ) : null}
         {canManage && project.isArchived ? (
-          <button
+          <Button
+            variant="secondary"
             type="button"
-            className="underline"
             onClick={async () => {
               setError(null);
               try {
@@ -518,12 +510,12 @@ export function ProjectDetailPage() {
             }}
           >
             Restore project
-          </button>
+          </Button>
         ) : null}
         {(role === 'owner' || role === 'admin') && project.isArchived ? (
-          <button
+          <Button
+            variant="danger"
             type="button"
-            className="text-red-600 underline"
             onClick={async () => {
               if (!window.confirm('Permanently delete this project?')) return;
               setError(null);
@@ -536,13 +528,13 @@ export function ProjectDetailPage() {
             }}
           >
             Delete project
-          </button>
+          </Button>
         ) : null}
       </div>
-      {project.isArchived ? <p className="mt-3 text-sm text-amber-800">This project is archived and read-only.</p> : null}
-      <Link className="mt-6 inline-block text-sm underline" to={`/orgs/${orgSlug}/projects`}>
+      {project.isArchived ? <p className="text-warning">This project is archived and read-only.</p> : null}
+      <Link className="inline-block font-semibold text-link" to={`/orgs/${orgSlug}/projects`}>
         Back to projects
       </Link>
-    </section>
+    </div>
   );
 }

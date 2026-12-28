@@ -1,4 +1,8 @@
 import { Link } from 'react-router';
+import { Card } from '../../components/Card';
+import { ErrorState } from '../../components/ErrorState';
+import { LoadingState } from '../../components/LoadingState';
+import { PageHeader } from '../../components/PageHeader';
 import { trpc } from '../../lib/trpc';
 import { getErrorMessage } from '../auth/api-error';
 
@@ -6,43 +10,45 @@ export function AdminUsersPage() {
   const usersQuery = trpc.admin.listUsers.useQuery();
 
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-      <div className="flex items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold">Users</h1>
-        <Link className="text-sm underline" to="/admin">
-          Organizations
-        </Link>
-      </div>
-      {usersQuery.isLoading ? <p className="mt-3">Loading users...</p> : null}
-      {usersQuery.error ? (
-        <p className="mt-3 text-sm text-red-600">{getErrorMessage(usersQuery.error)}</p>
-      ) : null}
-      <div className="mt-4 overflow-x-auto">
-        <table className="min-w-full text-left text-sm">
-          <thead>
-            <tr className="border-b border-slate-200 text-slate-500">
-              <th className="px-3 py-2 font-medium">Name</th>
-              <th className="px-3 py-2 font-medium">Email</th>
-              <th className="px-3 py-2 font-medium">Verified</th>
-              <th className="px-3 py-2 font-medium">Organizations</th>
-            </tr>
-          </thead>
-          <tbody>
-            {usersQuery.data?.map((user) => (
-              <tr key={user.id} className="border-b border-slate-100">
-                <td className="px-3 py-3">
-                  <Link className="font-medium underline" to={`/admin/users/${user.id}`}>
-                    {user.name}
-                  </Link>
-                </td>
-                <td className="px-3 py-3">{user.email}</td>
-                <td className="px-3 py-3">{user.emailVerifiedAt ? 'Verified' : 'Unverified'}</td>
-                <td className="px-3 py-3">{user.organizationCount}</td>
+    <div className="space-y-6">
+      <PageHeader
+        title="Users"
+        actions={
+          <Link className="font-semibold text-link" to="/admin">
+            Organizations
+          </Link>
+        }
+      />
+      <Card>
+        {usersQuery.isLoading ? <LoadingState label="Loading users..." /> : null}
+        {usersQuery.error ? <ErrorState message={getErrorMessage(usersQuery.error)} /> : null}
+        <div className="mt-4 overflow-x-auto">
+          <table className="min-w-full text-left">
+            <thead>
+              <tr className="border-b border-border text-muted">
+                <th className="px-3 py-2 font-semibold">Name</th>
+                <th className="px-3 py-2 font-semibold">Email</th>
+                <th className="px-3 py-2 font-semibold">Verified</th>
+                <th className="px-3 py-2 font-semibold">Organizations</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </section>
+            </thead>
+            <tbody>
+              {usersQuery.data?.map((user) => (
+                <tr key={user.id} className="border-b border-border">
+                  <td className="px-3 py-3">
+                    <Link className="font-semibold text-link" to={`/admin/users/${user.id}`}>
+                      {user.name}
+                    </Link>
+                  </td>
+                  <td className="px-3 py-3">{user.email}</td>
+                  <td className="px-3 py-3">{user.emailVerifiedAt ? 'Verified' : 'Unverified'}</td>
+                  <td className="px-3 py-3">{user.organizationCount}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Card>
+    </div>
   );
 }

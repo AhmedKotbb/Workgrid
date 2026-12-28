@@ -1,5 +1,13 @@
 import { FormEvent, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
+import { Button } from '../../components/Button';
+import { Card } from '../../components/Card';
+import { EmptyState } from '../../components/EmptyState';
+import { ErrorState } from '../../components/ErrorState';
+import { Input, Textarea } from '../../components/Input';
+import { LoadingState } from '../../components/LoadingState';
+import { PageHeader } from '../../components/PageHeader';
+import { Select } from '../../components/Select';
 import { trpc } from '../../lib/trpc';
 import { getErrorMessage } from '../auth/api-error';
 import { useAuth } from '../auth/AuthProvider';
@@ -50,11 +58,11 @@ export function TaskDetailPage() {
   }, [taskQuery.data]);
 
   if (taskQuery.isLoading || projectQuery.isLoading || orgQuery.isLoading) {
-    return <p>Loading task...</p>;
+    return <LoadingState label="Loading task..." />;
   }
 
   if (taskQuery.error || !taskQuery.data) {
-    return <p className="text-red-600">Task not found.</p>;
+    return <ErrorState message="Task not found." />;
   }
 
   const isArchived = Boolean(projectQuery.data?.isArchived);
@@ -88,103 +96,104 @@ export function TaskDetailPage() {
   }
 
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-      <h1 className="text-2xl font-semibold">{taskQuery.data.title}</h1>
-      <form className="mt-4 space-y-4" onSubmit={onSave}>
-        <label className="block text-sm font-medium">
-          Title
-          <input
-            className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2"
+    <div className="space-y-6">
+      <PageHeader title="Task details" />
+      <form className="grid gap-6 min-[700px]:grid-cols-[minmax(0,1fr)_18rem]" onSubmit={onSave}>
+        <Card>
+          <Input
+            id="task-title"
+            label="Title"
             value={title}
             onChange={(event) => setTitle(event.target.value)}
             required
           />
-        </label>
-        <label className="block text-sm font-medium">
-          Description
-          <textarea
-            className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2"
-            value={description}
-            onChange={(event) => setDescription(event.target.value)}
-          />
-        </label>
-        <label className="block text-sm font-medium">
-          Status
-          <select
-            className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2"
-            value={status}
-            onChange={(event) => setStatus(event.target.value as typeof status)}
-          >
-            <option value="todo">To Do</option>
-            <option value="in_progress">In Progress</option>
-            <option value="in_review">In Review</option>
-            <option value="done">Done</option>
-          </select>
-        </label>
-        <label className="block text-sm font-medium">
-          Priority
-          <select
-            className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2"
-            value={priority}
-            onChange={(event) => setPriority(event.target.value as typeof priority)}
-          >
-            <option value="low">Low</option>
-            <option value="medium">Medium</option>
-            <option value="high">High</option>
-            <option value="urgent">Urgent</option>
-          </select>
-        </label>
-        <label className="block text-sm font-medium">
-          Due date
-          <input
-            className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2"
-            type="date"
-            value={dueDate}
-            onChange={(event) => setDueDate(event.target.value)}
-          />
-        </label>
-        <label className="block text-sm font-medium">
-          Assignee
-          <select
-            className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2"
-            value={assigneeUserId}
-            onChange={(event) => setAssigneeUserId(event.target.value)}
-          >
-            <option value="">Unassigned</option>
-            {membersQuery.data?.map((member) => (
-              <option key={member.userId} value={member.userId}>
-                {member.user.name}
-              </option>
-            ))}
-          </select>
-        </label>
-        {message ? <p className="text-sm text-slate-600">{message}</p> : null}
-        {error ? <p className="text-sm text-red-600">{error}</p> : null}
-        <button className="rounded-md bg-slate-900 px-4 py-2 text-white" type="submit">
-          Save task
-        </button>
+          <div className="mt-4">
+            <Textarea
+              id="task-description"
+              label="Description"
+              value={description}
+              onChange={(event) => setDescription(event.target.value)}
+            />
+          </div>
+          {message ? <p className="mt-3 text-muted">{message}</p> : null}
+          {error ? (
+            <div className="mt-3">
+              <ErrorState message={error} />
+            </div>
+          ) : null}
+          <div className="mt-4">
+            <Button type="submit">Save task</Button>
+          </div>
+        </Card>
+        <Card>
+          <div className="space-y-4">
+            <Select
+              id="task-status"
+              label="Status"
+              value={status}
+              onChange={(event) => setStatus(event.target.value as typeof status)}
+            >
+              <option value="todo">To Do</option>
+              <option value="in_progress">In Progress</option>
+              <option value="in_review">In Review</option>
+              <option value="done">Done</option>
+            </Select>
+            <Select
+              id="task-priority"
+              label="Priority"
+              value={priority}
+              onChange={(event) => setPriority(event.target.value as typeof priority)}
+            >
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+              <option value="urgent">Urgent</option>
+            </Select>
+            <Input
+              id="task-due-date"
+              label="Due date"
+              type="date"
+              value={dueDate}
+              onChange={(event) => setDueDate(event.target.value)}
+            />
+            <Select
+              id="task-assignee"
+              label="Assignee"
+              value={assigneeUserId}
+              onChange={(event) => setAssigneeUserId(event.target.value)}
+            >
+              <option value="">Unassigned</option>
+              {membersQuery.data?.map((member) => (
+                <option key={member.userId} value={member.userId}>
+                  {member.user.name}
+                </option>
+              ))}
+            </Select>
+          </div>
+        </Card>
       </form>
+
       {!taskQuery.data.parentTaskId ? (
-        <div className="mt-8">
-          <h2 className="text-xl font-semibold">Subtasks</h2>
+        <Card>
+          <h2 className="text-[length:var(--text-section)] font-semibold">Subtasks</h2>
           <div className="mt-3 space-y-2">
             {taskQuery.data.subtasks?.length ? (
               taskQuery.data.subtasks.map((subtask) => (
                 <Link
                   key={subtask.id}
                   to={`/orgs/${orgSlug}/projects/${projectId}/tasks/${subtask.id}`}
-                  className="block rounded-md border border-slate-200 px-4 py-3 hover:bg-slate-50"
+                  className="block rounded-[var(--radius-control)] border border-border px-4 py-3 hover:bg-accent-soft"
                 >
-                  <p className="font-medium">{subtask.title}</p>
-                  <p className="text-sm text-slate-500">{subtask.status}</p>
+                  <p className="font-semibold">{subtask.title}</p>
+                  <p className="text-[length:var(--text-chip)] text-muted">{subtask.status}</p>
                 </Link>
               ))
             ) : (
-              <p className="text-slate-600">No subtasks yet.</p>
+              <EmptyState title="No subtasks yet." />
             )}
           </div>
           <form
-            className="mt-4 flex gap-2"
+            className="mt-4 flex flex-wrap gap-2"
             onSubmit={async (event) => {
               event.preventDefault();
               setError(null);
@@ -202,28 +211,27 @@ export function TaskDetailPage() {
               }
             }}
           >
-            <input
-              className="flex-1 rounded-md border border-slate-300 px-3 py-2"
-              value={subtaskTitle}
-              onChange={(event) => setSubtaskTitle(event.target.value)}
-              placeholder="Subtask title"
-              required
-            />
-            <button className="rounded-md bg-slate-900 px-4 py-2 text-white" type="submit">
-              Add subtask
-            </button>
+            <div className="min-w-56 flex-1">
+              <Input
+                value={subtaskTitle}
+                onChange={(event) => setSubtaskTitle(event.target.value)}
+                placeholder="Subtask title"
+                required
+              />
+            </div>
+            <Button type="submit">Add subtask</Button>
           </form>
-        </div>
+        </Card>
       ) : null}
 
-      <div className="mt-8">
-        <h2 className="text-xl font-semibold">Labels</h2>
+      <Card>
+        <h2 className="text-[length:var(--text-section)] font-semibold">Labels</h2>
         <div className="mt-3 flex flex-wrap gap-2">
           {taskLabelsQuery.data?.map((label) => (
             <button
               key={label.id}
               type="button"
-              className="rounded-full border border-slate-300 px-3 py-1 text-sm"
+              className="min-h-[var(--touch-min)] rounded-full border border-border px-3 text-[length:var(--text-chip)]"
               style={{ color: label.color }}
               onClick={async () => {
                 setError(null);
@@ -244,7 +252,7 @@ export function TaskDetailPage() {
           ))}
         </div>
         <form
-          className="mt-4 flex gap-2"
+          className="mt-4 flex flex-wrap gap-2"
           onSubmit={async (event) => {
             event.preventDefault();
             setError(null);
@@ -257,33 +265,29 @@ export function TaskDetailPage() {
             }
           }}
         >
-          <select
-            className="flex-1 rounded-md border border-slate-300 px-3 py-2"
-            value={labelId}
-            onChange={(event) => setLabelId(event.target.value)}
-            required
-          >
-            <option value="">Add label</option>
-            {labelsQuery.data
-              ?.filter((label) => !taskLabelsQuery.data?.some((taskLabel) => taskLabel.id === label.id))
-              .map((label) => (
-                <option key={label.id} value={label.id}>
-                  {label.name}
-                </option>
-              ))}
-          </select>
-          <button className="rounded-md bg-slate-900 px-4 py-2 text-white" type="submit">
-            Apply
-          </button>
+          <div className="min-w-56 flex-1">
+            <Select value={labelId} onChange={(event) => setLabelId(event.target.value)} required>
+              <option value="">Add label</option>
+              {labelsQuery.data
+                ?.filter((label) => !taskLabelsQuery.data?.some((taskLabel) => taskLabel.id === label.id))
+                .map((label) => (
+                  <option key={label.id} value={label.id}>
+                    {label.name}
+                  </option>
+                ))}
+            </Select>
+          </div>
+          <Button type="submit">Apply</Button>
         </form>
-      </div>
-      <div className="mt-8">
-        <h2 className="text-xl font-semibold">Comments</h2>
+      </Card>
+
+      <Card>
+        <h2 className="text-[length:var(--text-section)] font-semibold">Comments</h2>
         <div className="mt-3 space-y-3">
           {commentsQuery.data?.length ? (
             commentsQuery.data.map((comment) => (
-              <div key={comment.id} className="rounded-md border border-slate-200 px-4 py-3">
-                <p className="text-sm text-slate-500">
+              <div key={comment.id} className="rounded-[var(--radius-control)] border border-border px-4 py-3">
+                <p className="text-[length:var(--text-chip)] text-muted">
                   {comment.author.name} · {new Date(comment.createdAt).toLocaleString()}
                   {comment.isEdited ? ' · edited' : ''}
                 </p>
@@ -306,46 +310,39 @@ export function TaskDetailPage() {
                       }
                     }}
                   >
-                    <textarea
-                      className="w-full rounded-md border border-slate-300 px-3 py-2"
+                    <Textarea
                       value={editingBody}
                       onChange={(event) => setEditingBody(event.target.value)}
                       required
                     />
-                    <div className="flex gap-3 text-sm">
-                      <button className="underline" type="submit">
-                        Save
-                      </button>
-                      <button
-                        className="underline"
-                        type="button"
-                        onClick={() => setEditingCommentId(null)}
-                      >
+                    <div className="flex gap-3">
+                      <Button type="submit">Save</Button>
+                      <Button variant="secondary" type="button" onClick={() => setEditingCommentId(null)}>
                         Cancel
-                      </button>
+                      </Button>
                     </div>
                   </form>
                 ) : (
                   <p className="mt-2 whitespace-pre-wrap">{comment.body}</p>
                 )}
                 {!isArchived ? (
-                  <div className="mt-2 flex gap-3 text-sm">
+                  <div className="mt-2 flex gap-3">
                     {comment.authorUserId === user?.id ? (
-                      <button
+                      <Button
+                        variant="ghost"
                         type="button"
-                        className="underline"
                         onClick={() => {
                           setEditingCommentId(comment.id);
                           setEditingBody(comment.body);
                         }}
                       >
                         Edit
-                      </button>
+                      </Button>
                     ) : null}
                     {comment.authorUserId === user?.id || canDeleteAnyComment ? (
-                      <button
+                      <Button
+                        variant="danger"
                         type="button"
-                        className="text-red-600 underline"
                         onClick={async () => {
                           setError(null);
                           try {
@@ -360,14 +357,14 @@ export function TaskDetailPage() {
                         }}
                       >
                         Delete
-                      </button>
+                      </Button>
                     ) : null}
                   </div>
                 ) : null}
               </div>
             ))
           ) : (
-            <p className="text-slate-600">No comments yet.</p>
+            <EmptyState title="No comments yet." />
           )}
         </div>
         {!isArchived ? (
@@ -389,25 +386,23 @@ export function TaskDetailPage() {
               }
             }}
           >
-            <textarea
-              className="w-full rounded-md border border-slate-300 px-3 py-2"
+            <Textarea
               value={commentBody}
               onChange={(event) => setCommentBody(event.target.value)}
               placeholder="Write a comment"
               required
             />
-            <button className="rounded-md bg-slate-900 px-4 py-2 text-white" type="submit">
-              Add comment
-            </button>
+            <Button type="submit">Add comment</Button>
           </form>
         ) : (
-          <p className="mt-3 text-sm text-amber-800">Comments are read-only while this project is archived.</p>
+          <p className="mt-3 text-warning">Comments are read-only while this project is archived.</p>
         )}
-      </div>
+      </Card>
+
       {!isArchived ? (
-        <button
+        <Button
+          variant="danger"
           type="button"
-          className="mt-6 text-sm text-red-600 underline"
           onClick={async () => {
             if (!window.confirm('Delete this task?')) return;
             setError(null);
@@ -420,14 +415,11 @@ export function TaskDetailPage() {
           }}
         >
           Delete task
-        </button>
+        </Button>
       ) : null}
-      <Link
-        className="mt-6 inline-block text-sm underline"
-        to={`/orgs/${orgSlug}/projects/${projectId}`}
-      >
+      <Link className="inline-block font-semibold text-link" to={`/orgs/${orgSlug}/projects/${projectId}`}>
         Back to project
       </Link>
-    </section>
+    </div>
   );
 }

@@ -8,6 +8,9 @@ import {
   type DragEndEvent,
 } from '@dnd-kit/core';
 import { useState } from 'react';
+import { EmptyState } from '../../../components/EmptyState';
+import { ErrorState } from '../../../components/ErrorState';
+import { LoadingState } from '../../../components/LoadingState';
 import { getErrorMessage } from '../../auth/api-error';
 import { useProjectBoard } from '../hooks/useProjectBoard';
 import { taskStatuses, type TaskStatus } from '../task-status';
@@ -55,23 +58,25 @@ export function KanbanBoard({
   }
 
   if (tasksQuery.isLoading) {
-    return <p>Loading board...</p>;
+    return <LoadingState label="Loading board..." />;
   }
 
   if (tasksQuery.error) {
-    return <p className="text-sm text-red-600">{getErrorMessage(tasksQuery.error)}</p>;
+    return <ErrorState message={getErrorMessage(tasksQuery.error)} />;
   }
 
   const tasks = tasksQuery.data ?? [];
 
   return (
     <div>
-      {error ? <p className="mb-3 text-sm text-red-600">{error}</p> : null}
-      {readOnly ? (
-        <p className="mb-3 text-sm text-amber-800">This archived board is read-only.</p>
+      {error ? (
+        <div className="mb-3">
+          <ErrorState message={error} />
+        </div>
       ) : null}
+      {readOnly ? <p className="mb-3 text-warning">This archived board is read-only.</p> : null}
       <DndContext sensors={sensors} collisionDetection={closestCorners} onDragEnd={onDragEnd}>
-        <div className="flex gap-3 overflow-x-auto pb-2">
+        <div className="flex flex-col gap-3 min-[700px]:flex-row min-[700px]:overflow-x-auto min-[700px]:pb-2">
           {taskStatuses.map((status) => {
             const columnTasks = tasks.filter((task) => task.status === status);
             return (
@@ -88,7 +93,7 @@ export function KanbanBoard({
                     />
                   ))
                 ) : (
-                  <p className="text-sm text-slate-500">No tasks</p>
+                  <EmptyState title="No tasks" />
                 )}
               </KanbanColumn>
             );

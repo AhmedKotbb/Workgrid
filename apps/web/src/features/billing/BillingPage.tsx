@@ -1,4 +1,8 @@
 import { Link, useParams } from 'react-router';
+import { Card } from '../../components/Card';
+import { ErrorState } from '../../components/ErrorState';
+import { LoadingState } from '../../components/LoadingState';
+import { PageHeader } from '../../components/PageHeader';
 import { trpc } from '../../lib/trpc';
 
 export function BillingPage() {
@@ -7,45 +11,47 @@ export function BillingPage() {
   const subscriptionQuery = trpc.billing.getSubscription.useQuery({ organizationSlug: orgSlug });
 
   if (subscriptionQuery.isLoading || orgQuery.isLoading) {
-    return <p>Loading plan...</p>;
+    return <LoadingState label="Loading plan..." />;
   }
 
   if (subscriptionQuery.error || !subscriptionQuery.data) {
-    return <p className="text-red-600">Could not load plan details.</p>;
+    return <ErrorState message="Could not load plan details." />;
   }
 
   const { plan, usage } = subscriptionQuery.data;
   const canSeeUsage = Boolean(usage);
 
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-      <h1 className="text-2xl font-semibold">Plan and usage</h1>
-      <p className="mt-3 text-slate-700">
-        Current plan: <span className="font-medium">{plan.name}</span>
-      </p>
-      {canSeeUsage && usage ? (
-        <div className="mt-4 space-y-2 text-sm text-slate-700">
-          <p>
-            Members: {usage.members}
-            {'memberLimit' in plan && plan.memberLimit !== null ? ` / ${plan.memberLimit}` : ' / unlimited'}
-          </p>
-          <p>
-            Projects: {usage.projects}
-            {'projectLimit' in plan && plan.projectLimit !== null ? ` / ${plan.projectLimit}` : ' / unlimited'}
-          </p>
-          <p>
-            Tasks per project:{' '}
-            {'tasksPerProjectLimit' in plan && plan.tasksPerProjectLimit !== null
-              ? `up to ${plan.tasksPerProjectLimit}`
-              : 'unlimited'}
-          </p>
-        </div>
-      ) : (
-        <p className="mt-3 text-sm text-slate-500">Usage details are visible to Owners and Admins.</p>
-      )}
-      <Link className="mt-6 inline-block text-sm underline" to={`/orgs/${orgSlug}`}>
-        Back to organization
-      </Link>
-    </section>
+    <div className="space-y-6">
+      <PageHeader title="Plan and usage" />
+      <Card>
+        <p>
+          Current plan: <span className="font-semibold">{plan.name}</span>
+        </p>
+        {canSeeUsage && usage ? (
+          <div className="mt-4 space-y-2 text-muted">
+            <p>
+              Members: {usage.members}
+              {'memberLimit' in plan && plan.memberLimit !== null ? ` / ${plan.memberLimit}` : ' / unlimited'}
+            </p>
+            <p>
+              Projects: {usage.projects}
+              {'projectLimit' in plan && plan.projectLimit !== null ? ` / ${plan.projectLimit}` : ' / unlimited'}
+            </p>
+            <p>
+              Tasks per project:{' '}
+              {'tasksPerProjectLimit' in plan && plan.tasksPerProjectLimit !== null
+                ? `up to ${plan.tasksPerProjectLimit}`
+                : 'unlimited'}
+            </p>
+          </div>
+        ) : (
+          <p className="mt-3 text-muted">Usage details are visible to Owners and Admins.</p>
+        )}
+        <Link className="mt-6 inline-block font-semibold text-link" to={`/orgs/${orgSlug}`}>
+          Back to organization
+        </Link>
+      </Card>
+    </div>
   );
 }

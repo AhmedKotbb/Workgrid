@@ -1,4 +1,9 @@
 import { FormEvent, useEffect, useState } from 'react';
+import { Button } from '../../components/Button';
+import { Card } from '../../components/Card';
+import { ErrorState } from '../../components/ErrorState';
+import { Input } from '../../components/Input';
+import { PageHeader } from '../../components/PageHeader';
 import { trpc } from '../../lib/trpc';
 import { getErrorMessage } from '../auth/api-error';
 import { useAuth } from '../auth/AuthProvider';
@@ -49,60 +54,48 @@ export function ProfilePage() {
 
   return (
     <div className="space-y-6">
-      <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h1 className="text-2xl font-semibold">Profile</h1>
-        <p className="mt-2 text-sm text-slate-600">Email: {user?.email}</p>
-        <p className="text-sm text-slate-600">
-          Verification: {user?.emailVerifiedAt ? 'Verified' : 'Not verified'}
-        </p>
+      <PageHeader title="Profile" />
+      <Card>
+        <p className="text-muted">Email: {user?.email}</p>
+        <p className="text-muted">Verification: {user?.emailVerifiedAt ? 'Verified' : 'Not verified'}</p>
         <form className="mt-6 space-y-4" onSubmit={onUpdateProfile}>
-          <label className="block text-sm font-medium">
-            Name
-            <input
-              className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2"
-              value={name}
-              onChange={(event) => setName(event.target.value)}
-              required
-            />
-          </label>
-          <button className="rounded-md bg-slate-900 px-4 py-2 text-white" type="submit">
-            Save name
-          </button>
+          <Input
+            id="profile-name"
+            label="Name"
+            value={name}
+            onChange={(event) => setName(event.target.value)}
+            required
+          />
+          <Button type="submit">Save name</Button>
         </form>
-        {profileMessage ? <p className="mt-3 text-sm text-slate-700">{profileMessage}</p> : null}
-      </section>
+        {profileMessage ? <p className="mt-3 text-muted">{profileMessage}</p> : null}
+      </Card>
 
-      <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h2 className="text-xl font-semibold">Change password</h2>
+      <Card>
+        <h2 className="text-[length:var(--text-section)] font-semibold">Change password</h2>
         <form className="mt-4 space-y-4" onSubmit={onChangePassword}>
-          <label className="block text-sm font-medium">
-            Current password
-            <input
-              className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2"
-              type="password"
-              value={currentPassword}
-              onChange={(event) => setCurrentPassword(event.target.value)}
-              required
-            />
-          </label>
-          <label className="block text-sm font-medium">
-            New password
-            <input
-              className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2"
-              type="password"
-              value={newPassword}
-              onChange={(event) => setNewPassword(event.target.value)}
-              minLength={8}
-              required
-            />
-          </label>
-          <button className="rounded-md bg-slate-900 px-4 py-2 text-white" type="submit">
-            Update password
-          </button>
+          <Input
+            id="current-password"
+            label="Current password"
+            type="password"
+            value={currentPassword}
+            onChange={(event) => setCurrentPassword(event.target.value)}
+            required
+          />
+          <Input
+            id="new-password"
+            label="New password"
+            type="password"
+            value={newPassword}
+            onChange={(event) => setNewPassword(event.target.value)}
+            minLength={8}
+            required
+          />
+          <Button type="submit">Update password</Button>
         </form>
-        {passwordMessage ? <p className="mt-3 text-sm text-slate-700">{passwordMessage}</p> : null}
-      </section>
-      {error ? <p className="text-sm text-red-600">{error}</p> : null}
+        {passwordMessage ? <p className="mt-3 text-muted">{passwordMessage}</p> : null}
+      </Card>
+      {error ? <ErrorState message={error} /> : null}
     </div>
   );
 }

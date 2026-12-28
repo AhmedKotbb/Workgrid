@@ -1,4 +1,9 @@
 import { Link, useParams } from 'react-router';
+import { Card } from '../../components/Card';
+import { EmptyState } from '../../components/EmptyState';
+import { ErrorState } from '../../components/ErrorState';
+import { LoadingState } from '../../components/LoadingState';
+import { PageHeader } from '../../components/PageHeader';
 import { trpc } from '../../lib/trpc';
 
 export function AdminUserPage() {
@@ -6,40 +11,41 @@ export function AdminUserPage() {
   const userQuery = trpc.admin.getUser.useQuery({ userId });
 
   if (userQuery.isLoading) {
-    return <p>Loading user...</p>;
+    return <LoadingState label="Loading user..." />;
   }
 
   if (userQuery.error || !userQuery.data) {
-    return <p className="text-red-600">User not found.</p>;
+    return <ErrorState message="User not found." />;
   }
 
   const user = userQuery.data;
 
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-      <h1 className="text-2xl font-semibold">{user.name}</h1>
-      <p className="mt-2 text-slate-600">{user.email}</p>
-      <p className="mt-1 text-sm text-slate-500">
-        {user.emailVerifiedAt ? 'Verified' : 'Unverified'} · {user.organizationCount} organizations
-      </p>
-      <h2 className="mt-6 text-xl font-semibold">Memberships</h2>
-      <div className="mt-3 space-y-2">
-        {user.memberships.length ? (
-          user.memberships.map((membership) => (
-            <div key={membership.id} className="rounded-md border border-slate-200 px-4 py-3">
-              <p className="font-medium">{membership.organization.name}</p>
-              <p className="text-sm text-slate-500">
-                {membership.role} · {membership.organization.status}
-              </p>
-            </div>
-          ))
-        ) : (
-          <p className="text-slate-600">This user has no organization memberships.</p>
-        )}
-      </div>
-      <Link className="mt-6 inline-block text-sm underline" to="/admin/users">
-        Back to users
-      </Link>
-    </section>
+    <div className="space-y-6">
+      <PageHeader
+        title={user.name}
+        description={`${user.email} · ${user.emailVerifiedAt ? 'Verified' : 'Unverified'} · ${user.organizationCount} organizations`}
+      />
+      <Card>
+        <h2 className="text-[length:var(--text-section)] font-semibold">Memberships</h2>
+        <div className="mt-3 space-y-2">
+          {user.memberships.length ? (
+            user.memberships.map((membership) => (
+              <div key={membership.id} className="rounded-[var(--radius-control)] border border-border px-4 py-3">
+                <p className="font-semibold">{membership.organization.name}</p>
+                <p className="text-[length:var(--text-chip)] text-muted">
+                  {membership.role} · {membership.organization.status}
+                </p>
+              </div>
+            ))
+          ) : (
+            <EmptyState title="This user has no organization memberships." />
+          )}
+        </div>
+        <Link className="mt-6 inline-block font-semibold text-link" to="/admin/users">
+          Back to users
+        </Link>
+      </Card>
+    </div>
   );
 }

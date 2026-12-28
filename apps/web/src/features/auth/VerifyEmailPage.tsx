@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
+import { Button } from '../../components/Button';
+import { Card } from '../../components/Card';
+import { ErrorState } from '../../components/ErrorState';
 import { trpc } from '../../lib/trpc';
 import { getSafeNextPath } from '../../lib/next-path';
 import { getErrorMessage } from './api-error';
@@ -35,22 +38,24 @@ export function VerifyEmailPage() {
   }, [token]);
 
   return (
-    <section className="mx-auto max-w-md rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-      <h1 className="text-2xl font-semibold">Verify email</h1>
-      {message ? <p className="mt-4 text-slate-700">{message}</p> : null}
-      {error ? <p className="mt-4 text-sm text-red-600">{error}</p> : null}
-      {user && !user.emailVerifiedAt ? (
-        <button
-          className="mt-4 rounded-md bg-slate-900 px-4 py-2 text-white"
-          type="button"
-          onClick={() => resend.mutate()}
-        >
-          Resend verification email
-        </button>
+    <Card className="mx-auto w-full max-w-md p-6">
+      <h1 className="text-[length:var(--text-page)] font-extrabold">Verify email</h1>
+      {message ? <p className="mt-4 text-muted">{message}</p> : null}
+      {error ? (
+        <div className="mt-4">
+          <ErrorState message={error} />
+        </div>
       ) : null}
-      <p className="mt-4 text-sm">
-        <Link to={next ?? '/orgs'}>Continue</Link>
+      {user && !user.emailVerifiedAt ? (
+        <Button className="mt-4" type="button" onClick={() => resend.mutate()}>
+          Resend verification email
+        </Button>
+      ) : null}
+      <p className="mt-4">
+        <Link className="font-semibold text-link" to={next ?? '/orgs'}>
+          Continue
+        </Link>
       </p>
-    </section>
+    </Card>
   );
 }

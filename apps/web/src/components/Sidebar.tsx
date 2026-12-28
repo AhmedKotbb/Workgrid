@@ -18,13 +18,13 @@ export function Sidebar({
   footer?: ReactNode;
 }) {
   return (
-    <aside className="hidden w-60 shrink-0 border-r border-border bg-surface min-[700px]:flex min-[700px]:flex-col">
+    <aside className="hidden h-full w-60 shrink-0 border-r border-border bg-surface min-[700px]:flex min-[700px]:flex-col">
       <div className="flex min-h-[var(--touch-min)] items-center px-6 py-4">
         <NavLink to={brandTo} className="text-[length:var(--text-section)] font-extrabold text-foreground">
           Workgrid
         </NavLink>
       </div>
-      <nav className="flex flex-1 flex-col gap-1 px-3" aria-label="Primary">
+      <nav className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto px-3" aria-label="Primary">
         {items.map((item) => (
           <NavLink
             key={item.to}

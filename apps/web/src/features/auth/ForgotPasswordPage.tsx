@@ -1,5 +1,9 @@
 import { FormEvent, useState } from 'react';
 import { Link } from 'react-router';
+import { Button } from '../../components/Button';
+import { Card } from '../../components/Card';
+import { ErrorState } from '../../components/ErrorState';
+import { Input } from '../../components/Input';
 import { trpc } from '../../lib/trpc';
 import { getErrorMessage } from './api-error';
 
@@ -22,32 +26,28 @@ export function ForgotPasswordPage() {
   }
 
   return (
-    <section className="mx-auto max-w-md rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-      <h1 className="text-2xl font-semibold">Forgot password</h1>
+    <Card className="mx-auto w-full max-w-md p-6">
+      <h1 className="text-[length:var(--text-page)] font-extrabold">Forgot password</h1>
       <form className="mt-6 space-y-4" onSubmit={onSubmit}>
-        <label className="block text-sm font-medium">
-          Email
-          <input
-            className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2"
-            type="email"
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-            required
-          />
-        </label>
-        {message ? <p className="text-sm text-slate-700">{message}</p> : null}
-        {error ? <p className="text-sm text-red-600">{error}</p> : null}
-        <button
-          className="w-full rounded-md bg-slate-900 px-4 py-2 text-white"
-          type="submit"
-          disabled={requestReset.isPending}
-        >
+        <Input
+          id="forgot-email"
+          label="Email"
+          type="email"
+          value={email}
+          onChange={(event) => setEmail(event.target.value)}
+          required
+        />
+        {message ? <p className="text-muted">{message}</p> : null}
+        {error ? <ErrorState message={error} /> : null}
+        <Button className="w-full" type="submit" disabled={requestReset.isPending}>
           Send reset link
-        </button>
+        </Button>
       </form>
-      <p className="mt-4 text-sm">
-        <Link to="/login">Back to log in</Link>
+      <p className="mt-4">
+        <Link className="font-semibold text-link" to="/login">
+          Back to log in
+        </Link>
       </p>
-    </section>
+    </Card>
   );
 }

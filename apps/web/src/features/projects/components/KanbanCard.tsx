@@ -1,6 +1,8 @@
 import { useDraggable } from '@dnd-kit/core';
 import { CSS } from '@dnd-kit/utilities';
 import { Link } from 'react-router';
+import { PriorityLabel } from '../../../components/PriorityLabel';
+import { Select } from '../../../components/Select';
 import { taskStatusLabels, taskStatuses, type TaskStatus } from '../task-status';
 
 type BoardTask = {
@@ -33,7 +35,7 @@ export function KanbanCard({
     <article
       ref={setNodeRef}
       style={{ transform: CSS.Translate.toString(transform) }}
-      className={`rounded-md border border-slate-200 bg-white p-3 shadow-sm ${
+      className={`rounded-[var(--radius-card)] border border-border bg-surface p-3 shadow-[var(--shadow)] ${
         isDragging ? 'opacity-60' : ''
       } ${readOnly ? '' : 'cursor-grab'}`}
       {...(readOnly ? {} : listeners)}
@@ -42,25 +44,25 @@ export function KanbanCard({
       <div className="flex items-start justify-between gap-2">
         <Link
           to={`/orgs/${orgSlug}/projects/${projectId}/tasks/${task.id}`}
-          className="font-medium hover:underline"
+          className="font-semibold hover:text-link"
           onPointerDown={(event) => event.stopPropagation()}
         >
           {task.title}
         </Link>
         {!readOnly ? (
-          <span className="text-xs text-slate-400" aria-hidden="true">
+          <span className="text-[length:var(--text-chip)] text-muted" aria-hidden="true">
             Drag
           </span>
         ) : null}
       </div>
-      <p className="mt-1 text-xs uppercase tracking-wide text-slate-500">{task.priority}</p>
-      <label className="mt-2 block text-xs font-medium text-slate-600">
-        Status
-        <select
-          className="mt-1 w-full rounded-md border border-slate-300 px-2 py-1 text-sm"
+      <div className="mt-1">
+        <PriorityLabel priority={task.priority} />
+      </div>
+      <div onPointerDown={(event) => event.stopPropagation()}>
+        <Select
+          label="Status"
           value={task.status}
           disabled={readOnly}
-          onPointerDown={(event) => event.stopPropagation()}
           onChange={(event) => {
             void onStatusChange(task.id, event.target.value as TaskStatus);
           }}
@@ -70,8 +72,8 @@ export function KanbanCard({
               {taskStatusLabels[status]}
             </option>
           ))}
-        </select>
-      </label>
+        </Select>
+      </div>
     </article>
   );
 }

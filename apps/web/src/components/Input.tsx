@@ -2,7 +2,7 @@ import type { InputHTMLAttributes, TextareaHTMLAttributes } from 'react';
 import { cn } from '../lib/cn';
 
 const fieldClass =
-  'mt-1 w-full min-h-[var(--touch-min)] rounded-[var(--radius-control)] border border-border bg-surface px-3 text-[length:var(--text-body)] text-foreground placeholder:text-muted disabled:opacity-60';
+  'mt-1 w-full min-h-[var(--touch-min)] rounded-[var(--radius-control)] border border-border bg-surface px-3 text-[length:var(--text-body)] text-foreground placeholder:text-muted read-only:bg-accent-soft disabled:opacity-60';
 
 export function Input({
   label,

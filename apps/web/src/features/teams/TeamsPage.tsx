@@ -1,5 +1,11 @@
 import { FormEvent, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
+import { Button } from '../../components/Button';
+import { Card } from '../../components/Card';
+import { EmptyState } from '../../components/EmptyState';
+import { ErrorState } from '../../components/ErrorState';
+import { Input, Textarea } from '../../components/Input';
+import { PageHeader } from '../../components/PageHeader';
 import { trpc } from '../../lib/trpc';
 import { getErrorMessage } from '../auth/api-error';
 
@@ -33,55 +39,51 @@ export function TeamsPage() {
 
   return (
     <div className="space-y-6">
-      <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h1 className="text-2xl font-semibold">Teams</h1>
-        <div className="mt-4 space-y-2">
+      <PageHeader title="Teams" />
+      <Card>
+        <div className="space-y-2">
           {teamsQuery.data?.length ? (
             teamsQuery.data.map((team) => (
               <Link
                 key={team.id}
                 to={`/orgs/${orgSlug}/teams/${team.id}`}
-                className="block rounded-md border border-slate-200 px-4 py-3 hover:bg-slate-50"
+                className="flex min-h-[var(--touch-min)] flex-col justify-center rounded-[var(--radius-control)] border border-border px-4 py-3 hover:bg-accent-soft"
               >
-                <p className="font-medium">{team.name}</p>
-                <p className="text-sm text-slate-500">{team.description || 'No description yet.'}</p>
+                <p className="font-semibold">{team.name}</p>
+                <p className="text-[length:var(--text-chip)] text-muted">
+                  {team.description || 'No description yet.'}
+                </p>
               </Link>
             ))
           ) : (
-            <p className="text-slate-600">No teams yet.</p>
+            <EmptyState title="No teams yet." />
           )}
         </div>
-      </section>
+      </Card>
 
       {canManage ? (
-        <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h2 className="text-xl font-semibold">Create team</h2>
+        <Card>
+          <h2 className="text-[length:var(--text-section)] font-semibold">Create team</h2>
           <form className="mt-4 space-y-4" onSubmit={onCreate}>
-            <label className="block text-sm font-medium">
-              Name
-              <input
-                className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2"
-                value={name}
-                onChange={(event) => setName(event.target.value)}
-                required
-              />
-            </label>
-            <label className="block text-sm font-medium">
-              Description
-              <textarea
-                className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2"
-                value={description}
-                onChange={(event) => setDescription(event.target.value)}
-              />
-            </label>
-            {error ? <p className="text-sm text-red-600">{error}</p> : null}
-            <button className="rounded-md bg-slate-900 px-4 py-2 text-white" type="submit">
-              Create team
-            </button>
+            <Input
+              id="team-name"
+              label="Name"
+              value={name}
+              onChange={(event) => setName(event.target.value)}
+              required
+            />
+            <Textarea
+              id="team-description"
+              label="Description"
+              value={description}
+              onChange={(event) => setDescription(event.target.value)}
+            />
+            {error ? <ErrorState message={error} /> : null}
+            <Button type="submit">Create team</Button>
           </form>
-        </section>
+        </Card>
       ) : teamsQuery.error ? (
-        <p className="text-sm text-red-600">{getErrorMessage(teamsQuery.error)}</p>
+        <ErrorState message={getErrorMessage(teamsQuery.error)} />
       ) : null}
     </div>
   );

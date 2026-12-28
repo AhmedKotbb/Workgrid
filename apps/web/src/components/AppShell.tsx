@@ -5,8 +5,18 @@ import { cn } from '../lib/cn';
 import { useAuth } from '../features/auth/AuthProvider';
 import { Button } from './Button';
 import { Dropdown, DropdownItem } from './Dropdown';
+import { PublicHeader } from './PublicHeader';
 import { Sidebar, type SidebarItem } from './Sidebar';
 import { ThemeToggle } from './ThemeToggle';
+
+const publicPaths = new Set([
+  '/',
+  '/login',
+  '/register',
+  '/forgot-password',
+  '/reset-password',
+  '/verify-email',
+]);
 
 export function AppShell() {
   const { user, refetch } = useAuth();
@@ -52,10 +62,23 @@ export function AppShell() {
       ];
 
   const brandTo = orgSlug ? `/orgs/${orgSlug}` : user ? '/orgs' : '/';
+  const isPublic =
+    publicPaths.has(location.pathname) || location.pathname.startsWith('/invitations/');
+
+  if (isPublic) {
+    return (
+      <div className="min-h-screen bg-background text-foreground">
+        <PublicHeader />
+        <main className={location.pathname === '/' ? undefined : 'px-4 py-10 min-[700px]:px-6'}>
+          <Outlet />
+        </main>
+      </div>
+    );
+  }
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <div className="flex min-h-screen">
+    <div className="flex h-dvh overflow-hidden bg-background text-foreground">
+      <div className="flex min-h-0 min-w-0 flex-1">
         <Sidebar
           brandTo={brandTo}
           items={items}
@@ -67,8 +90,8 @@ export function AppShell() {
             ) : null
           }
         />
-        <div className="flex min-w-0 flex-1 flex-col">
-          <header className="border-b border-border bg-surface min-[700px]:hidden">
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+          <header className="shrink-0 border-b border-border bg-surface min-[700px]:hidden">
             <div className="flex items-center justify-between gap-3 px-4 py-2">
               <Link to={brandTo} className="text-[length:var(--text-section)] font-extrabold">
                 Workgrid
@@ -111,7 +134,7 @@ export function AppShell() {
               </nav>
             ) : null}
           </header>
-          <div className="hidden items-center justify-end gap-2 border-b border-border bg-surface px-6 py-2 min-[700px]:flex">
+          <div className="hidden shrink-0 items-center justify-end gap-2 border-b border-border bg-surface px-6 py-2 min-[700px]:flex">
             <ThemeToggle />
             {user ? (
               <Dropdown label={user.name}>
@@ -139,7 +162,7 @@ export function AppShell() {
             )}
           </div>
           {user && !user.emailVerifiedAt ? (
-            <div className="border-b border-border bg-warning-soft">
+            <div className="shrink-0 border-b border-border bg-warning-soft">
               <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-warning min-[700px]:px-6">
                 <p>Verify your email before creating or joining an organization.</p>
                 <Link to="/verify-email" className="font-semibold underline">
@@ -148,7 +171,7 @@ export function AppShell() {
               </div>
             </div>
           ) : null}
-          <main className="flex-1 px-4 py-6 min-[700px]:px-6">
+          <main className="min-h-0 flex-1 overflow-y-auto px-4 py-6 min-[700px]:px-6">
             <Outlet />
           </main>
         </div>

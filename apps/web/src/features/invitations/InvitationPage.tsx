@@ -1,5 +1,9 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
+import { Button } from '../../components/Button';
+import { Card } from '../../components/Card';
+import { ErrorState } from '../../components/ErrorState';
+import { LoadingState } from '../../components/LoadingState';
 import { trpc } from '../../lib/trpc';
 import { withNextPath } from '../../lib/next-path';
 import { getErrorMessage } from '../auth/api-error';
@@ -17,11 +21,11 @@ export function InvitationPage() {
   const next = `/invitations/${token}`;
 
   if (invitationQuery.isLoading) {
-    return <p>Loading invitation...</p>;
+    return <LoadingState label="Loading invitation..." />;
   }
 
   if (invitationQuery.error || !invitationQuery.data) {
-    return <p className="text-red-600">Invitation not found.</p>;
+    return <ErrorState message="Invitation not found." />;
   }
 
   const invitation = invitationQuery.data;
@@ -49,25 +53,28 @@ export function InvitationPage() {
   }
 
   return (
-    <section className="mx-auto max-w-lg rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-      <h1 className="text-2xl font-semibold">Organization invitation</h1>
-      <p className="mt-3 text-slate-700">
-        You have been invited to join <span className="font-medium">{invitation.organizationName}</span> as{' '}
+    <Card className="mx-auto w-full max-w-lg p-6">
+      <h1 className="text-[length:var(--text-page)] font-extrabold">Organization invitation</h1>
+      <p className="mt-3">
+        You have been invited to join <span className="font-semibold">{invitation.organizationName}</span> as{' '}
         {invitation.role}.
       </p>
-      <p className="mt-2 text-sm text-slate-500">Invited email: {invitation.email}</p>
-      <p className="mt-1 text-sm text-slate-500">Status: {invitation.status}</p>
+      <p className="mt-2 text-muted">Invited email: {invitation.email}</p>
+      <p className="mt-1 text-muted">Status: {invitation.status}</p>
 
-      {rejected ? <p className="mt-4 text-slate-700">You rejected this invitation.</p> : null}
+      {rejected ? <p className="mt-4">You rejected this invitation.</p> : null}
 
       {!user ? (
-        <div className="mt-6 space-y-2 text-sm">
+        <div className="mt-6 space-y-2">
           <p>Log in or register with {invitation.email} to respond.</p>
           <div className="flex gap-4">
-            <Link className="underline" to={withNextPath('/login', next)}>
+            <Link className="font-semibold text-link" to={withNextPath('/login', next)}>
               Log in
             </Link>
-            <Link className="underline" to={withNextPath('/register', next, { email: invitation.email })}>
+            <Link
+              className="font-semibold text-link"
+              to={withNextPath('/register', next, { email: invitation.email })}
+            >
               Register
             </Link>
           </div>
@@ -75,42 +82,38 @@ export function InvitationPage() {
       ) : null}
 
       {user && !user.emailVerifiedAt ? (
-        <p className="mt-6 text-sm text-amber-800">
+        <p className="mt-6 text-warning">
           Verify your email before accepting or rejecting this invitation.{' '}
-          <Link className="underline" to={withNextPath('/verify-email', next)}>
+          <Link className="font-semibold underline" to={withNextPath('/verify-email', next)}>
             Verify email
           </Link>
         </p>
       ) : null}
 
       {user && user.emailVerifiedAt && !emailMatches ? (
-        <p className="mt-6 text-sm text-red-600">
-          This invitation was sent to {invitation.email}. You are signed in as {user.email}.
-        </p>
+        <div className="mt-6">
+          <ErrorState
+            message={`This invitation was sent to ${invitation.email}. You are signed in as ${user.email}.`}
+          />
+        </div>
       ) : null}
 
       {canRespond && !rejected ? (
         <div className="mt-6 flex gap-3">
-          <button
-            className="rounded-md bg-slate-900 px-4 py-2 text-white disabled:opacity-60"
-            type="button"
-            onClick={onAccept}
-            disabled={accept.isPending}
-          >
+          <Button type="button" onClick={onAccept} disabled={accept.isPending}>
             Accept
-          </button>
-          <button
-            className="rounded-md border border-slate-300 px-4 py-2 disabled:opacity-60"
-            type="button"
-            onClick={onReject}
-            disabled={reject.isPending}
-          >
+          </Button>
+          <Button variant="secondary" type="button" onClick={onReject} disabled={reject.isPending}>
             Reject
-          </button>
+          </Button>
         </div>
       ) : null}
 
-      {error ? <p className="mt-4 text-sm text-red-600">{error}</p> : null}
-    </section>
+      {error ? (
+        <div className="mt-4">
+          <ErrorState message={error} />
+        </div>
+      ) : null}
+    </Card>
   );
 }

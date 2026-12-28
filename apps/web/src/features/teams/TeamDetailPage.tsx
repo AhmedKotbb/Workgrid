@@ -1,5 +1,13 @@
 import { FormEvent, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
+import { Button } from '../../components/Button';
+import { Card } from '../../components/Card';
+import { EmptyState } from '../../components/EmptyState';
+import { ErrorState } from '../../components/ErrorState';
+import { Input, Textarea } from '../../components/Input';
+import { LoadingState } from '../../components/LoadingState';
+import { PageHeader } from '../../components/PageHeader';
+import { Select } from '../../components/Select';
 import { trpc } from '../../lib/trpc';
 import { getErrorMessage } from '../auth/api-error';
 
@@ -27,11 +35,11 @@ export function TeamDetailPage() {
   }, [teamQuery.data]);
 
   if (teamQuery.isLoading || orgQuery.isLoading) {
-    return <p>Loading team...</p>;
+    return <LoadingState label="Loading team..." />;
   }
 
   if (teamQuery.error || !teamQuery.data) {
-    return <p className="text-red-600">Team not found.</p>;
+    return <ErrorState message="Team not found." />;
   }
 
   const team = teamQuery.data;
@@ -57,54 +65,50 @@ export function TeamDetailPage() {
   }
 
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-      <h1 className="text-2xl font-semibold">{team.name}</h1>
-      {canManage ? (
-        <form className="mt-4 space-y-4" onSubmit={onSave}>
-          <label className="block text-sm font-medium">
-            Name
-            <input
-              className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2"
+    <div className="space-y-6">
+      <PageHeader title={team.name} />
+      <Card>
+        {canManage ? (
+          <form className="space-y-4" onSubmit={onSave}>
+            <Input
+              id="team-detail-name"
+              label="Name"
               value={name}
               onChange={(event) => setName(event.target.value)}
               required
             />
-          </label>
-          <label className="block text-sm font-medium">
-            Description
-            <textarea
-              className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2"
+            <Textarea
+              id="team-detail-description"
+              label="Description"
               value={description}
               onChange={(event) => setDescription(event.target.value)}
             />
-          </label>
-          {message ? <p className="text-sm text-slate-600">{message}</p> : null}
-          {error ? <p className="text-sm text-red-600">{error}</p> : null}
-          <button className="rounded-md bg-slate-900 px-4 py-2 text-white" type="submit">
-            Save team
-          </button>
-        </form>
-      ) : (
-        <p className="mt-2 text-slate-600">{team.description || 'No description yet.'}</p>
-      )}
+            {message ? <p className="text-muted">{message}</p> : null}
+            {error ? <ErrorState message={error} /> : null}
+            <Button type="submit">Save team</Button>
+          </form>
+        ) : (
+          <p className="text-muted">{team.description || 'No description yet.'}</p>
+        )}
+      </Card>
 
-      <div className="mt-8">
-        <h2 className="text-xl font-semibold">Team members</h2>
+      <Card>
+        <h2 className="text-[length:var(--text-section)] font-semibold">Team members</h2>
         <div className="mt-3 space-y-2">
           {team.members.length ? (
             team.members.map((member) => (
               <div
                 key={member.id}
-                className="flex items-center justify-between rounded-md border border-slate-200 px-4 py-3"
+                className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-control)] border border-border px-4 py-3"
               >
                 <div>
-                  <p className="font-medium">{member.user.name}</p>
-                  <p className="text-sm text-slate-500">{member.user.email}</p>
+                  <p className="font-semibold">{member.user.name}</p>
+                  <p className="text-[length:var(--text-chip)] text-muted">{member.user.email}</p>
                 </div>
                 {canManage ? (
-                  <button
+                  <Button
+                    variant="danger"
                     type="button"
-                    className="text-sm text-red-600 underline"
                     onClick={async () => {
                       setError(null);
                       try {
@@ -120,17 +124,17 @@ export function TeamDetailPage() {
                     }}
                   >
                     Remove
-                  </button>
+                  </Button>
                 ) : null}
               </div>
             ))
           ) : (
-            <p className="text-slate-600">No team members yet.</p>
+            <EmptyState title="No team members yet." />
           )}
         </div>
         {canManage ? (
           <form
-            className="mt-4 flex gap-2"
+            className="mt-4 flex flex-wrap gap-2"
             onSubmit={async (event) => {
               event.preventDefault();
               setError(null);
@@ -147,34 +151,42 @@ export function TeamDetailPage() {
               }
             }}
           >
-            <select
-              className="flex-1 rounded-md border border-slate-300 px-3 py-2"
-              value={memberUserId}
-              onChange={(event) => setMemberUserId(event.target.value)}
-              required
-            >
-              <option value="">Add organization member</option>
-              {orgMembersQuery.data
-                ?.filter((member) => !team.members.some((teamMember) => teamMember.userId === member.userId))
-                .map((member) => (
-                  <option key={member.userId} value={member.userId}>
-                    {member.user.name}
-                  </option>
-                ))}
-            </select>
-            <button className="rounded-md bg-slate-900 px-4 py-2 text-white" type="submit">
-              Add
-            </button>
+            <div className="min-w-56 flex-1">
+              <Select
+                id="team-member"
+                value={memberUserId}
+                onChange={(event) => setMemberUserId(event.target.value)}
+                required
+              >
+                <option value="">Add organization member</option>
+                {orgMembersQuery.data
+                  ?.filter((member) => !team.members.some((teamMember) => teamMember.userId === member.userId))
+                  .map((member) => (
+                    <option key={member.userId} value={member.userId}>
+                      {member.user.name}
+                    </option>
+                  ))}
+              </Select>
+            </div>
+            <Button type="submit">Add</Button>
           </form>
         ) : null}
-        {error && !canManage ? <p className="mt-3 text-sm text-red-600">{error}</p> : null}
-        {error && canManage && !message ? <p className="mt-3 text-sm text-red-600">{error}</p> : null}
-      </div>
+        {error && !canManage ? (
+          <div className="mt-3">
+            <ErrorState message={error} />
+          </div>
+        ) : null}
+        {error && canManage && !message ? (
+          <div className="mt-3">
+            <ErrorState message={error} />
+          </div>
+        ) : null}
+      </Card>
 
       {canManage ? (
-        <button
+        <Button
+          variant="danger"
           type="button"
-          className="mt-6 text-sm text-red-600 underline"
           onClick={async () => {
             if (!window.confirm('Delete this team?')) return;
             setError(null);
@@ -187,12 +199,12 @@ export function TeamDetailPage() {
           }}
         >
           Delete team
-        </button>
+        </Button>
       ) : null}
 
-      <Link className="mt-6 inline-block text-sm underline" to={`/orgs/${orgSlug}/teams`}>
+      <Link className="inline-block font-semibold text-link" to={`/orgs/${orgSlug}/teams`}>
         Back to teams
       </Link>
-    </section>
+    </div>
   );
 }
