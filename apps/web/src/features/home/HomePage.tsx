@@ -57,7 +57,10 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 pb-16 min-[700px]:px-6" aria-label="Product preview">
+      <section
+        className="mx-auto max-w-6xl px-4 pb-16 min-[700px]:px-6"
+        aria-label="Product preview"
+      >
         <Card className="overflow-hidden p-0">
           <div className="flex flex-wrap items-center gap-3 border-b border-border px-4 py-3">
             <StatusChip status="todo" />
@@ -93,8 +96,7 @@ export function HomePage() {
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2">
           <p>Workgrid</p>
           <p>
-            API status:{' '}
-            {healthQuery.isLoading && 'Checking...'}
+            API status: {healthQuery.isLoading && 'Checking...'}
             {healthQuery.isError && 'Unavailable'}
             {healthQuery.data?.status === 'ok' && 'OK'}
           </p>

@@ -9,13 +9,7 @@ const statusMeta: Record<StatusChipValue, { label: string; colorClass: string }>
   done: { label: 'Done', colorClass: 'bg-status-done' },
 };
 
-export function StatusChip({
-  status,
-  className,
-}: {
-  status: StatusChipValue;
-  className?: string;
-}) {
+export function StatusChip({ status, className }: { status: StatusChipValue; className?: string }) {
   const meta = statusMeta[status];
 
   return (

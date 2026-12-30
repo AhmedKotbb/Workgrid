@@ -153,7 +153,10 @@ export function TaskListView({
               return null;
             }
             return (
-              <section key={status} className="rounded-[var(--radius-card)] border border-border p-3">
+              <section
+                key={status}
+                className="rounded-[var(--radius-card)] border border-border p-3"
+              >
                 <StatusChip status={status} />
                 <div className="mt-2">
                   {grouped.map((task) => (
@@ -197,7 +200,9 @@ export function TaskListView({
                         {task.dueDate ? new Date(task.dueDate).toISOString().slice(0, 10) : '—'}
                       </span>
                       <span className="hidden text-[length:var(--text-chip)] text-muted min-[700px]:inline">
-                        {task.labels.length ? task.labels.map((label) => label.name).join(', ') : '—'}
+                        {task.labels.length
+                          ? task.labels.map((label) => label.name).join(', ')
+                          : '—'}
                       </span>
                     </div>
                   ))}

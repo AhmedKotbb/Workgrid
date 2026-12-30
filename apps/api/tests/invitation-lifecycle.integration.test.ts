@@ -3,11 +3,7 @@ import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { createApp } from '../src/app';
 import { prisma } from '../src/lib/prisma';
 import { invitationService } from '../src/modules/invitations/invitation.container';
-import {
-  extractInvitationToken,
-  getLatestMailpitMessage,
-  resetAuthData,
-} from './auth-test-utils';
+import { extractInvitationToken, getLatestMailpitMessage, resetAuthData } from './auth-test-utils';
 import { createOrganization, registerVerifiedUser } from './org-test-utils';
 
 async function inviteEmail(
@@ -82,7 +78,11 @@ describe('invitation expiry, resend, and revoke', () => {
     });
     const created = await createOrganization(owner.agent, 'Acme Studio');
     const slug = created.body.result.data.slug as string;
-    const { invitation, token: oldToken } = await inviteEmail(owner.agent, slug, 'alex@example.com');
+    const { invitation, token: oldToken } = await inviteEmail(
+      owner.agent,
+      slug,
+      'alex@example.com',
+    );
 
     const resent = await owner.agent.post('/trpc/invitation.resend').send({
       organizationSlug: slug,

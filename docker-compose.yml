@@ -2,7 +2,7 @@ services:
   postgres:
     image: postgres:16
     container_name: workgrid-postgres
-    restart: unless-stopped
+    restart: no
     environment:
       POSTGRES_USER: workgrid
       POSTGRES_PASSWORD: workgrid

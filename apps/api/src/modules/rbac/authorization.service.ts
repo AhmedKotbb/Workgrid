@@ -60,10 +60,7 @@ export class AuthorizationService {
     this.assertOwner(role);
   }
 
-  assertCanAccessProject(
-    role: OrganizationRole,
-    projectMembership: ProjectMember | null,
-  ) {
+  assertCanAccessProject(role: OrganizationRole, projectMembership: ProjectMember | null) {
     if (role === 'owner' || role === 'admin') {
       return;
     }

@@ -22,8 +22,14 @@ describe('personal dashboard', () => {
   }
 
   it('returns only the current user assigned open tasks in the current organization', async () => {
-    const owner = await registerVerifiedUser(app, { name: 'Owner User', email: 'owner@example.com' });
-    const member = await registerVerifiedUser(app, { name: 'Member User', email: 'member@example.com' });
+    const owner = await registerVerifiedUser(app, {
+      name: 'Owner User',
+      email: 'owner@example.com',
+    });
+    const member = await registerVerifiedUser(app, {
+      name: 'Member User',
+      email: 'member@example.com',
+    });
     const first = await createOrganization(owner.agent, 'Acme Studio');
     const second = await createOrganization(owner.agent, 'Beta Studio');
     const firstId = first.body.result.data.id as string;
@@ -86,7 +92,10 @@ describe('personal dashboard', () => {
   });
 
   it('lists overdue tasks and excludes archived projects', async () => {
-    const owner = await registerVerifiedUser(app, { name: 'Owner User', email: 'owner@example.com' });
+    const owner = await registerVerifiedUser(app, {
+      name: 'Owner User',
+      email: 'owner@example.com',
+    });
     const created = await createOrganization(owner.agent, 'Acme Studio');
     const slug = created.body.result.data.slug as string;
     const project = await owner.agent.post('/trpc/project.create').send({
@@ -136,9 +145,18 @@ describe('organization dashboard', () => {
   });
 
   it('returns organization counts for admins and blocks members', async () => {
-    const owner = await registerVerifiedUser(app, { name: 'Owner User', email: 'owner@example.com' });
-    const admin = await registerVerifiedUser(app, { name: 'Admin User', email: 'admin@example.com' });
-    const member = await registerVerifiedUser(app, { name: 'Member User', email: 'member@example.com' });
+    const owner = await registerVerifiedUser(app, {
+      name: 'Owner User',
+      email: 'owner@example.com',
+    });
+    const admin = await registerVerifiedUser(app, {
+      name: 'Admin User',
+      email: 'admin@example.com',
+    });
+    const member = await registerVerifiedUser(app, {
+      name: 'Member User',
+      email: 'member@example.com',
+    });
     const created = await createOrganization(owner.agent, 'Acme Studio');
     const organizationId = created.body.result.data.id as string;
     const slug = created.body.result.data.slug as string;

@@ -21,12 +21,7 @@ export const teamRouter = router({
     return teamService.list(ctx.organization.id, ctx.user.id, ctx.membership.role);
   }),
   get: organizationProcedure.input(teamIdSchema).query(({ input, ctx }) => {
-    return teamService.get(
-      ctx.organization.id,
-      input.teamId,
-      ctx.user.id,
-      ctx.membership.role,
-    );
+    return teamService.get(ctx.organization.id, input.teamId, ctx.user.id, ctx.membership.role);
   }),
   update: organizationProcedure.input(updateTeamSchema).mutation(({ input, ctx }) => {
     return teamService.update(ctx.organization.id, input.teamId, ctx.membership.role, {

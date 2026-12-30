@@ -27,7 +27,10 @@ export function Select({
   }
 
   return (
-    <label className="block text-[length:var(--text-body)] font-semibold text-foreground" htmlFor={selectId}>
+    <label
+      className="block text-[length:var(--text-body)] font-semibold text-foreground"
+      htmlFor={selectId}
+    >
       {label}
       {control}
     </label>

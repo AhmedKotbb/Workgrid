@@ -18,7 +18,10 @@ export function RequireSuperAdmin() {
   if (!user.isSuperAdmin) {
     return (
       <Card>
-        <PageHeader title="Forbidden" description="You do not have permission to open the Super Admin area." />
+        <PageHeader
+          title="Forbidden"
+          description="You do not have permission to open the Super Admin area."
+        />
       </Card>
     );
   }

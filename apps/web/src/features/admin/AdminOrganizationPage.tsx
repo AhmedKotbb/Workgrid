@@ -33,8 +33,8 @@ export function AdminOrganizationPage() {
       />
       <Card>
         <p className="text-muted">
-          Created {new Date(organization.createdAt).toISOString().slice(0, 10)} · {organization.memberCount}{' '}
-          members
+          Created {new Date(organization.createdAt).toISOString().slice(0, 10)} ·{' '}
+          {organization.memberCount} members
         </p>
         {error ? (
           <div className="mt-3">
@@ -80,7 +80,10 @@ export function AdminOrganizationPage() {
         <h2 className="mt-6 text-[length:var(--text-section)] font-semibold">Members</h2>
         <div className="mt-3 space-y-2">
           {organization.members.map((member) => (
-            <div key={member.id} className="rounded-[var(--radius-control)] border border-border px-4 py-3">
+            <div
+              key={member.id}
+              className="rounded-[var(--radius-control)] border border-border px-4 py-3"
+            >
               <p className="font-semibold">{member.user.name}</p>
               <p className="text-[length:var(--text-chip)] text-muted">
                 {member.user.email} · {member.role}

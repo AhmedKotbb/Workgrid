@@ -30,7 +30,9 @@ export function InvitationPage() {
 
   const invitation = invitationQuery.data;
   const emailMatches = user?.email.toLowerCase() === invitation.email.toLowerCase();
-  const canRespond = Boolean(user?.emailVerifiedAt && emailMatches && invitation.status === 'pending');
+  const canRespond = Boolean(
+    user?.emailVerifiedAt && emailMatches && invitation.status === 'pending',
+  );
 
   async function onAccept() {
     setError(null);
@@ -56,8 +58,8 @@ export function InvitationPage() {
     <Card className="mx-auto w-full max-w-lg p-6">
       <h1 className="text-[length:var(--text-page)] font-extrabold">Organization invitation</h1>
       <p className="mt-3">
-        You have been invited to join <span className="font-semibold">{invitation.organizationName}</span> as{' '}
-        {invitation.role}.
+        You have been invited to join{' '}
+        <span className="font-semibold">{invitation.organizationName}</span> as {invitation.role}.
       </p>
       <p className="mt-2 text-muted">Invited email: {invitation.email}</p>
       <p className="mt-1 text-muted">Status: {invitation.status}</p>

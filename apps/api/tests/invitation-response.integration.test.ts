@@ -50,7 +50,12 @@ describe('invitation accept and reject', () => {
       email: 'alex@example.com',
     });
     const created = await createOrganization(owner.agent, 'Acme Studio');
-    const { token } = await inviteEmail(owner.agent, created.body.result.data.slug, 'alex@example.com', 'admin');
+    const { token } = await inviteEmail(
+      owner.agent,
+      created.body.result.data.slug,
+      'alex@example.com',
+      'admin',
+    );
 
     const details = await request(app).get(
       `/trpc/invitation.getByToken?input=${encodeURIComponent(JSON.stringify({ token }))}`,
@@ -79,7 +84,11 @@ describe('invitation accept and reject', () => {
       email: 'owner@example.com',
     });
     const created = await createOrganization(owner.agent, 'Acme Studio');
-    const { token } = await inviteEmail(owner.agent, created.body.result.data.slug, 'alex@example.com');
+    const { token } = await inviteEmail(
+      owner.agent,
+      created.body.result.data.slug,
+      'alex@example.com',
+    );
 
     const guest = request.agent(app);
     await guest.post('/trpc/auth.register').send({
@@ -98,7 +107,11 @@ describe('invitation accept and reject', () => {
       email: 'owner@example.com',
     });
     const created = await createOrganization(owner.agent, 'Acme Studio');
-    const { token } = await inviteEmail(owner.agent, created.body.result.data.slug, 'alex@example.com');
+    const { token } = await inviteEmail(
+      owner.agent,
+      created.body.result.data.slug,
+      'alex@example.com',
+    );
 
     const guest = request.agent(app);
     await guest.post('/trpc/auth.register').send({
@@ -131,7 +144,11 @@ describe('invitation accept and reject', () => {
       email: 'alex@example.com',
     });
     const created = await createOrganization(owner.agent, 'Acme Studio');
-    const { token } = await inviteEmail(owner.agent, created.body.result.data.slug, 'alex@example.com');
+    const { token } = await inviteEmail(
+      owner.agent,
+      created.body.result.data.slug,
+      'alex@example.com',
+    );
 
     const reject = await invitee.agent.post('/trpc/invitation.reject').send({ token });
     expect(reject.status).toBe(200);
@@ -162,7 +179,11 @@ describe('invitation accept and reject', () => {
       email: 'other@example.com',
     });
     const created = await createOrganization(owner.agent, 'Acme Studio');
-    const { token } = await inviteEmail(owner.agent, created.body.result.data.slug, 'alex@example.com');
+    const { token } = await inviteEmail(
+      owner.agent,
+      created.body.result.data.slug,
+      'alex@example.com',
+    );
 
     const accept = await other.agent.post('/trpc/invitation.accept').send({ token });
     expect(accept.status).toBe(403);

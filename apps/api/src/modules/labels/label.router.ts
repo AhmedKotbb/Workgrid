@@ -26,10 +26,16 @@ export const labelRouter = router({
     );
   }),
   update: organizationProcedure.input(updateLabelSchema).mutation(({ input, ctx }) => {
-    return labelService.update(ctx.organization.id, input.labelId, ctx.user.id, ctx.membership.role, {
-      name: input.name,
-      color: input.color,
-    });
+    return labelService.update(
+      ctx.organization.id,
+      input.labelId,
+      ctx.user.id,
+      ctx.membership.role,
+      {
+        name: input.name,
+        color: input.color,
+      },
+    );
   }),
   delete: organizationProcedure.input(labelIdSchema).mutation(({ input, ctx }) => {
     return labelService.delete(

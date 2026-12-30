@@ -16,8 +16,14 @@ describe('list view', () => {
   });
 
   async function setupProject() {
-    const owner = await registerVerifiedUser(app, { name: 'Owner User', email: 'owner@example.com' });
-    const member = await registerVerifiedUser(app, { name: 'Member User', email: 'member@example.com' });
+    const owner = await registerVerifiedUser(app, {
+      name: 'Owner User',
+      email: 'owner@example.com',
+    });
+    const member = await registerVerifiedUser(app, {
+      name: 'Member User',
+      email: 'member@example.com',
+    });
     const created = await createOrganization(owner.agent, 'Acme Studio');
     const organizationId = created.body.result.data.id as string;
     const slug = created.body.result.data.slug as string;

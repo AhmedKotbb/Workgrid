@@ -42,11 +42,7 @@ export class MembershipService {
     return this.memberships.updateRole(organizationId, targetUserId, role);
   }
 
-  async removeMember(
-    organizationId: string,
-    actorRole: OrganizationRole,
-    targetUserId: string,
-  ) {
+  async removeMember(organizationId: string, actorRole: OrganizationRole, targetUserId: string) {
     const target = await this.memberships.find(organizationId, targetUserId);
     if (!target) {
       throw new AppError('Member not found', 'NOT_FOUND');

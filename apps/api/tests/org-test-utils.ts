@@ -24,10 +24,7 @@ export async function registerVerifiedUser(
   };
 }
 
-export async function createOrganization(
-  agent: ReturnType<typeof request.agent>,
-  name: string,
-) {
+export async function createOrganization(agent: ReturnType<typeof request.agent>, name: string) {
   const response = await agent.post('/trpc/organization.create').send({ name });
   return response;
 }

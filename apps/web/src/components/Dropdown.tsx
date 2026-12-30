@@ -61,13 +61,7 @@ export function Dropdown({
   );
 }
 
-export function DropdownItem({
-  children,
-  onClick,
-}: {
-  children: ReactNode;
-  onClick?: () => void;
-}) {
+export function DropdownItem({ children, onClick }: { children: ReactNode; onClick?: () => void }) {
   return (
     <button
       type="button"

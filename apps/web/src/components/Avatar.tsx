@@ -11,13 +11,7 @@ function initials(name: string) {
   return `${parts[0]![0] ?? ''}${parts[1]![0] ?? ''}`.toUpperCase();
 }
 
-export function Avatar({
-  name,
-  className,
-}: {
-  name: string;
-  className?: string;
-}) {
+export function Avatar({ name, className }: { name: string; className?: string }) {
   return (
     <span
       className={cn(

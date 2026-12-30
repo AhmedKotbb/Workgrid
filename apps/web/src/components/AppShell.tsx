@@ -149,7 +149,10 @@ export function AppShell() {
               </Dropdown>
             ) : (
               <div className="flex gap-2">
-                <Link className="inline-flex min-h-[var(--touch-min)] items-center px-3 font-semibold text-link" to="/login">
+                <Link
+                  className="inline-flex min-h-[var(--touch-min)] items-center px-3 font-semibold text-link"
+                  to="/login"
+                >
                   Log in
                 </Link>
                 <Link

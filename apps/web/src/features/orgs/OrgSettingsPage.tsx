@@ -167,7 +167,8 @@ export function OrgSettingsPage() {
                   <div>
                     <p className="font-semibold">{invitation.email}</p>
                     <p className="text-[length:var(--text-chip)] text-muted">
-                      {invitation.role} · expires {new Date(invitation.expiresAt).toLocaleDateString()}
+                      {invitation.role} · expires{' '}
+                      {new Date(invitation.expiresAt).toLocaleDateString()}
                     </p>
                   </div>
                   <div className="flex gap-2">

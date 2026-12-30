@@ -2,10 +2,7 @@ import { prisma } from '../../lib/prisma';
 import { MembershipRepository } from '../organizations/membership.repository';
 import { notificationService } from '../notifications/notification.container';
 import { authorizationService } from '../organizations/organization.container';
-import {
-  projectAccessService,
-  projectMemberRepository,
-} from '../projects/project.container';
+import { projectAccessService, projectMemberRepository } from '../projects/project.container';
 import { ProjectTeamRepository } from './project-team.repository';
 import { TeamRepository } from './team.repository';
 import { TeamService } from './team.service';

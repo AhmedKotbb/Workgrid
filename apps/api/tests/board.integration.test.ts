@@ -16,7 +16,10 @@ describe('kanban board', () => {
   });
 
   it('returns only current project top-level tasks for the board', async () => {
-    const owner = await registerVerifiedUser(app, { name: 'Owner User', email: 'owner@example.com' });
+    const owner = await registerVerifiedUser(app, {
+      name: 'Owner User',
+      email: 'owner@example.com',
+    });
     const created = await createOrganization(owner.agent, 'Acme Studio');
     const slug = created.body.result.data.slug as string;
     const project = await owner.agent.post('/trpc/project.create').send({
@@ -57,7 +60,10 @@ describe('kanban board', () => {
   });
 
   it('persists a status change from the board', async () => {
-    const owner = await registerVerifiedUser(app, { name: 'Owner User', email: 'owner@example.com' });
+    const owner = await registerVerifiedUser(app, {
+      name: 'Owner User',
+      email: 'owner@example.com',
+    });
     const created = await createOrganization(owner.agent, 'Acme Studio');
     const slug = created.body.result.data.slug as string;
     const project = await owner.agent.post('/trpc/project.create').send({
@@ -84,8 +90,14 @@ describe('kanban board', () => {
   });
 
   it('blocks members without project access from loading the board', async () => {
-    const owner = await registerVerifiedUser(app, { name: 'Owner User', email: 'owner@example.com' });
-    const member = await registerVerifiedUser(app, { name: 'Member User', email: 'member@example.com' });
+    const owner = await registerVerifiedUser(app, {
+      name: 'Owner User',
+      email: 'owner@example.com',
+    });
+    const member = await registerVerifiedUser(app, {
+      name: 'Member User',
+      email: 'member@example.com',
+    });
     const created = await createOrganization(owner.agent, 'Acme Studio');
     const organizationId = created.body.result.data.id as string;
     const slug = created.body.result.data.slug as string;
@@ -107,7 +119,10 @@ describe('kanban board', () => {
   });
 
   it('rejects status changes on an archived board', async () => {
-    const owner = await registerVerifiedUser(app, { name: 'Owner User', email: 'owner@example.com' });
+    const owner = await registerVerifiedUser(app, {
+      name: 'Owner User',
+      email: 'owner@example.com',
+    });
     const created = await createOrganization(owner.agent, 'Acme Studio');
     const slug = created.body.result.data.slug as string;
     const project = await owner.agent.post('/trpc/project.create').send({

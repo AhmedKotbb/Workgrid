@@ -44,7 +44,9 @@ export class SeedService {
 
   async seedSuperAdmin(email: string | undefined, password: string | undefined) {
     if (!email || !password) {
-      throw new Error('SUPER_ADMIN_EMAIL and SUPER_ADMIN_PASSWORD are required to seed Super Admin');
+      throw new Error(
+        'SUPER_ADMIN_EMAIL and SUPER_ADMIN_PASSWORD are required to seed Super Admin',
+      );
     }
 
     if (password.length < 8) {

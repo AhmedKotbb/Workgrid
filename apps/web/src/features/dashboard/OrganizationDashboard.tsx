@@ -29,11 +29,15 @@ export function OrganizationDashboard({ orgSlug }: { orgSlug: string }) {
         </Card>
         <Card>
           <p className="whitespace-nowrap text-muted">In progress</p>
-          <p className="mt-2 text-[length:var(--text-page)] font-extrabold">{taskCounts.in_progress}</p>
+          <p className="mt-2 text-[length:var(--text-page)] font-extrabold">
+            {taskCounts.in_progress}
+          </p>
         </Card>
         <Card>
           <p className="whitespace-nowrap text-muted">In review</p>
-          <p className="mt-2 text-[length:var(--text-page)] font-extrabold">{taskCounts.in_review}</p>
+          <p className="mt-2 text-[length:var(--text-page)] font-extrabold">
+            {taskCounts.in_review}
+          </p>
         </Card>
         <Card>
           <p className="whitespace-nowrap text-muted">Done</p>
@@ -44,7 +48,11 @@ export function OrganizationDashboard({ orgSlug }: { orgSlug: string }) {
       <Card>
         <h2 className="text-[length:var(--text-section)] font-semibold">Task progress</h2>
         <div className="mt-4">
-          <ProgressBar value={taskCounts.done} max={totalTasks} label="Organization task progress" />
+          <ProgressBar
+            value={taskCounts.done}
+            max={totalTasks}
+            label="Organization task progress"
+          />
         </div>
         <p className="mt-3 text-muted">
           {taskCounts.done} of {totalTasks} tasks done

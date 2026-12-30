@@ -7,13 +7,7 @@ const labels: Record<string, string> = {
   urgent: 'Urgent',
 };
 
-export function PriorityLabel({
-  priority,
-  className,
-}: {
-  priority: string;
-  className?: string;
-}) {
+export function PriorityLabel({ priority, className }: { priority: string; className?: string }) {
   return (
     <span className={cn('text-[length:var(--text-chip)] font-semibold text-muted', className)}>
       {labels[priority] ?? priority}

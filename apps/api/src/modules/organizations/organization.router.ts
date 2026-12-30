@@ -39,14 +39,16 @@ export const organizationRouter = router({
   listMembers: organizationProcedure.input(organizationSlugSchema).query(({ ctx }) => {
     return membershipService.listMembers(ctx.organization.id);
   }),
-  updateMemberRole: organizationProcedure.input(updateMemberRoleSchema).mutation(({ input, ctx }) => {
-    return membershipService.updateRole(
-      ctx.organization.id,
-      ctx.membership.role,
-      input.userId,
-      input.role,
-    );
-  }),
+  updateMemberRole: organizationProcedure
+    .input(updateMemberRoleSchema)
+    .mutation(({ input, ctx }) => {
+      return membershipService.updateRole(
+        ctx.organization.id,
+        ctx.membership.role,
+        input.userId,
+        input.role,
+      );
+    }),
   removeMember: organizationProcedure.input(memberActionSchema).mutation(({ input, ctx }) => {
     return membershipService.removeMember(ctx.organization.id, ctx.membership.role, input.userId);
   }),

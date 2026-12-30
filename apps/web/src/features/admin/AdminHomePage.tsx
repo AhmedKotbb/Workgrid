@@ -22,7 +22,9 @@ export function AdminHomePage() {
       <Card>
         <h2 className="text-[length:var(--text-section)] font-semibold">Organizations</h2>
         {organizationsQuery.isLoading ? <LoadingState label="Loading organizations..." /> : null}
-        {organizationsQuery.error ? <ErrorState message={getErrorMessage(organizationsQuery.error)} /> : null}
+        {organizationsQuery.error ? (
+          <ErrorState message={getErrorMessage(organizationsQuery.error)} />
+        ) : null}
         <div className="mt-4 overflow-x-auto">
           <table className="min-w-full text-left">
             <thead>
@@ -37,7 +39,10 @@ export function AdminHomePage() {
               {organizationsQuery.data?.map((organization) => (
                 <tr key={organization.id} className="border-b border-border">
                   <td className="px-3 py-3">
-                    <Link className="font-semibold text-link" to={`/admin/organizations/${organization.id}`}>
+                    <Link
+                      className="font-semibold text-link"
+                      to={`/admin/organizations/${organization.id}`}
+                    >
                       {organization.name}
                     </Link>
                   </td>

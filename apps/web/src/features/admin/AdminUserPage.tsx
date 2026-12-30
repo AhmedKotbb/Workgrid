@@ -31,7 +31,10 @@ export function AdminUserPage() {
         <div className="mt-3 space-y-2">
           {user.memberships.length ? (
             user.memberships.map((membership) => (
-              <div key={membership.id} className="rounded-[var(--radius-control)] border border-border px-4 py-3">
+              <div
+                key={membership.id}
+                className="rounded-[var(--radius-control)] border border-border px-4 py-3"
+              >
                 <p className="font-semibold">{membership.organization.name}</p>
                 <p className="text-[length:var(--text-chip)] text-muted">
                   {membership.role} · {membership.organization.status}

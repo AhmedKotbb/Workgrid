@@ -41,7 +41,10 @@ export function ProjectDetailPage() {
   const restoreProject = trpc.project.restore.useMutation();
   const deleteProject = trpc.project.delete.useMutation();
   const teamsQuery = trpc.team.list.useQuery({ organizationSlug: orgSlug });
-  const projectTeamsQuery = trpc.team.listForProject.useQuery({ organizationSlug: orgSlug, projectId });
+  const projectTeamsQuery = trpc.team.listForProject.useQuery({
+    organizationSlug: orgSlug,
+    projectId,
+  });
   const assignTeam = trpc.team.assignToProject.useMutation();
   const unassignTeam = trpc.team.unassignFromProject.useMutation();
   const [memberUserId, setMemberUserId] = useState('');
@@ -63,7 +66,9 @@ export function ProjectDetailPage() {
       setStatus(projectQuery.data.status);
       setPriority(projectQuery.data.priority);
       setDeadline(
-        projectQuery.data.deadline ? new Date(projectQuery.data.deadline).toISOString().slice(0, 10) : '',
+        projectQuery.data.deadline
+          ? new Date(projectQuery.data.deadline).toISOString().slice(0, 10)
+          : '',
       );
     }
   }, [projectQuery.data]);
@@ -78,8 +83,7 @@ export function ProjectDetailPage() {
 
   const project = projectQuery.data;
   const role = orgQuery.data?.role;
-  const canManage =
-    role === 'owner' || role === 'admin' || project.createdByUserId === user?.id;
+  const canManage = role === 'owner' || role === 'admin' || project.createdByUserId === user?.id;
   const canManageTeams = role === 'owner' || role === 'admin';
 
   async function onSave(event: FormEvent) {
@@ -173,10 +177,18 @@ export function ProjectDetailPage() {
             {view === 'board' ? 'Board' : 'List'}
           </h2>
           <div className="flex gap-2">
-            <Button variant={view === 'board' ? 'primary' : 'secondary'} type="button" onClick={() => setView('board')}>
+            <Button
+              variant={view === 'board' ? 'primary' : 'secondary'}
+              type="button"
+              onClick={() => setView('board')}
+            >
               Board
             </Button>
-            <Button variant={view === 'list' ? 'primary' : 'secondary'} type="button" onClick={() => setView('list')}>
+            <Button
+              variant={view === 'list' ? 'primary' : 'secondary'}
+              type="button"
+              onClick={() => setView('list')}
+            >
               List
             </Button>
           </div>
@@ -382,7 +394,10 @@ export function ProjectDetailPage() {
                 <option value="">Add organization member</option>
                 {orgMembersQuery.data
                   ?.filter(
-                    (member) => !membersQuery.data?.some((projectMember) => projectMember.userId === member.userId),
+                    (member) =>
+                      !membersQuery.data?.some(
+                        (projectMember) => projectMember.userId === member.userId,
+                      ),
                   )
                   .map((member) => (
                     <option key={member.userId} value={member.userId}>
@@ -464,7 +479,9 @@ export function ProjectDetailPage() {
               <Select value={teamId} onChange={(event) => setTeamId(event.target.value)} required>
                 <option value="">Assign a team</option>
                 {teamsQuery.data
-                  ?.filter((team) => !projectTeamsQuery.data?.some((assigned) => assigned.id === team.id))
+                  ?.filter(
+                    (team) => !projectTeamsQuery.data?.some((assigned) => assigned.id === team.id),
+                  )
                   .map((team) => (
                     <option key={team.id} value={team.id}>
                       {team.name}
@@ -531,7 +548,9 @@ export function ProjectDetailPage() {
           </Button>
         ) : null}
       </div>
-      {project.isArchived ? <p className="text-warning">This project is archived and read-only.</p> : null}
+      {project.isArchived ? (
+        <p className="text-warning">This project is archived and read-only.</p>
+      ) : null}
       <Link className="inline-block font-semibold text-link" to={`/orgs/${orgSlug}/projects`}>
         Back to projects
       </Link>

@@ -16,9 +16,18 @@ describe('comments', () => {
   });
 
   async function setupProject() {
-    const owner = await registerVerifiedUser(app, { name: 'Owner User', email: 'owner@example.com' });
-    const admin = await registerVerifiedUser(app, { name: 'Admin User', email: 'admin@example.com' });
-    const member = await registerVerifiedUser(app, { name: 'Member User', email: 'member@example.com' });
+    const owner = await registerVerifiedUser(app, {
+      name: 'Owner User',
+      email: 'owner@example.com',
+    });
+    const admin = await registerVerifiedUser(app, {
+      name: 'Admin User',
+      email: 'admin@example.com',
+    });
+    const member = await registerVerifiedUser(app, {
+      name: 'Member User',
+      email: 'member@example.com',
+    });
     const outsider = await registerVerifiedUser(app, {
       name: 'Outsider User',
       email: 'outsider@example.com',

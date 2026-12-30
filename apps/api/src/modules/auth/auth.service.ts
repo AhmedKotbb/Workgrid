@@ -20,10 +20,7 @@ export class AuthService {
     private readonly mail: MailService,
   ) {}
 
-  async register(
-    input: { name: string; email: string; password: string },
-    res: Response,
-  ) {
+  async register(input: { name: string; email: string; password: string }, res: Response) {
     const existing = await this.users.findByEmail(input.email);
     if (existing) {
       throw new AppError('An account with this email already exists', 'CONFLICT');
@@ -127,10 +124,7 @@ export class AuthService {
     return toPublicUser(user);
   }
 
-  async changePassword(
-    userId: string,
-    input: { currentPassword: string; newPassword: string },
-  ) {
+  async changePassword(userId: string, input: { currentPassword: string; newPassword: string }) {
     const user = await this.users.findById(userId);
     if (!user) {
       throw new AppError('User not found', 'NOT_FOUND');

@@ -18,7 +18,10 @@ export function Input({
   }
 
   return (
-    <label className="block text-[length:var(--text-body)] font-semibold text-foreground" htmlFor={inputId}>
+    <label
+      className="block text-[length:var(--text-body)] font-semibold text-foreground"
+      htmlFor={inputId}
+    >
       {label}
       {control}
     </label>
@@ -33,11 +36,7 @@ export function Textarea({
 }: TextareaHTMLAttributes<HTMLTextAreaElement> & { label?: string }) {
   const inputId = id ?? props.name;
   const control = (
-    <textarea
-      id={inputId}
-      className={cn(fieldClass, 'min-h-24 py-3', className)}
-      {...props}
-    />
+    <textarea id={inputId} className={cn(fieldClass, 'min-h-24 py-3', className)} {...props} />
   );
 
   if (!label) {
@@ -45,7 +44,10 @@ export function Textarea({
   }
 
   return (
-    <label className="block text-[length:var(--text-body)] font-semibold text-foreground" htmlFor={inputId}>
+    <label
+      className="block text-[length:var(--text-body)] font-semibold text-foreground"
+      htmlFor={inputId}
+    >
       {label}
       {control}
     </label>

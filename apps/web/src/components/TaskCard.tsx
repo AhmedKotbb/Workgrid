@@ -37,7 +37,9 @@ export function TaskCard({
         </div>
       ) : null}
       <div className="mt-3 flex items-center justify-between gap-2">
-        <span className="text-[length:var(--text-chip)] text-muted">{dueLabel || 'No due date'}</span>
+        <span className="text-[length:var(--text-chip)] text-muted">
+          {dueLabel || 'No due date'}
+        </span>
         {assigneeName ? <Avatar name={assigneeName} /> : null}
       </div>
       {footer ? <div className="mt-3">{footer}</div> : null}

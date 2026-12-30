@@ -160,7 +160,10 @@ export function TeamDetailPage() {
               >
                 <option value="">Add organization member</option>
                 {orgMembersQuery.data
-                  ?.filter((member) => !team.members.some((teamMember) => teamMember.userId === member.userId))
+                  ?.filter(
+                    (member) =>
+                      !team.members.some((teamMember) => teamMember.userId === member.userId),
+                  )
                   .map((member) => (
                     <option key={member.userId} value={member.userId}>
                       {member.user.name}

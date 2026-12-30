@@ -1,6 +1,9 @@
 import { initTRPC, TRPCError } from '@trpc/server';
 import { AppError, toTrpcError } from '../lib/errors';
-import { authorizationService, tenantService } from '../modules/organizations/organization.container';
+import {
+  authorizationService,
+  tenantService,
+} from '../modules/organizations/organization.container';
 import { organizationSlugSchema } from '../modules/organizations/organization.schemas';
 import type { Context } from './context';
 

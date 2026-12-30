@@ -1,10 +1,17 @@
-import type { Notification, NotificationType, Prisma, PrismaClient } from '../../generated/prisma/client';
+import type {
+  Notification,
+  NotificationType,
+  Prisma,
+  PrismaClient,
+} from '../../generated/prisma/client';
 
 const notificationInclude = {
   organization: { select: { slug: true, name: true, status: true } },
 } satisfies Prisma.NotificationInclude;
 
-export type NotificationRecord = Prisma.NotificationGetPayload<{ include: typeof notificationInclude }>;
+export type NotificationRecord = Prisma.NotificationGetPayload<{
+  include: typeof notificationInclude;
+}>;
 
 export class NotificationRepository {
   constructor(private readonly prisma: PrismaClient) {}
@@ -22,13 +29,16 @@ export class NotificationRepository {
     return this.prisma.notification.create({ data });
   }
 
-  listForRecipient(recipientUserId: string, organizationId: string | undefined, skip: number, take: number) {
+  listForRecipient(
+    recipientUserId: string,
+    organizationId: string | undefined,
+    skip: number,
+    take: number,
+  ) {
     return this.prisma.notification.findMany({
       where: {
         recipientUserId,
-        ...(organizationId
-          ? { OR: [{ organizationId }, { organizationId: null }] }
-          : {}),
+        ...(organizationId ? { OR: [{ organizationId }, { organizationId: null }] } : {}),
       },
       include: notificationInclude,
       orderBy: { createdAt: 'desc' },
@@ -41,9 +51,7 @@ export class NotificationRepository {
     return this.prisma.notification.count({
       where: {
         recipientUserId,
-        ...(organizationId
-          ? { OR: [{ organizationId }, { organizationId: null }] }
-          : {}),
+        ...(organizationId ? { OR: [{ organizationId }, { organizationId: null }] } : {}),
       },
     });
   }
@@ -76,8 +84,7 @@ export class NotificationRepository {
 }
 
 export function toNotificationDto(notification: NotificationRecord | Notification) {
-  const organization =
-    'organization' in notification ? notification.organization : null;
+  const organization = 'organization' in notification ? notification.organization : null;
 
   return {
     id: notification.id,

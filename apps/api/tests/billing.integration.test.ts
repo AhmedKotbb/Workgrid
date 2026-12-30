@@ -2,11 +2,7 @@ import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { createApp } from '../src/app';
 import { prisma } from '../src/lib/prisma';
 import { usageLimitService } from '../src/modules/billing/billing.container';
-import {
-  extractInvitationToken,
-  getLatestMailpitMessage,
-  resetAuthData,
-} from './auth-test-utils';
+import { extractInvitationToken, getLatestMailpitMessage, resetAuthData } from './auth-test-utils';
 import { createOrganization, registerVerifiedUser } from './org-test-utils';
 
 describe('free plan usage limits', () => {
@@ -31,7 +27,9 @@ describe('free plan usage limits', () => {
 
     await expect(usageLimitService.countMembers(organizationId)).resolves.toBe(1);
     await expect(usageLimitService.countProjects(organizationId)).resolves.toBe(0);
-    await expect(usageLimitService.countTasksForProject(organizationId, organizationId)).resolves.toBe(0);
+    await expect(
+      usageLimitService.countTasksForProject(organizationId, organizationId),
+    ).resolves.toBe(0);
   });
 
   it('blocks invitation accept when a free organization already has 5 members', async () => {

@@ -112,7 +112,10 @@ describe('super admin organizations', () => {
 
   it('lists organizations with status, plan, and member count', async () => {
     const admin = await createSuperAdmin();
-    const owner = await registerVerifiedUser(app, { name: 'Owner User', email: 'owner@example.com' });
+    const owner = await registerVerifiedUser(app, {
+      name: 'Owner User',
+      email: 'owner@example.com',
+    });
     await createOrganization(owner.agent, 'Acme Studio');
 
     const list = await admin.agent.get('/trpc/admin.listOrganizations');
@@ -126,12 +129,17 @@ describe('super admin organizations', () => {
 
   it('suspends an organization and blocks member access until restore', async () => {
     const admin = await createSuperAdmin();
-    const owner = await registerVerifiedUser(app, { name: 'Owner User', email: 'owner@example.com' });
+    const owner = await registerVerifiedUser(app, {
+      name: 'Owner User',
+      email: 'owner@example.com',
+    });
     const created = await createOrganization(owner.agent, 'Acme Studio');
     const organizationId = created.body.result.data.id as string;
     const slug = created.body.result.data.slug as string;
 
-    const suspended = await admin.agent.post('/trpc/admin.suspendOrganization').send({ organizationId });
+    const suspended = await admin.agent
+      .post('/trpc/admin.suspendOrganization')
+      .send({ organizationId });
     expect(suspended.status).toBe(200);
     expect(suspended.body.result.data.status).toBe('suspended');
 
@@ -140,7 +148,9 @@ describe('super admin organizations', () => {
     );
     expect(blocked.status).toBe(404);
 
-    const restored = await admin.agent.post('/trpc/admin.restoreOrganization').send({ organizationId });
+    const restored = await admin.agent
+      .post('/trpc/admin.restoreOrganization')
+      .send({ organizationId });
     expect(restored.status).toBe(200);
     expect(restored.body.result.data.status).toBe('active');
 
@@ -152,13 +162,18 @@ describe('super admin organizations', () => {
 
   it('restores a soft-deleted organization', async () => {
     const admin = await createSuperAdmin();
-    const owner = await registerVerifiedUser(app, { name: 'Owner User', email: 'owner@example.com' });
+    const owner = await registerVerifiedUser(app, {
+      name: 'Owner User',
+      email: 'owner@example.com',
+    });
     const created = await createOrganization(owner.agent, 'Acme Studio');
     const organizationId = created.body.result.data.id as string;
     const slug = created.body.result.data.slug as string;
 
     await owner.agent.post('/trpc/organization.delete').send({ organizationSlug: slug });
-    const restored = await admin.agent.post('/trpc/admin.restoreOrganization').send({ organizationId });
+    const restored = await admin.agent
+      .post('/trpc/admin.restoreOrganization')
+      .send({ organizationId });
     expect(restored.status).toBe(200);
     expect(restored.body.result.data.status).toBe('active');
 
@@ -189,7 +204,10 @@ describe('super admin users', () => {
       where: { id: admin.user.id },
       data: { isSuperAdmin: true },
     });
-    const owner = await registerVerifiedUser(app, { name: 'Owner User', email: 'owner@example.com' });
+    const owner = await registerVerifiedUser(app, {
+      name: 'Owner User',
+      email: 'owner@example.com',
+    });
     await createOrganization(owner.agent, 'Acme Studio');
 
     const list = await admin.agent.get('/trpc/admin.listUsers');
@@ -211,10 +229,11 @@ describe('super admin users', () => {
   });
 
   it('rejects organization owners from listing users', async () => {
-    const owner = await registerVerifiedUser(app, { name: 'Owner User', email: 'owner@example.com' });
+    const owner = await registerVerifiedUser(app, {
+      name: 'Owner User',
+      email: 'owner@example.com',
+    });
     const list = await owner.agent.get('/trpc/admin.listUsers');
     expect(list.status).toBe(403);
   });
 });
-
-

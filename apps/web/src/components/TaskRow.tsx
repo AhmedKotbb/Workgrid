@@ -34,7 +34,11 @@ export function TaskRow({
     >
       <div className="min-w-0 flex-1">
         <p className="truncate font-semibold text-foreground">{title}</p>
-        {meta ? <div className="mt-1 text-[length:var(--text-chip)] text-muted min-[700px]:hidden">{meta}</div> : null}
+        {meta ? (
+          <div className="mt-1 text-[length:var(--text-chip)] text-muted min-[700px]:hidden">
+            {meta}
+          </div>
+        ) : null}
       </div>
       {priority ? (
         <span className="hidden min-[700px]:inline">

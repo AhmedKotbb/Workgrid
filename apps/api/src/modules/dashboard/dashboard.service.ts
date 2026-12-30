@@ -26,9 +26,7 @@ export class DashboardService {
     const upcomingEnd = addUtcDays(today, 8);
 
     const assignedOpenTasks = assigned.map(toDashboardTaskDto);
-    const overdueTasks = assignedOpenTasks.filter(
-      (task) => task.dueDate && task.dueDate < today,
-    );
+    const overdueTasks = assignedOpenTasks.filter((task) => task.dueDate && task.dueDate < today);
     const upcomingTasks = assignedOpenTasks.filter(
       (task) => task.dueDate && task.dueDate >= today && task.dueDate < upcomingEnd,
     );
@@ -50,10 +48,9 @@ export class DashboardService {
       this.memberships.countByOrganization(organizationId),
     ]);
 
-    const projectCounts = Object.fromEntries(projectStatuses.map((status) => [status, 0])) as Record<
-      (typeof projectStatuses)[number],
-      number
-    >;
+    const projectCounts = Object.fromEntries(
+      projectStatuses.map((status) => [status, 0]),
+    ) as Record<(typeof projectStatuses)[number], number>;
     const taskCounts = Object.fromEntries(taskStatuses.map((status) => [status, 0])) as Record<
       (typeof taskStatuses)[number],
       number
@@ -70,9 +67,7 @@ export class DashboardService {
   }
 }
 
-function toDashboardTaskDto(
-  task: Awaited<ReturnType<TaskRepository['listAssignedOpen']>>[number],
-) {
+function toDashboardTaskDto(task: Awaited<ReturnType<TaskRepository['listAssignedOpen']>>[number]) {
   return {
     ...toTaskDto(task),
     projectName: task.project.name,

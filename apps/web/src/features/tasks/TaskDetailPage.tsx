@@ -52,7 +52,9 @@ export function TaskDetailPage() {
       setDescription(taskQuery.data.description ?? '');
       setStatus(taskQuery.data.status);
       setPriority(taskQuery.data.priority);
-      setDueDate(taskQuery.data.dueDate ? new Date(taskQuery.data.dueDate).toISOString().slice(0, 10) : '');
+      setDueDate(
+        taskQuery.data.dueDate ? new Date(taskQuery.data.dueDate).toISOString().slice(0, 10) : '',
+      );
       setAssigneeUserId(taskQuery.data.assigneeUserId ?? '');
     }
   }, [taskQuery.data]);
@@ -269,7 +271,9 @@ export function TaskDetailPage() {
             <Select value={labelId} onChange={(event) => setLabelId(event.target.value)} required>
               <option value="">Add label</option>
               {labelsQuery.data
-                ?.filter((label) => !taskLabelsQuery.data?.some((taskLabel) => taskLabel.id === label.id))
+                ?.filter(
+                  (label) => !taskLabelsQuery.data?.some((taskLabel) => taskLabel.id === label.id),
+                )
                 .map((label) => (
                   <option key={label.id} value={label.id}>
                     {label.name}
@@ -286,7 +290,10 @@ export function TaskDetailPage() {
         <div className="mt-3 space-y-3">
           {commentsQuery.data?.length ? (
             commentsQuery.data.map((comment) => (
-              <div key={comment.id} className="rounded-[var(--radius-control)] border border-border px-4 py-3">
+              <div
+                key={comment.id}
+                className="rounded-[var(--radius-control)] border border-border px-4 py-3"
+              >
                 <p className="text-[length:var(--text-chip)] text-muted">
                   {comment.author.name} · {new Date(comment.createdAt).toLocaleString()}
                   {comment.isEdited ? ' · edited' : ''}
@@ -317,7 +324,11 @@ export function TaskDetailPage() {
                     />
                     <div className="flex gap-3">
                       <Button type="submit">Save</Button>
-                      <Button variant="secondary" type="button" onClick={() => setEditingCommentId(null)}>
+                      <Button
+                        variant="secondary"
+                        type="button"
+                        onClick={() => setEditingCommentId(null)}
+                      >
                         Cancel
                       </Button>
                     </div>
@@ -395,7 +406,9 @@ export function TaskDetailPage() {
             <Button type="submit">Add comment</Button>
           </form>
         ) : (
-          <p className="mt-3 text-warning">Comments are read-only while this project is archived.</p>
+          <p className="mt-3 text-warning">
+            Comments are read-only while this project is archived.
+          </p>
         )}
       </Card>
 
@@ -417,7 +430,10 @@ export function TaskDetailPage() {
           Delete task
         </Button>
       ) : null}
-      <Link className="inline-block font-semibold text-link" to={`/orgs/${orgSlug}/projects/${projectId}`}>
+      <Link
+        className="inline-block font-semibold text-link"
+        to={`/orgs/${orgSlug}/projects/${projectId}`}
+      >
         Back to project
       </Link>
     </div>

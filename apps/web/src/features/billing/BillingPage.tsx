@@ -32,11 +32,15 @@ export function BillingPage() {
           <div className="mt-4 space-y-2 text-muted">
             <p>
               Members: {usage.members}
-              {'memberLimit' in plan && plan.memberLimit !== null ? ` / ${plan.memberLimit}` : ' / unlimited'}
+              {'memberLimit' in plan && plan.memberLimit !== null
+                ? ` / ${plan.memberLimit}`
+                : ' / unlimited'}
             </p>
             <p>
               Projects: {usage.projects}
-              {'projectLimit' in plan && plan.projectLimit !== null ? ` / ${plan.projectLimit}` : ' / unlimited'}
+              {'projectLimit' in plan && plan.projectLimit !== null
+                ? ` / ${plan.projectLimit}`
+                : ' / unlimited'}
             </p>
             <p>
               Tasks per project:{' '}

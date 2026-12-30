@@ -4,10 +4,7 @@ import { trpc } from '../../lib/trpc';
 
 export function RequireOrg() {
   const { orgSlug = '' } = useParams();
-  const orgQuery = trpc.organization.get.useQuery(
-    { organizationSlug: orgSlug },
-    { retry: false },
-  );
+  const orgQuery = trpc.organization.get.useQuery({ organizationSlug: orgSlug }, { retry: false });
 
   if (orgQuery.isLoading) {
     return <LoadingState label="Loading organization..." />;

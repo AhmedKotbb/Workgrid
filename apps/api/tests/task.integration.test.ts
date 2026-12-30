@@ -16,8 +16,14 @@ describe('tasks', () => {
   });
 
   it('creates a task with default status and priority and lets project members edit it', async () => {
-    const owner = await registerVerifiedUser(app, { name: 'Owner User', email: 'owner@example.com' });
-    const member = await registerVerifiedUser(app, { name: 'Member User', email: 'member@example.com' });
+    const owner = await registerVerifiedUser(app, {
+      name: 'Owner User',
+      email: 'owner@example.com',
+    });
+    const member = await registerVerifiedUser(app, {
+      name: 'Member User',
+      email: 'member@example.com',
+    });
     const created = await createOrganization(owner.agent, 'Acme Studio');
     const organizationId = created.body.result.data.id as string;
     const slug = created.body.result.data.slug as string;
@@ -61,8 +67,14 @@ describe('tasks', () => {
   });
 
   it('lets owners edit tasks in projects they do not belong to and blocks archived writes', async () => {
-    const owner = await registerVerifiedUser(app, { name: 'Owner User', email: 'owner@example.com' });
-    const member = await registerVerifiedUser(app, { name: 'Member User', email: 'member@example.com' });
+    const owner = await registerVerifiedUser(app, {
+      name: 'Owner User',
+      email: 'owner@example.com',
+    });
+    const member = await registerVerifiedUser(app, {
+      name: 'Member User',
+      email: 'member@example.com',
+    });
     const created = await createOrganization(owner.agent, 'Acme Studio');
     const organizationId = created.body.result.data.id as string;
     const slug = created.body.result.data.slug as string;
@@ -97,7 +109,10 @@ describe('tasks', () => {
   });
 
   it('blocks the 101st task on a free project', async () => {
-    const owner = await registerVerifiedUser(app, { name: 'Owner User', email: 'owner@example.com' });
+    const owner = await registerVerifiedUser(app, {
+      name: 'Owner User',
+      email: 'owner@example.com',
+    });
     const created = await createOrganization(owner.agent, 'Acme Studio');
     const organizationId = created.body.result.data.id as string;
     const slug = created.body.result.data.slug as string;
@@ -125,8 +140,14 @@ describe('tasks', () => {
   });
 
   it('assigns tasks only to project members and updates status, priority, and due date', async () => {
-    const owner = await registerVerifiedUser(app, { name: 'Owner User', email: 'owner@example.com' });
-    const member = await registerVerifiedUser(app, { name: 'Member User', email: 'member@example.com' });
+    const owner = await registerVerifiedUser(app, {
+      name: 'Owner User',
+      email: 'owner@example.com',
+    });
+    const member = await registerVerifiedUser(app, {
+      name: 'Member User',
+      email: 'member@example.com',
+    });
     const outsider = await registerVerifiedUser(app, {
       name: 'Outsider User',
       email: 'outsider@example.com',
@@ -199,7 +220,10 @@ describe('tasks', () => {
   });
 
   it('creates subtasks under a parent and rejects nested subtasks', async () => {
-    const owner = await registerVerifiedUser(app, { name: 'Owner User', email: 'owner@example.com' });
+    const owner = await registerVerifiedUser(app, {
+      name: 'Owner User',
+      email: 'owner@example.com',
+    });
     const created = await createOrganization(owner.agent, 'Acme Studio');
     const slug = created.body.result.data.slug as string;
     const project = await owner.agent.post('/trpc/project.create').send({
@@ -245,12 +269,18 @@ describe('tasks', () => {
   });
 
   it('lets the creator, owner, and admin delete tasks and blocks other members', async () => {
-    const owner = await registerVerifiedUser(app, { name: 'Owner User', email: 'owner@example.com' });
+    const owner = await registerVerifiedUser(app, {
+      name: 'Owner User',
+      email: 'owner@example.com',
+    });
     const creator = await registerVerifiedUser(app, {
       name: 'Creator User',
       email: 'creator@example.com',
     });
-    const member = await registerVerifiedUser(app, { name: 'Member User', email: 'member@example.com' });
+    const member = await registerVerifiedUser(app, {
+      name: 'Member User',
+      email: 'member@example.com',
+    });
     const created = await createOrganization(owner.agent, 'Acme Studio');
     const organizationId = created.body.result.data.id as string;
     const slug = created.body.result.data.slug as string;

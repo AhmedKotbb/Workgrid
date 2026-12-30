@@ -57,7 +57,9 @@ export function ProfilePage() {
       <PageHeader title="Profile" />
       <Card>
         <p className="text-muted">Email: {user?.email}</p>
-        <p className="text-muted">Verification: {user?.emailVerifiedAt ? 'Verified' : 'Not verified'}</p>
+        <p className="text-muted">
+          Verification: {user?.emailVerifiedAt ? 'Verified' : 'Not verified'}
+        </p>
         <form className="mt-6 space-y-4" onSubmit={onUpdateProfile}>
           <Input
             id="profile-name"

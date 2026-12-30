@@ -34,8 +34,7 @@ API and web run on the host, not in Docker.
 ```bash
 npm run db:migrate --workspace=@workgrid/api
 npm run db:seed --workspace=@workgrid/api
-npm run dev:api
-npm run dev:web
+npm run dev
 ```
 
 The API runs at [http://localhost:3000](http://localhost:3000). The web app runs at [http://localhost:5173](http://localhost:5173).

@@ -16,7 +16,10 @@ describe('labels', () => {
   });
 
   it('creates project labels, applies multiple labels, and rejects cross-project use', async () => {
-    const owner = await registerVerifiedUser(app, { name: 'Owner User', email: 'owner@example.com' });
+    const owner = await registerVerifiedUser(app, {
+      name: 'Owner User',
+      email: 'owner@example.com',
+    });
     const created = await createOrganization(owner.agent, 'Acme Studio');
     const slug = created.body.result.data.slug as string;
     const projectA = await owner.agent.post('/trpc/project.create').send({

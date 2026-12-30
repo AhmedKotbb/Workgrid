@@ -65,12 +65,7 @@ export class ProjectService {
     return projects.map(toProjectDto);
   }
 
-  async archive(
-    organizationId: string,
-    projectId: string,
-    userId: string,
-    role: OrganizationRole,
-  ) {
+  async archive(organizationId: string, projectId: string, userId: string, role: OrganizationRole) {
     const { project } = await this.access.requireManagedProject(
       organizationId,
       projectId,
@@ -84,12 +79,7 @@ export class ProjectService {
     return toProjectDto(await this.projects.setArchived(project.id, true, new Date()));
   }
 
-  async restore(
-    organizationId: string,
-    projectId: string,
-    userId: string,
-    role: OrganizationRole,
-  ) {
+  async restore(organizationId: string, projectId: string, userId: string, role: OrganizationRole) {
     const { project } = await this.access.requireManagedProject(
       organizationId,
       projectId,
@@ -103,12 +93,7 @@ export class ProjectService {
     return toProjectDto(await this.projects.setArchived(project.id, false, null));
   }
 
-  async delete(
-    organizationId: string,
-    projectId: string,
-    userId: string,
-    role: OrganizationRole,
-  ) {
+  async delete(organizationId: string, projectId: string, userId: string, role: OrganizationRole) {
     this.authorization.assertOwnerOrAdmin(role);
     const { project } = await this.access.requireVisibleProject(
       organizationId,

@@ -67,7 +67,9 @@ export function OrgsPage() {
               >
                 <div>
                   <p className="font-semibold">{invitation.organizationName}</p>
-                  <p className="text-[length:var(--text-chip)] text-muted">Invited as {invitation.role}</p>
+                  <p className="text-[length:var(--text-chip)] text-muted">
+                    Invited as {invitation.role}
+                  </p>
                 </div>
                 {user?.emailVerifiedAt ? (
                   <div className="flex gap-2">
@@ -77,7 +79,9 @@ export function OrgsPage() {
                       onClick={async () => {
                         setError(null);
                         try {
-                          const result = await acceptInvitation.mutateAsync({ invitationId: invitation.id });
+                          const result = await acceptInvitation.mutateAsync({
+                            invitationId: invitation.id,
+                          });
                           navigate(`/orgs/${result.organizationSlug}`);
                         } catch (err) {
                           setError(getErrorMessage(err));

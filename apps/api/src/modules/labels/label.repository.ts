@@ -22,12 +22,7 @@ export class LabelRepository {
     });
   }
 
-  create(data: {
-    organizationId: string;
-    projectId: string;
-    name: string;
-    color: string;
-  }) {
+  create(data: { organizationId: string; projectId: string; name: string; color: string }) {
     return this.prisma.label.create({ data });
   }
 

@@ -87,9 +87,9 @@ export class InvitationService {
   }
 
   listMine(email: string) {
-    return this.invitations.listPendingByEmail(email.toLowerCase()).then((invitations) =>
-      invitations.map((invitation) => this.toPublicInvitation(invitation)),
-    );
+    return this.invitations
+      .listPendingByEmail(email.toLowerCase())
+      .then((invitations) => invitations.map((invitation) => this.toPublicInvitation(invitation)));
   }
 
   async accept(user: User, input: { token?: string; invitationId?: string }) {
@@ -135,7 +135,10 @@ export class InvitationService {
     actorUserId: string,
   ) {
     this.authorization.assertCanInvite(actorRole);
-    const invitation = await this.invitations.findByIdForOrganization(invitationId, organization.id);
+    const invitation = await this.invitations.findByIdForOrganization(
+      invitationId,
+      organization.id,
+    );
     if (!invitation) {
       throw new AppError('Invitation not found', 'NOT_FOUND');
     }
@@ -153,7 +156,12 @@ export class InvitationService {
       status: 'pending',
     });
 
-    await this.mail.sendInvitationEmail(invitation.email, token, organization.name, invitation.role);
+    await this.mail.sendInvitationEmail(
+      invitation.email,
+      token,
+      organization.name,
+      invitation.role,
+    );
     await this.notifications.notifyInvitation({
       email: invitation.email,
       actorUserId,

@@ -20,8 +20,14 @@ describe('notifications', () => {
   }
 
   it('creates an assignment notification and skips self-assignment', async () => {
-    const owner = await registerVerifiedUser(app, { name: 'Owner User', email: 'owner@example.com' });
-    const member = await registerVerifiedUser(app, { name: 'Member User', email: 'member@example.com' });
+    const owner = await registerVerifiedUser(app, {
+      name: 'Owner User',
+      email: 'owner@example.com',
+    });
+    const member = await registerVerifiedUser(app, {
+      name: 'Member User',
+      email: 'member@example.com',
+    });
     const created = await createOrganization(owner.agent, 'Acme Studio');
     const organizationId = created.body.result.data.id as string;
     const slug = created.body.result.data.slug as string;
@@ -51,9 +57,11 @@ describe('notifications', () => {
     });
 
     const memberList = await member.agent.get(listUrl());
-    expect(memberList.body.result.data.items.some((item: { type: string }) => item.type === 'task_assigned')).toBe(
-      true,
-    );
+    expect(
+      memberList.body.result.data.items.some(
+        (item: { type: string }) => item.type === 'task_assigned',
+      ),
+    ).toBe(true);
 
     const selfTask = await owner.agent.post('/trpc/task.create').send({
       organizationSlug: slug,
@@ -67,12 +75,17 @@ describe('notifications', () => {
     });
     const ownerList = await owner.agent.get(listUrl());
     expect(
-      ownerList.body.result.data.items.filter((item: { type: string }) => item.type === 'task_assigned'),
+      ownerList.body.result.data.items.filter(
+        (item: { type: string }) => item.type === 'task_assigned',
+      ),
     ).toHaveLength(0);
   });
 
   it('notifies an existing user about an invitation and a project membership', async () => {
-    const owner = await registerVerifiedUser(app, { name: 'Owner User', email: 'owner@example.com' });
+    const owner = await registerVerifiedUser(app, {
+      name: 'Owner User',
+      email: 'owner@example.com',
+    });
     const invitee = await registerVerifiedUser(app, {
       name: 'Invitee User',
       email: 'invitee@example.com',
@@ -109,13 +122,21 @@ describe('notifications', () => {
 
     const afterAdd = await invitee.agent.get(listUrl());
     expect(
-      afterAdd.body.result.data.items.some((item: { type: string }) => item.type === 'added_to_project'),
+      afterAdd.body.result.data.items.some(
+        (item: { type: string }) => item.type === 'added_to_project',
+      ),
     ).toBe(true);
   });
 
   it('does not notify the assignee when they comment on their own task', async () => {
-    const owner = await registerVerifiedUser(app, { name: 'Owner User', email: 'owner@example.com' });
-    const member = await registerVerifiedUser(app, { name: 'Member User', email: 'member@example.com' });
+    const owner = await registerVerifiedUser(app, {
+      name: 'Owner User',
+      email: 'owner@example.com',
+    });
+    const member = await registerVerifiedUser(app, {
+      name: 'Member User',
+      email: 'member@example.com',
+    });
     const created = await createOrganization(owner.agent, 'Acme Studio');
     const organizationId = created.body.result.data.id as string;
     const slug = created.body.result.data.slug as string;
@@ -169,8 +190,14 @@ describe('notifications', () => {
   });
 
   it('prevents a user from marking another user notification as read', async () => {
-    const owner = await registerVerifiedUser(app, { name: 'Owner User', email: 'owner@example.com' });
-    const member = await registerVerifiedUser(app, { name: 'Member User', email: 'member@example.com' });
+    const owner = await registerVerifiedUser(app, {
+      name: 'Owner User',
+      email: 'owner@example.com',
+    });
+    const member = await registerVerifiedUser(app, {
+      name: 'Member User',
+      email: 'member@example.com',
+    });
     const created = await createOrganization(owner.agent, 'Acme Studio');
     const organizationId = created.body.result.data.id as string;
     const slug = created.body.result.data.slug as string;

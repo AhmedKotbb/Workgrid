@@ -15,12 +15,7 @@ export class CommentService {
     private readonly notifications: NotificationService,
   ) {}
 
-  async listByTask(
-    organizationId: string,
-    taskId: string,
-    userId: string,
-    role: OrganizationRole,
-  ) {
+  async listByTask(organizationId: string, taskId: string, userId: string, role: OrganizationRole) {
     const task = await this.requireVisibleTask(organizationId, taskId, userId, role);
     const comments = await this.comments.listByTask(organizationId, task.id);
     return comments.map(toCommentDto);
@@ -89,12 +84,7 @@ export class CommentService {
     return toCommentDto(await this.comments.update(comment.id, body));
   }
 
-  async delete(
-    organizationId: string,
-    commentId: string,
-    userId: string,
-    role: OrganizationRole,
-  ) {
+  async delete(organizationId: string, commentId: string, userId: string, role: OrganizationRole) {
     const comment = await this.requireVisibleComment(organizationId, commentId, userId, role);
     const { project } = await this.access.requireVisibleProject(
       organizationId,

@@ -122,7 +122,7 @@ export class TaskService {
       input.status === undefined
         ? undefined
         : input.status === 'done'
-          ? task.completedAt ?? new Date()
+          ? (task.completedAt ?? new Date())
           : null;
 
     return toTaskDto(
@@ -215,5 +215,7 @@ export class TaskService {
 }
 
 function endOfUtcDay(value: Date) {
-  return new Date(Date.UTC(value.getUTCFullYear(), value.getUTCMonth(), value.getUTCDate(), 23, 59, 59, 999));
+  return new Date(
+    Date.UTC(value.getUTCFullYear(), value.getUTCMonth(), value.getUTCDate(), 23, 59, 59, 999),
+  );
 }
