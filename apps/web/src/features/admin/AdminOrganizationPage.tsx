@@ -77,7 +77,7 @@ export function AdminOrganizationPage() {
             </Button>
           ) : null}
         </div>
-        <h2 className="mt-6 text-[length:var(--text-section)] font-semibold">Members</h2>
+        <h2 className="mt-6 text-[13px] font-medium">Members</h2>
         <div className="mt-3 space-y-2">
           {organization.members.map((member) => (
             <div

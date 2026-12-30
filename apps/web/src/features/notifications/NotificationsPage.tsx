@@ -1,6 +1,5 @@
-import { Link, useNavigate, useParams } from 'react-router';
+import { useNavigate, useParams } from 'react-router';
 import { Button } from '../../components/Button';
-import { Card } from '../../components/Card';
 import { EmptyState } from '../../components/EmptyState';
 import { ErrorState } from '../../components/ErrorState';
 import { PageHeader } from '../../components/PageHeader';
@@ -47,9 +46,9 @@ export function NotificationsPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <PageHeader
-        title="Notifications"
+        title="Inbox"
         actions={
           <Button
             variant="secondary"
@@ -68,33 +67,28 @@ export function NotificationsPage() {
           </Button>
         }
       />
-      <Card>
-        {error ? <ErrorState message={error} /> : null}
-        <div className="mt-4 space-y-2">
-          {listQuery.data?.items.length ? (
-            listQuery.data.items.map((notification) => (
-              <button
-                key={notification.id}
-                type="button"
-                className={`block min-h-[var(--touch-min)] w-full rounded-[var(--radius-control)] border px-4 py-3 text-left ${
-                  notification.isRead ? 'border-border bg-surface' : 'border-border bg-accent-soft'
-                }`}
-                onClick={() => {
-                  void openNotification(notification);
-                }}
-              >
-                <p className="font-semibold">{notification.title}</p>
-                <p className="text-muted">{notification.body}</p>
-              </button>
-            ))
-          ) : (
-            <EmptyState title="You have no notifications." />
-          )}
-        </div>
-        <Link className="mt-6 inline-block font-semibold text-link" to={`/orgs/${orgSlug}`}>
-          Back to dashboard
-        </Link>
-      </Card>
+      {error ? <ErrorState message={error} /> : null}
+      <div className="overflow-hidden rounded-[8px] border border-border">
+        {listQuery.data?.items.length ? (
+          listQuery.data.items.map((notification) => (
+            <button
+              key={notification.id}
+              type="button"
+              className={`block w-full border-b border-border px-3 py-2.5 text-left last:border-b-0 hover:bg-hover ${
+                notification.isRead ? 'bg-transparent' : 'bg-hover/60'
+              }`}
+              onClick={() => {
+                void openNotification(notification);
+              }}
+            >
+              <p className="text-[13px] font-medium">{notification.title}</p>
+              <p className="text-[12px] text-muted">{notification.body}</p>
+            </button>
+          ))
+        ) : (
+          <EmptyState title="You have no notifications." />
+        )}
+      </div>
     </div>
   );
 }

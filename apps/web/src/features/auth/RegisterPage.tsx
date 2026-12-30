@@ -1,9 +1,9 @@
 import { FormEvent, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import { Button } from '../../components/Button';
-import { Card } from '../../components/Card';
 import { ErrorState } from '../../components/ErrorState';
 import { Input } from '../../components/Input';
+import { LogoMark } from '../../components/icons';
 import { trpc } from '../../lib/trpc';
 import { getSafeNextPath, withNextPath } from '../../lib/next-path';
 import { getErrorMessage } from './api-error';
@@ -35,9 +35,12 @@ export function RegisterPage() {
   }
 
   return (
-    <Card className="mx-auto w-full max-w-md p-6">
-      <h1 className="text-[length:var(--text-page)] font-extrabold">Create your account</h1>
-      <form className="mt-6 space-y-4" onSubmit={onSubmit}>
+    <div className="mx-auto w-full max-w-[320px] text-center">
+      <div className="mb-6 flex justify-center">
+        <LogoMark className="!h-10 !w-10" />
+      </div>
+      <h1 className="text-[15px] font-medium text-foreground">Create your Workgrid account</h1>
+      <form className="mt-6 space-y-3 text-left" onSubmit={onSubmit}>
         <Input
           id="register-name"
           label="Name"
@@ -64,16 +67,16 @@ export function RegisterPage() {
           required
         />
         {error ? <ErrorState message={error} /> : null}
-        <Button className="w-full" type="submit" disabled={register.isPending}>
-          {register.isPending ? 'Creating account...' : 'Register'}
+        <Button className="mt-2 h-9 w-full rounded-full" type="submit" disabled={register.isPending}>
+          {register.isPending ? 'Creating account...' : 'Continue with email'}
         </Button>
       </form>
-      <p className="mt-4 text-muted">
+      <p className="mt-6 text-[13px] text-muted">
         Already have an account?{' '}
-        <Link className="font-semibold text-link" to={withNextPath('/login', next)}>
+        <Link className="font-medium text-foreground hover:underline" to={withNextPath('/login', next)}>
           Log in
         </Link>
       </p>
-    </Card>
+    </div>
   );
 }

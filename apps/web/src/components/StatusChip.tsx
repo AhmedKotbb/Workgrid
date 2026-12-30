@@ -3,9 +3,9 @@ import { cn } from '../lib/cn';
 export type StatusChipValue = 'todo' | 'in_progress' | 'in_review' | 'done';
 
 const statusMeta: Record<StatusChipValue, { label: string; colorClass: string }> = {
-  todo: { label: 'To do', colorClass: 'bg-status-todo' },
-  in_progress: { label: 'In progress', colorClass: 'bg-status-in-progress' },
-  in_review: { label: 'Review', colorClass: 'bg-status-review' },
+  todo: { label: 'Todo', colorClass: 'bg-status-todo' },
+  in_progress: { label: 'In Progress', colorClass: 'bg-status-in-progress' },
+  in_review: { label: 'In Review', colorClass: 'bg-status-review' },
   done: { label: 'Done', colorClass: 'bg-status-done' },
 };
 
@@ -15,7 +15,7 @@ export function StatusChip({ status, className }: { status: StatusChipValue; cla
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-2 text-[length:var(--text-chip)] font-semibold text-muted',
+        'inline-flex items-center gap-1.5 text-[12px] font-medium text-muted',
         className,
       )}
     >

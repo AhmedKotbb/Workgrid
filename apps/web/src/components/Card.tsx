@@ -9,7 +9,7 @@ export function Card({
   return (
     <section
       className={cn(
-        'rounded-[var(--radius-card)] border border-border bg-surface p-4 shadow-[var(--shadow)]',
+        'rounded-[8px] border border-border bg-surface p-4',
         className,
       )}
       {...props}

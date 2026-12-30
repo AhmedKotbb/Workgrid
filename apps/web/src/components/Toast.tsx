@@ -35,10 +35,10 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           <div
             key={item.id}
             role="status"
-            className={`pointer-events-auto rounded-[var(--radius-card)] border px-4 py-3 shadow-[var(--shadow)] ${
+            className={`pointer-events-auto rounded-[8px] border px-3 py-2 text-[13px] shadow-[var(--shadow)] ${
               item.tone === 'error'
                 ? 'border-danger bg-danger-soft text-danger'
-                : 'border-border bg-surface text-foreground'
+                : 'border-border bg-raised text-foreground'
             }`}
           >
             {item.message}

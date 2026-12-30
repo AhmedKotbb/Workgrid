@@ -28,16 +28,15 @@ export function TaskRow({
     <Link
       to={to}
       className={cn(
-        'flex min-h-[var(--touch-min)] items-center gap-3 border-b border-border px-1 py-3 last:border-b-0 hover:bg-accent-soft',
+        'flex h-9 items-center gap-3 border-b border-border px-2 last:border-b-0 hover:bg-hover',
         className,
       )}
     >
+      {status ? <StatusChip status={status} className="hidden min-w-[92px] min-[700px]:inline-flex" /> : null}
       <div className="min-w-0 flex-1">
-        <p className="truncate font-semibold text-foreground">{title}</p>
+        <p className="truncate text-[13px] font-medium text-foreground">{title}</p>
         {meta ? (
-          <div className="mt-1 text-[length:var(--text-chip)] text-muted min-[700px]:hidden">
-            {meta}
-          </div>
+          <div className="truncate text-[12px] text-muted min-[700px]:hidden">{meta}</div>
         ) : null}
       </div>
       {priority ? (
@@ -45,14 +44,13 @@ export function TaskRow({
           <PriorityLabel priority={priority} />
         </span>
       ) : null}
-      {status ? <StatusChip status={status} /> : null}
       {assigneeName ? (
         <span className="hidden min-[700px]:inline">
-          <Avatar name={assigneeName} />
+          <Avatar name={assigneeName} size="sm" />
         </span>
       ) : null}
       {dueLabel ? (
-        <span className="hidden w-16 text-right text-[length:var(--text-chip)] text-muted min-[700px]:inline">
+        <span className="hidden w-16 text-right text-[12px] text-muted min-[700px]:inline">
           {dueLabel}
         </span>
       ) : null}

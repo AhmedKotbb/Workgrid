@@ -56,10 +56,10 @@ export function InvitationPage() {
 
   return (
     <Card className="mx-auto w-full max-w-lg p-6">
-      <h1 className="text-[length:var(--text-page)] font-extrabold">Organization invitation</h1>
+      <h1 className="text-[15px] font-medium">Organization invitation</h1>
       <p className="mt-3">
         You have been invited to join{' '}
-        <span className="font-semibold">{invitation.organizationName}</span> as {invitation.role}.
+        <span className="font-medium">{invitation.organizationName}</span> as {invitation.role}.
       </p>
       <p className="mt-2 text-muted">Invited email: {invitation.email}</p>
       <p className="mt-1 text-muted">Status: {invitation.status}</p>
@@ -70,11 +70,11 @@ export function InvitationPage() {
         <div className="mt-6 space-y-2">
           <p>Log in or register with {invitation.email} to respond.</p>
           <div className="flex gap-4">
-            <Link className="font-semibold text-link" to={withNextPath('/login', next)}>
+            <Link className="font-medium text-link" to={withNextPath('/login', next)}>
               Log in
             </Link>
             <Link
-              className="font-semibold text-link"
+              className="font-medium text-link"
               to={withNextPath('/register', next, { email: invitation.email })}
             >
               Register
@@ -86,7 +86,7 @@ export function InvitationPage() {
       {user && !user.emailVerifiedAt ? (
         <p className="mt-6 text-warning">
           Verify your email before accepting or rejecting this invitation.{' '}
-          <Link className="font-semibold underline" to={withNextPath('/verify-email', next)}>
+          <Link className="font-medium underline" to={withNextPath('/verify-email', next)}>
             Verify email
           </Link>
         </p>

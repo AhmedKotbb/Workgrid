@@ -107,7 +107,7 @@ export function OrgSettingsPage() {
 
       {canManage ? (
         <Card>
-          <h2 className="text-[length:var(--text-section)] font-semibold">Invite a member</h2>
+          <h2 className="text-[13px] font-medium">Invite a member</h2>
           <form
             className="mt-4 space-y-4"
             onSubmit={async (event: FormEvent) => {
@@ -156,7 +156,7 @@ export function OrgSettingsPage() {
 
       {canManage ? (
         <Card>
-          <h2 className="text-[length:var(--text-section)] font-semibold">Pending invitations</h2>
+          <h2 className="text-[13px] font-medium">Pending invitations</h2>
           <div className="mt-4 space-y-3">
             {invitationsQuery.data?.length ? (
               invitationsQuery.data.map((invitation) => (
@@ -220,7 +220,7 @@ export function OrgSettingsPage() {
       ) : null}
 
       <Card>
-        <h2 className="text-[length:var(--text-section)] font-semibold">Members</h2>
+        <h2 className="text-[13px] font-medium">Members</h2>
         <div className="mt-4 space-y-3">
           {membersQuery.data?.map((member) => (
             <div

@@ -1,9 +1,9 @@
 import { FormEvent, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import { Button } from '../../components/Button';
-import { Card } from '../../components/Card';
 import { ErrorState } from '../../components/ErrorState';
 import { Input } from '../../components/Input';
+import { LogoMark } from '../../components/icons';
 import { trpc } from '../../lib/trpc';
 import { getSafeNextPath, withNextPath } from '../../lib/next-path';
 import { getErrorMessage } from './api-error';
@@ -33,9 +33,12 @@ export function LoginPage() {
   }
 
   return (
-    <Card className="mx-auto w-full max-w-md p-6">
-      <h1 className="text-[length:var(--text-page)] font-extrabold">Log in</h1>
-      <form className="mt-6 space-y-4" onSubmit={onSubmit}>
+    <div className="mx-auto w-full max-w-[320px] text-center">
+      <div className="mb-6 flex justify-center">
+        <LogoMark className="!h-10 !w-10" />
+      </div>
+      <h1 className="text-[15px] font-medium text-foreground">Log in to Workgrid</h1>
+      <form className="mt-6 space-y-3 text-left" onSubmit={onSubmit}>
         <Input
           id="login-email"
           label="Email"
@@ -53,21 +56,21 @@ export function LoginPage() {
           required
         />
         {error ? <ErrorState message={error} /> : null}
-        <Button className="w-full" type="submit" disabled={login.isPending}>
-          {login.isPending ? 'Signing in...' : 'Log in'}
+        <Button className="mt-2 h-9 w-full rounded-full" type="submit" disabled={login.isPending}>
+          {login.isPending ? 'Signing in...' : 'Continue with email'}
         </Button>
       </form>
-      <p className="mt-4 text-muted">
-        Need an account?{' '}
-        <Link className="font-semibold text-link" to={withNextPath('/register', next)}>
-          Register
+      <p className="mt-6 text-[13px] text-muted">
+        Don’t have an account?{' '}
+        <Link className="font-medium text-foreground hover:underline" to={withNextPath('/register', next)}>
+          Sign up
         </Link>
       </p>
       <p className="mt-2">
-        <Link className="font-semibold text-link" to="/forgot-password">
+        <Link className="text-[13px] text-muted hover:text-foreground" to="/forgot-password">
           Forgot password?
         </Link>
       </p>
-    </Card>
+    </div>
   );
 }

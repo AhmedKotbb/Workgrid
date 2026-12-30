@@ -38,33 +38,31 @@ export function TeamsPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <PageHeader title="Teams" />
-      <Card>
-        <div className="space-y-2">
-          {teamsQuery.data?.length ? (
-            teamsQuery.data.map((team) => (
-              <Link
-                key={team.id}
-                to={`/orgs/${orgSlug}/teams/${team.id}`}
-                className="flex min-h-[var(--touch-min)] flex-col justify-center rounded-[var(--radius-control)] border border-border px-4 py-3 hover:bg-accent-soft"
-              >
-                <p className="font-semibold">{team.name}</p>
-                <p className="text-[length:var(--text-chip)] text-muted">
-                  {team.description || 'No description yet.'}
-                </p>
-              </Link>
-            ))
-          ) : (
-            <EmptyState title="No teams yet." />
-          )}
-        </div>
-      </Card>
+      <div className="overflow-hidden rounded-[8px] border border-border">
+        {teamsQuery.data?.length ? (
+          teamsQuery.data.map((team) => (
+            <Link
+              key={team.id}
+              to={`/orgs/${orgSlug}/teams/${team.id}`}
+              className="flex min-h-10 items-center justify-between gap-3 border-b border-border px-3 py-2 last:border-b-0 hover:bg-hover"
+            >
+              <span className="truncate text-[13px] font-medium">{team.name}</span>
+              <span className="truncate text-[12px] text-muted">
+                {team.description || 'No description yet.'}
+              </span>
+            </Link>
+          ))
+        ) : (
+          <EmptyState title="No teams yet." />
+        )}
+      </div>
 
       {canManage ? (
         <Card>
-          <h2 className="text-[length:var(--text-section)] font-semibold">Create team</h2>
-          <form className="mt-4 space-y-4" onSubmit={onCreate}>
+          <h2 className="text-[13px] font-medium">Create team</h2>
+          <form className="mt-3 space-y-3" onSubmit={onCreate}>
             <Input
               id="team-name"
               label="Name"

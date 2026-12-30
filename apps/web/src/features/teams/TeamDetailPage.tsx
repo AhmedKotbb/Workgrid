@@ -93,7 +93,7 @@ export function TeamDetailPage() {
       </Card>
 
       <Card>
-        <h2 className="text-[length:var(--text-section)] font-semibold">Team members</h2>
+        <h2 className="text-[13px] font-medium">Team members</h2>
         <div className="mt-3 space-y-2">
           {team.members.length ? (
             team.members.map((member) => (

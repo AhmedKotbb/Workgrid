@@ -37,9 +37,9 @@ export function PersonalDashboard({
   const inReview = assigned.filter((task) => task.status === 'in_review').length;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       {showStats ? (
-        <div className="grid gap-4 min-[700px]:grid-cols-2 min-[1100px]:grid-cols-4">
+        <div className="grid gap-3 min-[700px]:grid-cols-2 min-[1100px]:grid-cols-4">
           <StatCard label="Open tasks" value={assigned.length} />
           <StatCard label="In progress" value={inProgress} />
           <StatCard label="In review" value={inReview} />
@@ -69,17 +69,18 @@ export function PersonalDashboard({
         assigneeName={user?.name}
       />
 
-      <Card>
-        <h2 className="text-[length:var(--text-section)] font-semibold">Projects</h2>
-        <div className="mt-3 space-y-2">
+      <Card className="p-0">
+        <h2 className="border-b border-border px-3 py-2 text-[13px] font-medium">Projects</h2>
+        <div>
           {dashboard.projects.length ? (
             dashboard.projects.map((project) => (
               <Link
                 key={project.id}
                 to={`/orgs/${orgSlug}/projects/${project.id}`}
-                className="flex min-h-[var(--touch-min)] items-center rounded-[var(--radius-control)] border border-border px-3 hover:bg-accent-soft"
+                className="flex h-9 items-center gap-2 border-b border-border px-3 last:border-b-0 hover:bg-hover"
               >
-                {project.name}
+                <span className="size-2 rounded-[2px] bg-accent" aria-hidden="true" />
+                <span className="text-[13px] font-medium">{project.name}</span>
               </Link>
             ))
           ) : (
@@ -94,8 +95,8 @@ export function PersonalDashboard({
 function StatCard({ label, value }: { label: string; value: number }) {
   return (
     <Card>
-      <p className="whitespace-nowrap text-muted">{label}</p>
-      <p className="mt-2 text-[length:var(--text-page)] font-extrabold">{value}</p>
+      <p className="text-[12px] text-muted">{label}</p>
+      <p className="mt-1 text-[20px] font-semibold tracking-tight">{value}</p>
     </Card>
   );
 }
@@ -122,9 +123,9 @@ function DashboardTaskCard({
   assigneeName?: string;
 }) {
   return (
-    <Card>
-      <h2 className="text-[length:var(--text-section)] font-semibold">{title}</h2>
-      <div className="mt-3">
+    <Card className="p-0">
+      <h2 className="border-b border-border px-3 py-2 text-[13px] font-medium">{title}</h2>
+      <div>
         {tasks.length ? (
           tasks.map((task) => (
             <TaskRow

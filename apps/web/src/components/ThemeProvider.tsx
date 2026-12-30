@@ -33,9 +33,9 @@ function readPreference(): ThemePreference {
       return stored;
     }
   } catch {
-    // Ignore storage access errors and fall back to system preference.
+    // Ignore storage access errors and fall back to Linear's dark-first default.
   }
-  return 'system';
+  return 'dark';
 }
 
 function resolveTheme(preference: ThemePreference): ResolvedTheme {
@@ -48,10 +48,10 @@ function applyTheme(resolved: ResolvedTheme) {
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [preference, setPreferenceState] = useState<ThemePreference>(() =>
-    typeof window === 'undefined' ? 'system' : readPreference(),
+    typeof window === 'undefined' ? 'dark' : readPreference(),
   );
   const [resolved, setResolved] = useState<ResolvedTheme>(() =>
-    typeof window === 'undefined' ? 'light' : resolveTheme(readPreference()),
+    typeof window === 'undefined' ? 'dark' : resolveTheme(readPreference()),
   );
 
   const setPreference = useCallback((next: ThemePreference) => {

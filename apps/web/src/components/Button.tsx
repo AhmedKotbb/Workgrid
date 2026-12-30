@@ -4,10 +4,11 @@ import { cn } from '../lib/cn';
 type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
 
 const variantClass: Record<ButtonVariant, string> = {
-  primary: 'bg-accent text-accent-foreground hover:opacity-90',
-  secondary: 'border border-border bg-surface text-foreground hover:bg-accent-soft',
-  ghost: 'bg-transparent text-foreground hover:bg-accent-soft',
-  danger: 'bg-danger-soft text-danger hover:opacity-90',
+  primary: 'bg-accent text-accent-foreground hover:brightness-110',
+  secondary:
+    'border border-border-strong bg-raised text-foreground hover:bg-hover',
+  ghost: 'bg-transparent text-muted hover:bg-hover hover:text-foreground',
+  danger: 'bg-danger-soft text-danger hover:brightness-110',
 };
 
 export function Button({
@@ -24,7 +25,7 @@ export function Button({
     <button
       type={type}
       className={cn(
-        'inline-flex min-h-[var(--touch-min)] items-center justify-center gap-2 rounded-[var(--radius-control)] px-4 text-[length:var(--text-body)] font-semibold transition-opacity disabled:cursor-not-allowed disabled:opacity-60',
+        'inline-flex h-8 items-center justify-center gap-1.5 rounded-[8px] px-3 text-[13px] font-medium transition-[background-color,filter,color] duration-150 disabled:cursor-not-allowed disabled:opacity-60',
         variantClass[variant],
         className,
       )}

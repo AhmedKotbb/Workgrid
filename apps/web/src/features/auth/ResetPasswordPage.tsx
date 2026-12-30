@@ -1,9 +1,9 @@
 import { FormEvent, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { Button } from '../../components/Button';
-import { Card } from '../../components/Card';
 import { ErrorState } from '../../components/ErrorState';
 import { Input } from '../../components/Input';
+import { LogoMark } from '../../components/icons';
 import { trpc } from '../../lib/trpc';
 import { getErrorMessage } from './api-error';
 import { useAuth } from './AuthProvider';
@@ -31,9 +31,12 @@ export function ResetPasswordPage() {
   }
 
   return (
-    <Card className="mx-auto w-full max-w-md p-6">
-      <h1 className="text-[length:var(--text-page)] font-extrabold">Reset password</h1>
-      <form className="mt-6 space-y-4" onSubmit={onSubmit}>
+    <div className="mx-auto w-full max-w-[320px] text-center">
+      <div className="mb-6 flex justify-center">
+        <LogoMark className="!h-10 !w-10" />
+      </div>
+      <h1 className="text-[15px] font-medium">Reset password</h1>
+      <form className="mt-6 space-y-3 text-left" onSubmit={onSubmit}>
         <Input
           id="reset-password"
           label="New password"
@@ -44,10 +47,10 @@ export function ResetPasswordPage() {
           required
         />
         {error ? <ErrorState message={error} /> : null}
-        <Button className="w-full" type="submit" disabled={resetPassword.isPending}>
+        <Button className="h-9 w-full rounded-full" type="submit" disabled={resetPassword.isPending}>
           Update password
         </Button>
       </form>
-    </Card>
+    </div>
   );
 }

@@ -153,19 +153,18 @@ export function TaskListView({
               return null;
             }
             return (
-              <section
-                key={status}
-                className="rounded-[var(--radius-card)] border border-border p-3"
-              >
-                <StatusChip status={status} />
-                <div className="mt-2">
+              <section key={status} className="overflow-hidden rounded-[8px] border border-border">
+                <div className="border-b border-border bg-sidebar px-3 py-2">
+                  <StatusChip status={status} />
+                </div>
+                <div>
                   {grouped.map((task) => (
                     <div
                       key={task.id}
-                      className="flex min-h-[var(--touch-min)] flex-wrap items-center gap-3 border-b border-border py-3 last:border-b-0"
+                      className="flex min-h-9 flex-wrap items-center gap-3 border-b border-border px-3 py-1.5 last:border-b-0 hover:bg-hover"
                     >
                       <Link
-                        className="min-w-0 flex-1 font-semibold hover:text-link"
+                        className="min-w-0 flex-1 text-[13px] font-medium hover:text-link"
                         to={`/orgs/${orgSlug}/projects/${projectId}/tasks/${task.id}`}
                       >
                         {task.title}

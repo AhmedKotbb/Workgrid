@@ -5,7 +5,7 @@ export function ProgressBar({ value, max, label }: { value: number; max: number;
   return (
     <div>
       <div
-        className="h-2 overflow-hidden rounded-full bg-border"
+        className="h-1.5 overflow-hidden rounded-full bg-hover"
         role="progressbar"
         aria-label={label}
         aria-valuemin={0}

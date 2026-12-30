@@ -35,41 +35,42 @@ export function ProjectsPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <PageHeader title="Projects" />
-      <Card>
-        <div className="space-y-2">
-          {projectsQuery.data?.length ? (
-            projectsQuery.data.map((project) => (
-              <Link
-                key={project.id}
-                to={`/orgs/${orgSlug}/projects/${project.id}`}
-                className="flex min-h-[var(--touch-min)] flex-col justify-center rounded-[var(--radius-control)] border border-border px-4 py-3 hover:bg-accent-soft"
-              >
-                <p className="font-semibold">{project.name}</p>
-                <p className="text-[length:var(--text-chip)] text-muted">
-                  {project.status} · {project.priority}
-                </p>
-              </Link>
-            ))
-          ) : (
-            <EmptyState title="No projects yet." />
-          )}
-        </div>
-      </Card>
+      <div className="overflow-hidden rounded-[8px] border border-border">
+        {projectsQuery.data?.length ? (
+          projectsQuery.data.map((project) => (
+            <Link
+              key={project.id}
+              to={`/orgs/${orgSlug}/projects/${project.id}`}
+              className="flex h-10 items-center justify-between gap-3 border-b border-border px-3 last:border-b-0 hover:bg-hover"
+            >
+              <span className="flex min-w-0 items-center gap-2">
+                <span className="size-2 rounded-[2px] bg-accent" aria-hidden="true" />
+                <span className="truncate text-[13px] font-medium">{project.name}</span>
+              </span>
+              <span className="text-[12px] text-muted">
+                {project.status} · {project.priority}
+              </span>
+            </Link>
+          ))
+        ) : (
+          <EmptyState title="No projects yet." />
+        )}
+      </div>
 
       <Card>
-        <h2 className="text-[length:var(--text-section)] font-semibold">Archived projects</h2>
-        <div className="mt-4 space-y-2">
+        <h2 className="text-[13px] font-medium">Archived projects</h2>
+        <div className="mt-3 overflow-hidden rounded-[8px] border border-border">
           {archivedQuery.data?.length ? (
             archivedQuery.data.map((project) => (
               <Link
                 key={project.id}
                 to={`/orgs/${orgSlug}/projects/${project.id}`}
-                className="flex min-h-[var(--touch-min)] flex-col justify-center rounded-[var(--radius-control)] border border-border px-4 py-3 hover:bg-accent-soft"
+                className="flex h-10 items-center justify-between gap-3 border-b border-border px-3 last:border-b-0 hover:bg-hover"
               >
-                <p className="font-semibold">{project.name}</p>
-                <p className="text-[length:var(--text-chip)] text-muted">Archived</p>
+                <span className="truncate text-[13px] font-medium">{project.name}</span>
+                <span className="text-[12px] text-muted">Archived</span>
               </Link>
             ))
           ) : (
@@ -79,8 +80,8 @@ export function ProjectsPage() {
       </Card>
 
       <Card>
-        <h2 className="text-[length:var(--text-section)] font-semibold">Create project</h2>
-        <form className="mt-4 space-y-4" onSubmit={onCreate}>
+        <h2 className="text-[13px] font-medium">Create project</h2>
+        <form className="mt-3 space-y-3" onSubmit={onCreate}>
           <Input
             id="project-name"
             label="Name"

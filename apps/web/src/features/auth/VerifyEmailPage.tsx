@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { Button } from '../../components/Button';
-import { Card } from '../../components/Card';
 import { ErrorState } from '../../components/ErrorState';
+import { LogoMark } from '../../components/icons';
 import { trpc } from '../../lib/trpc';
 import { getSafeNextPath } from '../../lib/next-path';
 import { getErrorMessage } from './api-error';
@@ -38,8 +38,11 @@ export function VerifyEmailPage() {
   }, [token]);
 
   return (
-    <Card className="mx-auto w-full max-w-md p-6">
-      <h1 className="text-[length:var(--text-page)] font-extrabold">Verify email</h1>
+    <div className="mx-auto w-full max-w-[360px] text-center">
+      <div className="mb-6 flex justify-center">
+        <LogoMark className="!h-10 !w-10" />
+      </div>
+      <h1 className="text-[15px] font-medium">Verify email</h1>
       {message ? <p className="mt-4 text-muted">{message}</p> : null}
       {error ? (
         <div className="mt-4">
@@ -52,10 +55,10 @@ export function VerifyEmailPage() {
         </Button>
       ) : null}
       <p className="mt-4">
-        <Link className="font-semibold text-link" to={next ?? '/orgs'}>
+        <Link className="text-[13px] text-muted hover:text-foreground" to={next ?? '/orgs'}>
           Continue
         </Link>
       </p>
-    </Card>
+    </div>
   );
 }

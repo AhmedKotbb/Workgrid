@@ -3,70 +3,89 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #f5f7fb;
+  --background: #ffffff;
+  --sidebar: #f7f8f8;
   --surface: #ffffff;
-  --text: #1c1d29;
-  --muted: #5b6072;
-  --border: #e3e4ee;
-  --accent: #1d5bd6;
+  --surface-raised: #f4f5f8;
+  --hover: #ececee;
+  --text: #282a2f;
+  --text-secondary: #3c4149;
+  --muted: #6b6f76;
+  --muted-2: #8a8f98;
+  --border: #e6e6e8;
+  --border-strong: #d4d4d8;
+  --accent: #5e6ad2;
   --accent-foreground: #ffffff;
-  --accent-soft: #e7effc;
-  --link: #1d5bd6;
-  --danger: #b42318;
-  --danger-soft: #fdecea;
-  --warning: #8a5a00;
-  --warning-soft: #fff4de;
-  --status-todo: #8a8fa3;
-  --status-in-progress: #8b5cf6;
-  --status-review: #e0940b;
-  --status-done: #1f9d66;
-  --focus: #1d5bd6;
-  --shadow: 0 1px 2px rgb(28 29 41 / 0.06);
-  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
-  --text-page: 24px;
-  --text-section: 15px;
-  --text-body: 14px;
+  --accent-soft: #eceefb;
+  --link: #5e6ad2;
+  --danger: #eb5757;
+  --danger-soft: #fdecec;
+  --warning: #9a6b00;
+  --warning-soft: #fff6de;
+  --status-todo: #8a8f98;
+  --status-in-progress: #f0bf00;
+  --status-review: #3caefe;
+  --status-done: #27a644;
+  --focus: #5e6ad2;
+  --shadow: 0 0 0 1px rgb(0 0 0 / 0.04), 0 4px 24px rgb(0 0 0 / 0.08);
+  --font-sans: 'Inter', 'Inter Variable', 'SF Pro Display', -apple-system, 'Segoe UI', sans-serif;
+  --text-page: 15px;
+  --text-section: 13px;
+  --text-body: 13px;
   --text-chip: 12px;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
   --space-6: 24px;
-  --radius-control: 8px;
-  --radius-card: 12px;
-  --touch-min: 44px;
+  --radius-control: 6px;
+  --radius-card: 8px;
+  --touch-min: 32px;
+  --sidebar-width: 232px;
   color-scheme: light;
 }
 
 .dark {
-  --background: #111723;
-  --surface: #1a2233;
-  --text: #eef0f7;
-  --muted: #a7abbd;
-  --border: #2c364b;
-  --accent: #1d5bd6;
+  --background: #08090a;
+  --sidebar: #0f1011;
+  --surface: #0f1011;
+  --surface-raised: #1c1c1f;
+  --hover: #232326;
+  --text: #f7f8f8;
+  --text-secondary: #d0d6e0;
+  --muted: #8a8f98;
+  --muted-2: #62666d;
+  --border: #23252a;
+  --border-strong: #3e3e44;
+  --accent: #5e6ad2;
   --accent-foreground: #ffffff;
-  --accent-soft: #1e3157;
-  --link: #7fa8f5;
-  --danger: #f0a8a0;
-  --danger-soft: #3a2228;
-  --warning: #f0c36a;
-  --warning-soft: #3a2e16;
-  --status-todo: #8a8fa3;
-  --status-in-progress: #8b5cf6;
-  --status-review: #e0940b;
-  --status-done: #1f9d66;
-  --focus: #7fa8f5;
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.28);
+  --accent-soft: #232326;
+  --link: #7170ff;
+  --danger: #eb5757;
+  --danger-soft: #3a1f22;
+  --warning: #f0bf00;
+  --warning-soft: #2a2414;
+  --status-todo: #8a8f98;
+  --status-in-progress: #f0bf00;
+  --status-review: #3caefe;
+  --status-done: #27a644;
+  --focus: #5e6ad2;
+  --shadow: 0 0 0 1px rgb(255 255 255 / 0.06), 0 8px 32px rgb(0 0 0 / 0.45);
   color-scheme: dark;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-sidebar: var(--sidebar);
   --color-surface: var(--surface);
+  --color-raised: var(--surface-raised);
+  --color-hover: var(--hover);
   --color-foreground: var(--text);
+  --color-secondary: var(--text-secondary);
   --color-muted: var(--muted);
+  --color-faint: var(--muted-2);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent-soft: var(--accent-soft);
@@ -81,6 +100,10 @@
   --color-status-done: var(--status-done);
   --color-focus: var(--focus);
   --font-sans: var(--font-sans);
+  --font-weight-medium: 510;
+  --font-weight-semibold: 510;
+  --font-weight-bold: 590;
+  --font-weight-extrabold: 590;
   --radius-control: var(--radius-control);
   --radius-card: var(--radius-card);
   --shadow-card: var(--shadow);
@@ -96,16 +119,24 @@ body {
   margin: 0;
   min-height: 100vh;
   font-family: var(--font-sans);
-  font-size: var(--text-body);
+  font-size: 13px;
   font-weight: 400;
   line-height: 1.5;
+  letter-spacing: -0.006em;
   color: var(--text);
   background: var(--background);
+  font-feature-settings: 'cv01', 'ss03';
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
 }
 
 :focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
+}
+
+::selection {
+  background: rgb(94 106 210 / 0.28);
 }
 
 @media (prefers-reduced-motion: reduce) {

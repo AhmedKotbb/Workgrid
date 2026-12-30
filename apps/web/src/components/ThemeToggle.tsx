@@ -1,16 +1,16 @@
 import { useTheme } from './ThemeProvider';
-import { Button } from './Button';
 
 export function ThemeToggle() {
   const { resolved, toggle } = useTheme();
 
   return (
-    <Button
-      variant="secondary"
+    <button
+      type="button"
       onClick={toggle}
+      className="inline-flex h-7 items-center rounded-[6px] px-2 text-[12px] font-medium text-muted hover:bg-hover hover:text-foreground"
       aria-label={resolved === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
     >
       {resolved === 'dark' ? 'Light' : 'Dark'}
-    </Button>
+    </button>
   );
 }

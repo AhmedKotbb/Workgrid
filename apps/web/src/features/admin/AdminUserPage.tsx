@@ -27,7 +27,7 @@ export function AdminUserPage() {
         description={`${user.email} · ${user.emailVerifiedAt ? 'Verified' : 'Unverified'} · ${user.organizationCount} organizations`}
       />
       <Card>
-        <h2 className="text-[length:var(--text-section)] font-semibold">Memberships</h2>
+        <h2 className="text-[13px] font-medium">Memberships</h2>
         <div className="mt-3 space-y-2">
           {user.memberships.length ? (
             user.memberships.map((membership) => (

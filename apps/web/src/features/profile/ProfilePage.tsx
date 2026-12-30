@@ -74,7 +74,7 @@ export function ProfilePage() {
       </Card>
 
       <Card>
-        <h2 className="text-[length:var(--text-section)] font-semibold">Change password</h2>
+        <h2 className="text-[13px] font-medium">Change password</h2>
         <form className="mt-4 space-y-4" onSubmit={onChangePassword}>
           <Input
             id="current-password"

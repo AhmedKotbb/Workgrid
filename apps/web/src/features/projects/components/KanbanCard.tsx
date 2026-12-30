@@ -35,32 +35,24 @@ export function KanbanCard({
     <article
       ref={setNodeRef}
       style={{ transform: CSS.Translate.toString(transform) }}
-      className={`rounded-[var(--radius-card)] border border-border bg-surface p-3 shadow-[var(--shadow)] ${
+      className={`rounded-[8px] border border-border bg-raised p-2.5 ${
         isDragging ? 'opacity-60' : ''
       } ${readOnly ? '' : 'cursor-grab'}`}
       {...(readOnly ? {} : listeners)}
       {...(readOnly ? {} : attributes)}
     >
-      <div className="flex items-start justify-between gap-2">
-        <Link
-          to={`/orgs/${orgSlug}/projects/${projectId}/tasks/${task.id}`}
-          className="font-semibold hover:text-link"
-          onPointerDown={(event) => event.stopPropagation()}
-        >
-          {task.title}
-        </Link>
-        {!readOnly ? (
-          <span className="text-[length:var(--text-chip)] text-muted" aria-hidden="true">
-            Drag
-          </span>
-        ) : null}
-      </div>
-      <div className="mt-1">
+      <Link
+        to={`/orgs/${orgSlug}/projects/${projectId}/tasks/${task.id}`}
+        className="text-[13px] font-medium hover:text-link"
+        onPointerDown={(event) => event.stopPropagation()}
+      >
+        {task.title}
+      </Link>
+      <div className="mt-2">
         <PriorityLabel priority={task.priority} />
       </div>
-      <div onPointerDown={(event) => event.stopPropagation()}>
+      <div className="mt-2" onPointerDown={(event) => event.stopPropagation()}>
         <Select
-          label="Status"
           value={task.status}
           disabled={readOnly}
           onChange={(event) => {

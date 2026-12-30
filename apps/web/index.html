@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
       rel="stylesheet"
     />
     <script>
@@ -16,7 +16,11 @@
           var stored = localStorage.getItem('workgrid-theme');
           var dark =
             stored === 'dark' ||
-            (stored !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            stored === null ||
+            (stored === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          if (stored === 'light') {
+            dark = false;
+          }
           document.documentElement.classList.toggle('dark', dark);
         } catch (e) {}
       })();

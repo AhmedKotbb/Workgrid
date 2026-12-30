@@ -20,7 +20,7 @@ export function AdminHomePage() {
         }
       />
       <Card>
-        <h2 className="text-[length:var(--text-section)] font-semibold">Organizations</h2>
+        <h2 className="text-[13px] font-medium">Organizations</h2>
         {organizationsQuery.isLoading ? <LoadingState label="Loading organizations..." /> : null}
         {organizationsQuery.error ? (
           <ErrorState message={getErrorMessage(organizationsQuery.error)} />

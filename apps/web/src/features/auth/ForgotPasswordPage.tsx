@@ -1,9 +1,9 @@
 import { FormEvent, useState } from 'react';
 import { Link } from 'react-router';
 import { Button } from '../../components/Button';
-import { Card } from '../../components/Card';
 import { ErrorState } from '../../components/ErrorState';
 import { Input } from '../../components/Input';
+import { LogoMark } from '../../components/icons';
 import { trpc } from '../../lib/trpc';
 import { getErrorMessage } from './api-error';
 
@@ -26,9 +26,12 @@ export function ForgotPasswordPage() {
   }
 
   return (
-    <Card className="mx-auto w-full max-w-md p-6">
-      <h1 className="text-[length:var(--text-page)] font-extrabold">Forgot password</h1>
-      <form className="mt-6 space-y-4" onSubmit={onSubmit}>
+    <div className="mx-auto w-full max-w-[320px] text-center">
+      <div className="mb-6 flex justify-center">
+        <LogoMark className="!h-10 !w-10" />
+      </div>
+      <h1 className="text-[15px] font-medium">Forgot password</h1>
+      <form className="mt-6 space-y-3 text-left" onSubmit={onSubmit}>
         <Input
           id="forgot-email"
           label="Email"
@@ -39,15 +42,15 @@ export function ForgotPasswordPage() {
         />
         {message ? <p className="text-muted">{message}</p> : null}
         {error ? <ErrorState message={error} /> : null}
-        <Button className="w-full" type="submit" disabled={requestReset.isPending}>
+        <Button className="h-9 w-full rounded-full" type="submit" disabled={requestReset.isPending}>
           Send reset link
         </Button>
       </form>
-      <p className="mt-4">
-        <Link className="font-semibold text-link" to="/login">
+      <p className="mt-6">
+        <Link className="text-[13px] text-muted hover:text-foreground" to="/login">
           Back to log in
         </Link>
       </p>
-    </Card>
+    </div>
   );
 }

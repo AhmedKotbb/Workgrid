@@ -21,51 +21,47 @@ export function OrganizationDashboard({ orgSlug }: { orgSlug: string }) {
   const openTasks = taskCounts.todo + taskCounts.in_progress + taskCounts.in_review;
 
   return (
-    <div className="space-y-6">
-      <div className="grid gap-4 min-[700px]:grid-cols-2 min-[1100px]:grid-cols-4">
+    <div className="space-y-5">
+      <div className="grid gap-3 min-[700px]:grid-cols-2 min-[1100px]:grid-cols-4">
         <Card>
-          <p className="whitespace-nowrap text-muted">Open tasks</p>
-          <p className="mt-2 text-[length:var(--text-page)] font-extrabold">{openTasks}</p>
+          <p className="text-[12px] text-muted">Open tasks</p>
+          <p className="mt-1 text-[20px] font-semibold tracking-tight">{openTasks}</p>
         </Card>
         <Card>
-          <p className="whitespace-nowrap text-muted">In progress</p>
-          <p className="mt-2 text-[length:var(--text-page)] font-extrabold">
-            {taskCounts.in_progress}
-          </p>
+          <p className="text-[12px] text-muted">In progress</p>
+          <p className="mt-1 text-[20px] font-semibold tracking-tight">{taskCounts.in_progress}</p>
         </Card>
         <Card>
-          <p className="whitespace-nowrap text-muted">In review</p>
-          <p className="mt-2 text-[length:var(--text-page)] font-extrabold">
-            {taskCounts.in_review}
-          </p>
+          <p className="text-[12px] text-muted">In review</p>
+          <p className="mt-1 text-[20px] font-semibold tracking-tight">{taskCounts.in_review}</p>
         </Card>
         <Card>
-          <p className="whitespace-nowrap text-muted">Done</p>
-          <p className="mt-2 text-[length:var(--text-page)] font-extrabold">{taskCounts.done}</p>
+          <p className="text-[12px] text-muted">Done</p>
+          <p className="mt-1 text-[20px] font-semibold tracking-tight">{taskCounts.done}</p>
         </Card>
       </div>
 
       <Card>
-        <h2 className="text-[length:var(--text-section)] font-semibold">Task progress</h2>
-        <div className="mt-4">
+        <h2 className="text-[13px] font-medium">Task progress</h2>
+        <div className="mt-3">
           <ProgressBar
             value={taskCounts.done}
             max={totalTasks}
             label="Organization task progress"
           />
         </div>
-        <p className="mt-3 text-muted">
+        <p className="mt-2 text-[13px] text-muted">
           {taskCounts.done} of {totalTasks} tasks done
         </p>
       </Card>
 
       <Card>
-        <h2 className="text-[length:var(--text-section)] font-semibold">Organization dashboard</h2>
-        <p className="mt-2 text-muted">Members: {memberCount}</p>
+        <h2 className="text-[13px] font-medium">Organization dashboard</h2>
+        <p className="mt-2 text-[13px] text-muted">Members: {memberCount}</p>
         <div className="mt-4 grid gap-4 min-[700px]:grid-cols-2">
           <div>
-            <h3 className="font-semibold">Projects by status</h3>
-            <ul className="mt-2 space-y-1 text-muted">
+            <h3 className="text-[12px] font-medium text-muted">Projects by status</h3>
+            <ul className="mt-2 space-y-1 text-[13px] text-secondary">
               {Object.entries(projectCounts).map(([status, count]) => (
                 <li key={status}>
                   {status}: {count}
@@ -74,8 +70,8 @@ export function OrganizationDashboard({ orgSlug }: { orgSlug: string }) {
             </ul>
           </div>
           <div>
-            <h3 className="font-semibold">Tasks by status</h3>
-            <ul className="mt-2 space-y-1 text-muted">
+            <h3 className="text-[12px] font-medium text-muted">Tasks by status</h3>
+            <ul className="mt-2 space-y-1 text-[13px] text-secondary">
               {Object.entries(taskCounts).map(([status, count]) => (
                 <li key={status}>
                   {status}: {count}

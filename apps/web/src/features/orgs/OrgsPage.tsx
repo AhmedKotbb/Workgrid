@@ -1,5 +1,6 @@
 import { FormEvent, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
+import { Avatar } from '../../components/Avatar';
 import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
 import { EmptyState } from '../../components/EmptyState';
@@ -35,41 +36,40 @@ export function OrgsPage() {
   }
 
   return (
-    <div className="space-y-6">
-      <PageHeader title="Your organizations" />
-      <Card>
-        <div className="space-y-2">
-          {orgsQuery.data?.length ? (
-            orgsQuery.data.map((membership) => (
-              <Link
-                key={membership.id}
-                to={`/orgs/${membership.organization.slug}`}
-                className="flex min-h-[var(--touch-min)] flex-col justify-center rounded-[var(--radius-control)] border border-border px-4 py-3 hover:bg-accent-soft"
-              >
-                <p className="font-semibold">{membership.organization.name}</p>
-                <p className="text-[length:var(--text-chip)] text-muted">{membership.role}</p>
-              </Link>
-            ))
-          ) : (
-            <EmptyState title="You do not belong to an organization yet." />
-          )}
-        </div>
-      </Card>
+    <div className="mx-auto max-w-3xl space-y-5">
+      <PageHeader title="Workspaces" description="Switch between the organizations you belong to." />
+      <div className="overflow-hidden rounded-[8px] border border-border">
+        {orgsQuery.data?.length ? (
+          orgsQuery.data.map((membership) => (
+            <Link
+              key={membership.id}
+              to={`/orgs/${membership.organization.slug}`}
+              className="flex h-11 items-center gap-3 border-b border-border px-3 last:border-b-0 hover:bg-hover"
+            >
+              <Avatar name={membership.organization.name} />
+              <div className="min-w-0">
+                <p className="truncate text-[13px] font-medium">{membership.organization.name}</p>
+                <p className="text-[12px] text-muted">{membership.role}</p>
+              </div>
+            </Link>
+          ))
+        ) : (
+          <EmptyState title="You do not belong to an organization yet." />
+        )}
+      </div>
 
       <Card>
-        <h2 className="text-[length:var(--text-section)] font-semibold">Pending invitations</h2>
-        <div className="mt-4 space-y-3">
+        <h2 className="text-[13px] font-medium">Pending invitations</h2>
+        <div className="mt-3 space-y-2">
           {invitationsQuery.data?.length ? (
             invitationsQuery.data.map((invitation) => (
               <div
                 key={invitation.id}
-                className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-control)] border border-border px-4 py-3"
+                className="flex flex-wrap items-center justify-between gap-3 rounded-[6px] px-1 py-2"
               >
                 <div>
-                  <p className="font-semibold">{invitation.organizationName}</p>
-                  <p className="text-[length:var(--text-chip)] text-muted">
-                    Invited as {invitation.role}
-                  </p>
+                  <p className="text-[13px] font-medium">{invitation.organizationName}</p>
+                  <p className="text-[12px] text-muted">Invited as {invitation.role}</p>
                 </div>
                 {user?.emailVerifiedAt ? (
                   <div className="flex gap-2">
@@ -123,9 +123,9 @@ export function OrgsPage() {
       </Card>
 
       <Card>
-        <h2 className="text-[length:var(--text-section)] font-semibold">Create organization</h2>
+        <h2 className="text-[13px] font-medium">Create workspace</h2>
         {user?.emailVerifiedAt ? (
-          <form className="mt-4 space-y-4" onSubmit={onCreate}>
+          <form className="mt-3 space-y-3" onSubmit={onCreate}>
             <Input
               id="org-name"
               label="Name"

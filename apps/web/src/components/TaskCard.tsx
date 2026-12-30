@@ -24,11 +24,11 @@ export function TaskCard({
   return (
     <article
       className={cn(
-        'rounded-[var(--radius-card)] border border-border bg-surface p-3 shadow-[var(--shadow)]',
+        'rounded-[8px] border border-border bg-raised p-2.5 hover:border-border-strong',
         className,
       )}
     >
-      <Link to={to} className="font-semibold text-foreground hover:text-link">
+      <Link to={to} className="text-[13px] font-medium text-foreground hover:text-link">
         {title}
       </Link>
       {priority ? (
@@ -36,13 +36,11 @@ export function TaskCard({
           <PriorityLabel priority={priority} />
         </div>
       ) : null}
-      <div className="mt-3 flex items-center justify-between gap-2">
-        <span className="text-[length:var(--text-chip)] text-muted">
-          {dueLabel || 'No due date'}
-        </span>
-        {assigneeName ? <Avatar name={assigneeName} /> : null}
+      <div className="mt-2 flex items-center justify-between gap-2">
+        <span className="text-[12px] text-muted">{dueLabel || 'No due date'}</span>
+        {assigneeName ? <Avatar name={assigneeName} size="sm" /> : null}
       </div>
-      {footer ? <div className="mt-3">{footer}</div> : null}
+      {footer ? <div className="mt-2">{footer}</div> : null}
     </article>
   );
 }

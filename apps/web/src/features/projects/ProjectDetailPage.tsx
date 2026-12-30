@@ -111,6 +111,70 @@ export function ProjectDetailPage() {
     <div className="space-y-6">
       <PageHeader title={project.name} />
       <Card>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-[13px] font-medium">{view === 'board' ? 'Board' : 'List'}</h2>
+          <div className="flex rounded-[8px] bg-hover p-0.5">
+            <button
+              type="button"
+              className={`h-7 rounded-[6px] px-2.5 text-[12px] font-medium ${
+                view === 'board' ? 'bg-raised text-foreground' : 'text-muted'
+              }`}
+              onClick={() => setView('board')}
+            >
+              Board
+            </button>
+            <button
+              type="button"
+              className={`h-7 rounded-[6px] px-2.5 text-[12px] font-medium ${
+                view === 'list' ? 'bg-raised text-foreground' : 'text-muted'
+              }`}
+              onClick={() => setView('list')}
+            >
+              List
+            </button>
+          </div>
+        </div>
+        <div className="mt-3">
+          {view === 'board' ? (
+            <KanbanBoard orgSlug={orgSlug} projectId={projectId} readOnly={project.isArchived} />
+          ) : (
+            <TaskListView orgSlug={orgSlug} projectId={projectId} readOnly={project.isArchived} />
+          )}
+        </div>
+        {!project.isArchived ? (
+          <form
+            className="mt-4 flex flex-wrap gap-2"
+            onSubmit={async (event) => {
+              event.preventDefault();
+              setError(null);
+              try {
+                await createTask.mutateAsync({
+                  organizationSlug: orgSlug,
+                  projectId,
+                  title: taskTitle,
+                });
+                setTaskTitle('');
+                await tasksQuery.refetch();
+                await utils.task.listByProject.invalidate();
+              } catch (err) {
+                setError(getErrorMessage(err));
+              }
+            }}
+          >
+            <div className="min-w-56 flex-1">
+              <Input
+                value={taskTitle}
+                onChange={(event) => setTaskTitle(event.target.value)}
+                placeholder="Task title"
+                required
+              />
+            </div>
+            <Button type="submit">Add task</Button>
+          </form>
+        ) : null}
+      </Card>
+
+      <Card>
         {canManage && !project.isArchived ? (
           <form className="space-y-4" onSubmit={onSave}>
             <Input
@@ -172,69 +236,7 @@ export function ProjectDetailPage() {
       </Card>
 
       <Card>
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-[length:var(--text-section)] font-semibold">
-            {view === 'board' ? 'Board' : 'List'}
-          </h2>
-          <div className="flex gap-2">
-            <Button
-              variant={view === 'board' ? 'primary' : 'secondary'}
-              type="button"
-              onClick={() => setView('board')}
-            >
-              Board
-            </Button>
-            <Button
-              variant={view === 'list' ? 'primary' : 'secondary'}
-              type="button"
-              onClick={() => setView('list')}
-            >
-              List
-            </Button>
-          </div>
-        </div>
-        <div className="mt-3">
-          {view === 'board' ? (
-            <KanbanBoard orgSlug={orgSlug} projectId={projectId} readOnly={project.isArchived} />
-          ) : (
-            <TaskListView orgSlug={orgSlug} projectId={projectId} readOnly={project.isArchived} />
-          )}
-        </div>
-        {!project.isArchived ? (
-          <form
-            className="mt-4 flex flex-wrap gap-2"
-            onSubmit={async (event) => {
-              event.preventDefault();
-              setError(null);
-              try {
-                await createTask.mutateAsync({
-                  organizationSlug: orgSlug,
-                  projectId,
-                  title: taskTitle,
-                });
-                setTaskTitle('');
-                await tasksQuery.refetch();
-                await utils.task.listByProject.invalidate();
-              } catch (err) {
-                setError(getErrorMessage(err));
-              }
-            }}
-          >
-            <div className="min-w-56 flex-1">
-              <Input
-                value={taskTitle}
-                onChange={(event) => setTaskTitle(event.target.value)}
-                placeholder="Task title"
-                required
-              />
-            </div>
-            <Button type="submit">Add task</Button>
-          </form>
-        ) : null}
-      </Card>
-
-      <Card>
-        <h2 className="text-[length:var(--text-section)] font-semibold">Labels</h2>
+        <h2 className="text-[13px] font-medium">Labels</h2>
         <div className="mt-3 space-y-2">
           {labelsQuery.data?.map((label) => (
             <div
@@ -331,7 +333,7 @@ export function ProjectDetailPage() {
       </Card>
 
       <Card>
-        <h2 className="text-[length:var(--text-section)] font-semibold">Project members</h2>
+        <h2 className="text-[13px] font-medium">Project members</h2>
         <div className="mt-3 space-y-2">
           {membersQuery.data?.map((member) => (
             <div
@@ -417,7 +419,7 @@ export function ProjectDetailPage() {
       </Card>
 
       <Card>
-        <h2 className="text-[length:var(--text-section)] font-semibold">Assigned teams</h2>
+        <h2 className="text-[13px] font-medium">Assigned teams</h2>
         <div className="mt-3 space-y-2">
           {projectTeamsQuery.data?.length ? (
             projectTeamsQuery.data.map((team) => (

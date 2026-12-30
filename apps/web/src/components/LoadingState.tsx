@@ -1,6 +1,6 @@
 export function LoadingState({ label = 'Loading...' }: { label?: string }) {
   return (
-    <p className="text-muted" role="status" aria-live="polite">
+    <p className="px-1 py-6 text-[13px] text-muted" role="status" aria-live="polite">
       {label}
     </p>
   );

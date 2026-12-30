@@ -1,6 +1,6 @@
 export function ErrorState({ message }: { message: string }) {
   return (
-    <p className="text-danger" role="alert">
+    <p className="text-[13px] text-danger" role="alert">
       {message}
     </p>
   );

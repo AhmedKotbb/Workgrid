@@ -177,7 +177,7 @@ export function TaskDetailPage() {
 
       {!taskQuery.data.parentTaskId ? (
         <Card>
-          <h2 className="text-[length:var(--text-section)] font-semibold">Subtasks</h2>
+          <h2 className="text-[13px] font-medium">Subtasks</h2>
           <div className="mt-3 space-y-2">
             {taskQuery.data.subtasks?.length ? (
               taskQuery.data.subtasks.map((subtask) => (
@@ -227,7 +227,7 @@ export function TaskDetailPage() {
       ) : null}
 
       <Card>
-        <h2 className="text-[length:var(--text-section)] font-semibold">Labels</h2>
+        <h2 className="text-[13px] font-medium">Labels</h2>
         <div className="mt-3 flex flex-wrap gap-2">
           {taskLabelsQuery.data?.map((label) => (
             <button
@@ -286,7 +286,7 @@ export function TaskDetailPage() {
       </Card>
 
       <Card>
-        <h2 className="text-[length:var(--text-section)] font-semibold">Comments</h2>
+        <h2 className="text-[13px] font-medium">Comments</h2>
         <div className="mt-3 space-y-3">
           {commentsQuery.data?.length ? (
             commentsQuery.data.map((comment) => (
